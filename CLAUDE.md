@@ -61,6 +61,13 @@ legítima, esa regla está mal.
 - **Datos preservados.** El generador conserva datos verificados de la ficha anterior que no están
   en el scrape (regla R6). Cualquier verificación tiene que aceptar el scrape **o** la ficha
   anterior como respaldo, o marca como sospechoso todo lo preservado.
+- **Vínculos de Drive (`drive.meta.json`).** Si un archivo en Google Drive cambia de nombre o se
+  reemplaza por un ID nuevo, actualizar su mapeo en `tools/scraper/state/complementos/drive.meta.json`
+  para evitar duplicar fichas o pisar documentos curados en `complementos/`.
+- **Títulos y archivos `*-overview.md`.** `agente-sophia-v2` aplica selección determinística por
+  documento dentro de sectores grandes (`src/kb_doc_selector.js`), protegiendo siempre docs `core`,
+  planillas oficiales y archivos `*-overview.md` / `<sector>/<sector>.md`. Mantener títulos
+  descriptivos y overviews actualizados mejora directamente la precisión y el ahorro de tokens.
 
 ## Comandos
 
