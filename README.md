@@ -44,11 +44,11 @@ La base de conocimiento de Luca se actualiza combinando **sincronización autom�
 Esta sección describe la arquitectura de la base de conocimiento, su integración con el agente y los mecanismos de validación automatizados.
 
 ### Consumo en Runtime
-El agente de producción (`agente-sophia-v2`) consume este repositorio de manera dinámica mediante **enrutamiento por sectores** (`KB_ROUTING_ENABLED=true`):
-1. Al iniciar o expirar el TTL de la caché (1 hora por defecto), el agente descarga [indice.json](indice.json) y [routing_metadata.json](routing_metadata.json).
+El agente de producción (`agente-sophia-v2`) consume este repositorio de manera dinámica mediante **enrutamiento por sectores** (`KB_ROUTING_ENABLED=true`) y **selección determinística por documento** (`KB_DOC_PRUNING_ENABLED=true`):
+1. Al iniciar o expirar el TTL de la caché (1 hora por defecto), el agente descarga [indice.json](indice.json) y [routing_metadata.json](routing_metadata.json) y calcula un `contentHash`. Si el `contentHash` cambió respecto de la carga anterior, limpia automáticamente la caché de respuestas (`response_cache`).
 2. `indice.json` actúa como el manifiesto canónico de la base de conocimiento, listando los archivos Markdown (`.md`) habilitados, su categoría y descripción.
-3. `routing_metadata.json` agrupa los documentos por sectores temáticos (`grado`, `posgrado`, `cursos`, `institucional`, etc.) y define el núcleo común que viaja siempre.
-4. Para cada consulta, el agente selecciona los sectores pertinentes (o hace *fallback* a la base completa en Vertex AI si la clasificación es ambigua; en LUX aplica un presupuesto estricto de bytes protegiendo las planillas críticas) e inyecta los archivos Markdown en el contexto del modelo.
+3. `routing_metadata.json` agrupa los documentos por sectores temáticos (`grado`, `posgrados_graduados`, `academica`, `tramites_bedelia`, `institucional`, etc.) y marca los documentos `core` (autoridades, contactos) que viajan siempre.
+4. Para cada consulta, el agente selecciona 1–3 sectores pertinentes y, en sectores grandes que superan el presupuesto objetivo (`KB_TARGET_CHARS`, ~30K tokens), prioriza los documentos más relevantes por título, ruta y contenido preservando siempre los documentos `core`, las planillas oficiales requeridas (`examenes.md`, `inscripciones-cursado.md`, `indice-por-docente.md`) y los archivos resumen (`*-overview.md`, `<sector>/<sector>.md`).
 
 ### Estructura de Directorios
 
