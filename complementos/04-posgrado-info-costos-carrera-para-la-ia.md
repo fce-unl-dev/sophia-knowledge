@@ -15,7 +15,7 @@ Planilla de datos complementarios extraída de Google Drive.
 | 1271 | Maestria en contabilidad y auditoria | abr-27 | estan abiertas | ARANCELES 2027-2028 · MATRÍCULA TOTAL: Inscripción + Cuotas mensuales (según Plan de Pago a elección) · INSCRIPCIONES: · - Inscripción Bonificada (hasta el 31/12/2026): $225.000 · - Inscripción Regular (hasta el 28/02/2027): $290.000 · MODALIDAD PRESENCIAL · VALOR CONTADO: $4.500.000 · VALOR FINANCIADO: · • Opción 1 (12 cuotas): · - Cuotas 1 a 6: $410.000 · - Cuotas 7 a 12: $468.000 · • Opción 2 (18 cuotas): · - Cuotas 1 a 6: $351.000 · - Cuotas 7 a 12: $383.000 · - Cuotas 13 a 18: $403.000 · • Opción 3 (24 cuotas): · - Cuotas 1 a 6: $273.000 · - Cuotas 7 a 12: $305.000 · - Cuotas 13 a 18: $336.000 · - Cuotas 19 a 24: $375.000 · MODALIDAD VIRTUAL SINCRÓNICA · VALOR CONTADO: $5.800.000 · VALOR FINANCIADO: · • Opción 1 (12 cuotas): · - Cuotas 1 a 6: $535.000 · - Cuotas 7 a 12: $600.000 · • Opción 2 (18 cuotas): · - Cuotas 1 a 6: $455.000 · - Cuotas 7 a 12: $495.000 · - Cuotas 13 a 18: $525.000 · • Opción 3 (24 cuotas): · - Cuotas 1 a 6: $355.000 · - Cuotas 7 a 12: $395.000 · - Cuotas 13 a 18: $435.000 · - Cuotas 19 a 24: $490.000 · (Valores para residentes argentinos) |
 | 1269 | Maestria en responsabilidad social organizacional | no hay fecha definida | no hay fecha definida | Actualmente no hay información de costo/Valores de Matricula. |
 | 1185 | Maestria en economia aplicada | no hay fecha definida | no hay fecha definida | Actualmente no hay información de costo/Valores de Matricula. |
-|  | Maestria en innovación y desarrollo sostenible | abr-27 | estan abiertas | Actualmente no hay información de costo/Valores de Matricula. |
+| 1425 | Maestria en innovación y desarrollo sostenible | abr-27 | estan abiertas | ARANCELES 2027 · MATRÍCULA TOTAL: Inscripción + Cuotas mensuales (según Plan de Pago a elección) · INSCRIPCIONES: · - Hasta el 31/12/2026: $160.000 · - Hasta el 28/02/2027: $240.000 · - Hasta el 31/03/2027: $290.000 · VALOR CONTADO: $4.500.000 · VALOR FINANCIADO: · • Opción 1 (12 cuotas): · - Cuotas 1 a 6: $410.000 · - Cuotas 7 a 12: $468.000 · • Opción 2 (18 cuotas): · - Cuotas 1 a 6: $351.000 · - Cuotas 7 a 12: $383.000 · - Cuotas 13 a 18: $403.000 · • Opción 3 (24 cuotas): · - Cuotas 1 a 6: $273.000 · - Cuotas 7 a 12: $305.000 · - Cuotas 13 a 18: $336.000 · - Cuotas 19 a 24: $375.000 · (Valores para residentes argentinos) |
 | 1079 | Especializacion en contabilidad y auditoria | no se dictara proxima edición | no abrira inscripciones | No hay información de costo/valores de Matricula. |
 | 1078 | Especializacion en direccion y gestion de organizaciones publicas | no hay fecha definida | no hay fecha definida | Actualmente no hay información de costo/Valores de Matricula. |
 | 1103 | Especializacion en costos y gestión empresarial modalidad presencial | no se dictara proxima edición | no abrira inscripciones | No hay información de costo/valores de Matricula. |
@@ -34,7 +34,7 @@ Planilla de datos complementarios extraída de Google Drive.
 
 - **Origen**: Google Drive (`Info costos carrera para la IA`)
 - **ID de Archivo**: `1z9qO4IpYjOW5jC2ccsRHUaqnFmK0rOWX9Tzy6rneY_k`
-- **Fecha de Modificación en Drive**: `2026-11-17T21:33:59.552Z`
+- **Fecha de Modificación en Drive**: `2026-11-30T18:12:46.148Z`
 - **Categoría**: Complemento Institucional
 
 ## Fuentes consultadas
