@@ -268,3 +268,134 @@ export function buildSectionCandidates(sectionResult, { sectionId, taxonomy, thr
 export function todayIso() {
   return new Date().toISOString().slice(0, 10);
 }
+
+// Secciones estándar generadas determinísticamente desde WordPress. Cualquier
+// otra sección `## ...` presente en el MD existente del repo se considera
+// curada manualmente y se preserva al regenerar el candidato.
+export const GENERATED_SECTION_HEADINGS = new Set([
+  'Para qué sirve',
+  'Información publicada',
+  'Enlaces relacionados (no ingeridos)',
+  'Advertencias para Luca',
+  'Fuentes consultadas',
+]);
+
+const GENERATED_HEADINGS_LOWER = new Set(
+  [...GENERATED_SECTION_HEADINGS].map((heading) => heading.toLowerCase()),
+);
+
+const SECTION_FOOTER_RE = /\n---\n(?:\s*\n)*(?:\*\*(?:Última revisión|Revisión humana)[^\n]*\n?)+[\s]*$/;
+
+// Quita únicamente la línea con la fecha de corrida automática para comparar si
+// hubo un cambio real de contenido entre el MD en disco y el candidato nuevo.
+export function stripAutoReviewDate(markdown) {
+  return String(markdown ?? '')
+    .replace(/^\*\*Última revisión automática\*\*:.*$/gm, '')
+    .trim();
+}
+
+function splitSectionDoc(markdown) {
+  const normalized = String(markdown ?? '').replace(/\r\n/g, '\n');
+  const footerMatch = SECTION_FOOTER_RE.exec(normalized);
+  const body = (footerMatch ? normalized.slice(0, footerMatch.index) : normalized).trimEnd();
+  const footer = footerMatch ? footerMatch[0].trim() : '';
+
+  const lines = body.split('\n');
+  const prefaceLines = [];
+  const sections = [];
+  let currentHeading = null;
+  let currentLines = [];
+
+  for (const line of lines) {
+    const match = /^##\s+(.+?)\s*$/.exec(line);
+    if (match) {
+      if (currentHeading !== null) {
+        sections.push({ heading: currentHeading, text: currentLines.join('\n').trimEnd() });
+      }
+      currentHeading = match[1].trim();
+      currentLines = [line];
+    } else if (currentHeading === null) {
+      prefaceLines.push(line);
+    } else {
+      currentLines.push(line);
+    }
+  }
+  if (currentHeading !== null) {
+    sections.push({ heading: currentHeading, text: currentLines.join('\n').trimEnd() });
+  }
+
+  return {
+    preface: prefaceLines.join('\n').trim(),
+    sections,
+    footer,
+  };
+}
+
+// Preserva bloques `## ...` agregados manualmente en `previousMarkdown` cuando
+// se regenera un MD de sección WordPress, respetando su posición relativa.
+export function preserveCuratedSections(candidateMarkdown, previousMarkdown) {
+  if (!candidateMarkdown || !previousMarkdown) return candidateMarkdown;
+
+  const previous = splitSectionDoc(previousMarkdown);
+  const hasCurated = previous.sections.some(
+    (section) => !GENERATED_HEADINGS_LOWER.has(section.heading.toLowerCase()),
+  );
+  if (!hasCurated) return candidateMarkdown;
+
+  const candidate = splitSectionDoc(candidateMarkdown);
+  const resultSections = [...candidate.sections];
+  const presentHeadings = new Set(
+    resultSections.map((section) => section.heading.toLowerCase()),
+  );
+
+  for (let i = 0; i < previous.sections.length; i++) {
+    const section = previous.sections[i];
+    const headingKey = section.heading.toLowerCase();
+    if (GENERATED_HEADINGS_LOWER.has(headingKey) || presentHeadings.has(headingKey)) {
+      continue;
+    }
+
+    let inserted = false;
+    for (let j = i + 1; j < previous.sections.length; j++) {
+      const nextKey = previous.sections[j].heading.toLowerCase();
+      const targetIdx = resultSections.findIndex((s) => s.heading.toLowerCase() === nextKey);
+      if (targetIdx !== -1) {
+        resultSections.splice(targetIdx, 0, section);
+        inserted = true;
+        break;
+      }
+    }
+
+    if (!inserted) {
+      for (let j = i - 1; j >= 0; j--) {
+        const prevKey = previous.sections[j].heading.toLowerCase();
+        const anchorIdx = resultSections.findIndex((s) => s.heading.toLowerCase() === prevKey);
+        if (anchorIdx !== -1) {
+          resultSections.splice(anchorIdx + 1, 0, section);
+          inserted = true;
+          break;
+        }
+      }
+    }
+
+    if (!inserted) {
+      const sourcesIdx = resultSections.findIndex(
+        (s) => s.heading.toLowerCase() === 'fuentes consultadas',
+      );
+      if (sourcesIdx !== -1) {
+        resultSections.splice(sourcesIdx, 0, section);
+      } else {
+        resultSections.push(section);
+      }
+    }
+
+    presentHeadings.add(headingKey);
+  }
+
+  const parts = [];
+  if (candidate.preface) parts.push(candidate.preface);
+  for (const section of resultSections) parts.push(section.text);
+
+  const joined = parts.join('\n\n');
+  return candidate.footer ? `${joined}\n\n${candidate.footer}\n` : `${joined}\n`;
+}

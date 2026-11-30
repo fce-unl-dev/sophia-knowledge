@@ -27,7 +27,11 @@ import { parseArgs } from 'node:util';
 import { execSync } from 'node:child_process';
 
 import { scrapeBySource } from './scrape.mjs';
-import { buildSectionCandidates } from './section_candidates.mjs';
+import {
+  buildSectionCandidates,
+  preserveCuratedSections,
+  stripAutoReviewDate,
+} from './section_candidates.mjs';
 import { classifyDiff } from './classify_diff.mjs';
 import { checkContentRegression } from './guards.mjs';
 
@@ -128,33 +132,40 @@ export async function proposeSectionsUpdate({
 
       const targetAbsPath = join(kbRoot, targetRelPath);
       const previousMarkdown = existsSync(targetAbsPath) ? await readFile(targetAbsPath, 'utf8') : null;
+      const candidateMarkdown = previousMarkdown
+        ? preserveCuratedSections(candidate.markdown, previousMarkdown)
+        : candidate.markdown;
+      const hasMaterialChange = previousMarkdown === null
+        || stripAutoReviewDate(previousMarkdown) !== stripAutoReviewDate(candidateMarkdown);
 
-      // Guarda de encogimiento: si el crawl vino corto, el candidato reemplaza
-      // una ficha curada por un esqueleto. No se sobrescribe y se deriva a
-      // revisión con el motivo puesto.
-      const shrinkHit = previousMarkdown
-        ? checkContentRegression(candidate.markdown, previousMarkdown, { label: targetRelPath })
-        : null;
-      if (shrinkHit) {
-        shrunkDocs.push({ path: targetRelPath, ...shrinkHit });
-        classifications.push({ path: targetRelPath, decision: 'requires_review', reason: shrinkHit.reason, detailed_analysis: '' });
-      } else if (previousMarkdown === candidate.markdown) {
+      if (!hasMaterialChange) {
         unchangedDocs.push(targetRelPath);
       } else {
-        if (!dryRun) {
-          await mkdir(dirname(targetAbsPath), { recursive: true });
-          await writeFile(targetAbsPath, candidate.markdown, 'utf8');
-        }
-        if (previousMarkdown === null) createdDocs.push(targetRelPath);
-        else updatedDocs.push(targetRelPath);
+        // Guarda de encogimiento: si el crawl vino corto, el candidato reemplaza
+        // una ficha curada por un esqueleto. No se sobrescribe y se deriva a
+        // revisión con el motivo puesto.
+        const shrinkHit = previousMarkdown
+          ? checkContentRegression(candidateMarkdown, previousMarkdown, { label: targetRelPath })
+          : null;
+        if (shrinkHit) {
+          shrunkDocs.push({ path: targetRelPath, ...shrinkHit });
+          classifications.push({ path: targetRelPath, decision: 'requires_review', reason: shrinkHit.reason, detailed_analysis: '' });
+        } else {
+          if (!dryRun) {
+            await mkdir(dirname(targetAbsPath), { recursive: true });
+            await writeFile(targetAbsPath, candidateMarkdown, 'utf8');
+          }
+          if (previousMarkdown === null) createdDocs.push(targetRelPath);
+          else updatedDocs.push(targetRelPath);
 
-        const classification = await classifyDiff(candidate.markdown, previousMarkdown, { sensitiveSections, apiKey, model, fetchImpl });
-        // Las señales del candidato (datos personales / colisión) fuerzan revisión.
-        const decision = candidate.requires_review ? 'requires_review' : classification.decision;
-        const reason = candidate.requires_review
-          ? `señales del scraper: ${candidate.review_reasons.join('; ')}`
-          : classification.reason;
-        classifications.push({ path: targetRelPath, decision, reason, detailed_analysis: classification.detailed_analysis || '' });
+          const classification = await classifyDiff(candidateMarkdown, previousMarkdown, { sensitiveSections, apiKey, model, fetchImpl });
+          // Las señales del candidato (datos personales / colisión) fuerzan revisión.
+          const decision = candidate.requires_review ? 'requires_review' : classification.decision;
+          const reason = candidate.requires_review
+            ? `señales del scraper: ${candidate.review_reasons.join('; ')}`
+            : classification.reason;
+          classifications.push({ path: targetRelPath, decision, reason, detailed_analysis: classification.detailed_analysis || '' });
+        }
       }
 
       if (!existingIndexPaths.has(targetRelPath)) {

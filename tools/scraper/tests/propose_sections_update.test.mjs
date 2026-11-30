@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, writeFile, readFile, rm, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -194,6 +194,192 @@ describe('proposeSectionsUpdate', () => {
       assert.ok(entry);
       assert.equal(entry.category, 'Académica');
       assert.equal(entry.canonicalUrl, 'https://fce.unl.edu.ar/academica');
+    } finally {
+      await rm(kbRoot, { recursive: true, force: true });
+    }
+  });
+
+  test('sin cambios de contenido pero con fecha distinta + sección curada → no_change y preserva archivo', async () => {
+    const kbRoot = await makeKbRoot([
+      { path: 'academica/academica.md', title: 'Académica', category: 'Académica' },
+      { path: 'academica/propuesta-academica.md', title: 'Propuesta Académica', category: 'Académica' },
+    ]);
+    try {
+      await mkdir(join(kbRoot, 'academica'), { recursive: true });
+      const existingRoot = [
+        '# Académica',
+        '',
+        '## Para qué sirve',
+        '',
+        '- Documento del sector **Académica** generado automáticamente desde la web institucional FCE-UNL.',
+        '- Es un candidato automático: debe pasar por revisión humana antes de mergearse a `indice.json`.',
+        '',
+        '## Información publicada',
+        '',
+        '- Académica',
+        `- ${LONG_BODY.trim()}`,
+        '- link',
+        '',
+        '## Advertencias para Luca',
+        '',
+        '- No se detectaron señales automáticas de datos personales; la revisión humana sigue siendo obligatoria.',
+        '- No responder con datos personalizados ni detrás de login; derivar al sistema o enlace oficial correspondiente.',
+        '',
+        '## Fuentes consultadas',
+        '',
+        '- Académica: https://fce.unl.edu.ar/academica',
+        '',
+        '---',
+        '',
+        '**Última revisión automática**: 2026-11-23 (candidato generado por el scraper de secciones WordPress)',
+        '**Revisión humana**: pendiente',
+        '',
+      ].join('\n');
+      const curatedBlock = [
+        '## Resumen rápido (duración vigente, pregrado y planes de estudio)',
+        '',
+        '- **Duración oficial vigente de las carreras de grado (Planes 2027):** **4 años**.',
+      ].join('\n');
+      const existingPropuesta = [
+        '# Propuesta Académica',
+        '',
+        '## Para qué sirve',
+        '',
+        '- Documento del sector **Académica** generado automáticamente desde la web institucional FCE-UNL.',
+        '- Es un candidato automático: debe pasar por revisión humana antes de mergearse a `indice.json`.',
+        '',
+        curatedBlock,
+        '',
+        '## Información publicada',
+        '',
+        '- Propuesta Académica',
+        `- ${LONG_BODY.trim()}`,
+        '',
+        '## Advertencias para Luca',
+        '',
+        '- No se detectaron señales automáticas de datos personales; la revisión humana sigue siendo obligatoria.',
+        '- No responder con datos personalizados ni detrás de login; derivar al sistema o enlace oficial correspondiente.',
+        '',
+        '## Fuentes consultadas',
+        '',
+        '- Propuesta Académica: https://fce.unl.edu.ar/academica/propuesta-academica',
+        '',
+        '---',
+        '',
+        '**Última revisión automática**: 2026-11-23 (candidato generado por el scraper de secciones WordPress)',
+        '**Revisión humana**: pendiente',
+        '',
+      ].join('\n');
+      await writeFile(join(kbRoot, 'academica', 'academica.md'), existingRoot, 'utf8');
+      await writeFile(join(kbRoot, 'academica', 'propuesta-academica.md'), existingPropuesta, 'utf8');
+
+      const out = await proposeSectionsUpdate({
+        kbRoot,
+        taxonomy: TAXONOMY,
+        sources: [SOURCE],
+        today: '2026-11-30',
+        dryRun: false,
+        regenerateRouting: false,
+        fetchImpl: mockFetch({
+          'https://fce.unl.edu.ar/academica/': wpHtml({
+            title: 'Académica',
+            body: LONG_BODY,
+            links: ['https://fce.unl.edu.ar/academica/propuesta-academica/'],
+          }),
+          'https://fce.unl.edu.ar/academica/propuesta-academica/': wpHtml({
+            title: 'Propuesta Académica',
+            body: LONG_BODY,
+          }),
+        }),
+      });
+
+      assert.equal(out.ok, true);
+      assert.equal(out.decision, 'no_change');
+      assert.deepEqual(out.updated_docs, []);
+      assert.equal(out.unchanged_docs_count, 2);
+
+      const onDisk = await readFile(join(kbRoot, 'academica', 'propuesta-academica.md'), 'utf8');
+      assert.ok(onDisk.includes(curatedBlock));
+      assert.match(onDisk, /2026-11-23/);
+    } finally {
+      await rm(kbRoot, { recursive: true, force: true });
+    }
+  });
+
+  test('cuando cambia el contenido web de una página con sección curada → auto_merge y conserva bloque curado', async () => {
+    const kbRoot = await makeKbRoot([
+      { path: 'academica/academica.md', title: 'Académica', category: 'Académica' },
+      { path: 'academica/propuesta-academica.md', title: 'Propuesta Académica', category: 'Académica' },
+    ]);
+    try {
+      await mkdir(join(kbRoot, 'academica'), { recursive: true });
+      const curatedBlock = [
+        '## Resumen rápido (duración vigente, pregrado y planes de estudio)',
+        '',
+        '- **Duración oficial vigente de las carreras de grado (Planes 2027):** **4 años**.',
+      ].join('\n');
+      const existingPropuesta = [
+        '# Propuesta Académica',
+        '',
+        '## Para qué sirve',
+        '',
+        '- Documento del sector **Académica** generado automáticamente desde la web institucional FCE-UNL.',
+        '- Es un candidato automático: debe pasar por revisión humana antes de mergearse a `indice.json`.',
+        '',
+        curatedBlock,
+        '',
+        '## Información publicada',
+        '',
+        '- Propuesta Académica',
+        `- ${LONG_BODY.trim()}`,
+        '',
+        '## Advertencias para Luca',
+        '',
+        '- No se detectaron señales automáticas de datos personales; la revisión humana sigue siendo obligatoria.',
+        '- No responder con datos personalizados ni detrás de login; derivar al sistema o enlace oficial correspondiente.',
+        '',
+        '## Fuentes consultadas',
+        '',
+        '- Propuesta Académica: https://fce.unl.edu.ar/academica/propuesta-academica',
+        '',
+        '---',
+        '',
+        '**Última revisión automática**: 2026-11-23 (candidato generado por el scraper de secciones WordPress)',
+        '**Revisión humana**: pendiente',
+        '',
+      ].join('\n');
+      await writeFile(join(kbRoot, 'academica', 'propuesta-academica.md'), existingPropuesta, 'utf8');
+
+      const out = await proposeSectionsUpdate({
+        kbRoot,
+        taxonomy: TAXONOMY,
+        sources: [SOURCE],
+        today: '2026-11-30',
+        dryRun: false,
+        regenerateRouting: false,
+        fetchImpl: mockFetch({
+          'https://fce.unl.edu.ar/academica/': wpHtml({
+            title: 'Académica',
+            body: LONG_BODY,
+            links: ['https://fce.unl.edu.ar/academica/propuesta-academica/'],
+          }),
+          'https://fce.unl.edu.ar/academica/propuesta-academica/': wpHtml({
+            title: 'Propuesta Académica',
+            body: `${LONG_BODY.trim()} Actualización oficial de oferta académica 2027.`,
+          }),
+        }),
+      });
+
+      assert.equal(out.ok, true);
+      assert.equal(out.decision, 'auto_merge');
+      assert.ok(out.updated_docs.includes('academica/propuesta-academica.md'));
+      const cls = out.classifications.find((c) => c.path === 'academica/propuesta-academica.md');
+      assert.equal(cls.decision, 'auto_merge');
+
+      const onDisk = await readFile(join(kbRoot, 'academica', 'propuesta-academica.md'), 'utf8');
+      assert.ok(onDisk.includes(curatedBlock));
+      assert.match(onDisk, /Actualización oficial de oferta académica 2027\./);
+      assert.match(onDisk, /2026-11-30/);
     } finally {
       await rm(kbRoot, { recursive: true, force: true });
     }
