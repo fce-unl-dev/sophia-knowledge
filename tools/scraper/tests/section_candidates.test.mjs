@@ -11,6 +11,9 @@ import {
   buildSectionLandingMarkdown,
   buildSectionCandidates,
   todayIso,
+  GENERATED_SECTION_HEADINGS,
+  preserveCuratedSections,
+  stripAutoReviewDate,
 } from '../section_candidates.mjs';
 
 // Taxonomía mínima de prueba: un sector con prefijo /academica y kbFolder academica.
@@ -316,5 +319,146 @@ describe('buildSectionCandidates', () => {
 describe('todayIso', () => {
   test('devuelve formato YYYY-MM-DD', () => {
     assert.match(todayIso(), /^\d{4}-\d{2}-\d{2}$/);
+  });
+});
+
+describe('stripAutoReviewDate', () => {
+  test('ignora únicamente la línea de Última revisión automática al comparar', () => {
+    const a = buildSectionCandidateMarkdown({
+      page: page('https://fce.unl.edu.ar/academica/propuesta', { title: 'Propuesta', text: LONG }),
+      sector: TAXONOMY.sectors.academica,
+      today: '2026-11-23',
+    });
+    const b = buildSectionCandidateMarkdown({
+      page: page('https://fce.unl.edu.ar/academica/propuesta', { title: 'Propuesta', text: LONG }),
+      sector: TAXONOMY.sectors.academica,
+      today: '2026-11-30',
+    });
+    assert.notEqual(a, b);
+    assert.equal(stripAutoReviewDate(a), stripAutoReviewDate(b));
+  });
+
+  test('detecta diferencias reales de contenido', () => {
+    const a = buildSectionCandidateMarkdown({
+      page: page('https://fce.unl.edu.ar/academica/propuesta', { title: 'Propuesta', text: LONG }),
+      sector: TAXONOMY.sectors.academica,
+      today: '2026-11-23',
+    });
+    const b = buildSectionCandidateMarkdown({
+      page: page('https://fce.unl.edu.ar/academica/propuesta', { title: 'Propuesta', text: LONG + ' Novedad.' }),
+      sector: TAXONOMY.sectors.academica,
+      today: '2026-11-30',
+    });
+    assert.notEqual(stripAutoReviewDate(a), stripAutoReviewDate(b));
+  });
+});
+
+describe('preserveCuratedSections', () => {
+  test('conserva una sección curada entre Para qué sirve e Información publicada mientras actualiza el scrape', () => {
+    const sector = TAXONOMY.sectors.academica;
+    const prevBase = buildSectionCandidateMarkdown({
+      page: page('https://www.fce.unl.edu.ar/academica/propuesta-academica/', {
+        title: 'Propuesta Académica',
+        text: 'Contenido web anterior.',
+      }),
+      sector,
+      today: '2026-11-23',
+    });
+    const curatedBlock = [
+      '## Resumen rápido (duración vigente, pregrado y planes de estudio)',
+      '',
+      '- **Duración oficial vigente de las carreras de grado (Planes 2027):** **4 años**.',
+      '- Tecnicatura en Administración y Gestión Pública.',
+    ].join('\n');
+    const previousMarkdown = prevBase.replace(
+      '## Información publicada',
+      `${curatedBlock}\n\n## Información publicada`,
+    );
+
+    const candidateMarkdown = buildSectionCandidateMarkdown({
+      page: page('https://www.fce.unl.edu.ar/academica/propuesta-academica/', {
+        title: 'Propuesta Académica',
+        text: 'Contenido web actualizado con nueva cohorte.',
+      }),
+      sector,
+      today: '2026-11-30',
+    });
+
+    const merged = preserveCuratedSections(candidateMarkdown, previousMarkdown);
+    assert.ok(merged.includes(curatedBlock), 'Debe conservar intacto el bloque curado');
+    assert.match(merged, /Contenido web actualizado con nueva cohorte\./);
+    assert.doesNotMatch(merged, /Contenido web anterior\./);
+    assert.ok(
+      merged.indexOf('## Para qué sirve') < merged.indexOf('## Resumen rápido')
+      && merged.indexOf('## Resumen rápido') < merged.indexOf('## Información publicada'),
+      'Debe respetar la posición original entre Para qué sirve e Información publicada',
+    );
+    assert.match(
+      merged,
+      /\n\n---\n\n\*\*Última revisión automática\*\*: 2026-11-30 \(candidato generado por el scraper de secciones WordPress\)\n\*\*Revisión humana\*\*: pendiente\n$/,
+    );
+  });
+
+  test('conserva múltiples secciones curadas en orden, incluso después de Fuentes consultadas', () => {
+    const sector = TAXONOMY.sectors.academica;
+    const base = buildSectionCandidateMarkdown({
+      page: page('https://www.fce.unl.edu.ar/academica/x/', { title: 'X', text: 'Texto base.' }),
+      sector,
+      today: '2026-11-23',
+    });
+    const noteA = '## Nota curada A\n\n- Primer dato curado.';
+    const noteB = '## Nota curada B\n\n- Segundo dato curado.';
+    const previousMarkdown = base.replace(
+      '\n---\n',
+      `\n${noteA}\n\n${noteB}\n\n---\n`,
+    );
+    const candidateMarkdown = buildSectionCandidateMarkdown({
+      page: page('https://www.fce.unl.edu.ar/academica/x/', { title: 'X', text: 'Texto nuevo.' }),
+      sector,
+      today: '2026-11-30',
+    });
+
+    const merged = preserveCuratedSections(candidateMarkdown, previousMarkdown);
+    assert.ok(merged.includes(noteA));
+    assert.ok(merged.includes(noteB));
+    assert.ok(
+      merged.indexOf('## Fuentes consultadas') < merged.indexOf('## Nota curada A')
+      && merged.indexOf('## Nota curada A') < merged.indexOf('## Nota curada B')
+      && merged.indexOf('## Nota curada B') < merged.indexOf('---'),
+      'Ambas notas deben quedar en orden entre Fuentes consultadas y el footer ---',
+    );
+    assert.equal(merged.match(/^---$/gm)?.length, 1, 'No debe duplicar el separador de footer');
+  });
+
+  test('no sobrescribe secciones estándar generadas por el scraper', () => {
+    assert.ok(GENERATED_SECTION_HEADINGS.has('Para qué sirve'));
+    assert.ok(GENERATED_SECTION_HEADINGS.has('Información publicada'));
+    assert.ok(GENERATED_SECTION_HEADINGS.has('Enlaces relacionados (no ingeridos)'));
+    assert.ok(GENERATED_SECTION_HEADINGS.has('Advertencias para Luca'));
+    assert.ok(GENERATED_SECTION_HEADINGS.has('Fuentes consultadas'));
+
+    const sector = TAXONOMY.sectors.academica;
+    const previousMarkdown = buildSectionCandidateMarkdown({
+      page: page('https://www.fce.unl.edu.ar/academica/x/', { title: 'X', text: 'Texto viejo.' }),
+      sector,
+      today: '2026-11-23',
+    });
+    const candidateMarkdown = buildSectionCandidateMarkdown({
+      page: page('https://www.fce.unl.edu.ar/academica/x/', { title: 'X', text: 'Texto nuevo.' }),
+      sector,
+      today: '2026-11-30',
+    });
+
+    const merged = preserveCuratedSections(candidateMarkdown, previousMarkdown);
+    assert.equal(merged, candidateMarkdown);
+  });
+
+  test('devuelve candidateMarkdown intacto cuando previousMarkdown es null', () => {
+    const candidateMarkdown = buildSectionCandidateMarkdown({
+      page: page('https://www.fce.unl.edu.ar/academica/x/', { title: 'X', text: 'Texto.' }),
+      sector: TAXONOMY.sectors.academica,
+      today: '2026-11-30',
+    });
+    assert.equal(preserveCuratedSections(candidateMarkdown, null), candidateMarkdown);
   });
 });
