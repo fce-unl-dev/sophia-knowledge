@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "refreshedAt": "2026-11-29T18:42:15.203Z",
+  "refreshedAt": "2026-11-30T23:23:58.672Z",
   "events": [
     {
       "date": "2026-12-01",
@@ -31,6 +31,11 @@
       "date": "2026-12-04",
       "title": "El cuidado como acto de conciencia. Chicas Pink y la comunidad de FCE",
       "url": "https://www.fce.unl.edu.ar/eventos/index.php?idEvento=1011"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Reunión Informativa PPS",
+      "url": "https://www.fce.unl.edu.ar/eventos/index.php?idEvento=1015"
     },
     {
       "date": "2026-12-11",
