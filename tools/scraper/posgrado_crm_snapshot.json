@@ -34,8 +34,8 @@
     {
       "kind": "carreras",
       "id": "carreras:1077",
-      "updatedAtMs": 1796054134000,
-      "contentHash": "1342e37fd9f477049f26c542b6cf56dc82e7c37028c1f8ebd5ee74360e71fe30"
+      "updatedAtMs": 1796121517000,
+      "contentHash": "dcf9b852c1efeb984e46f6f1e09d4556da7a6af9a987db3a0d7df6ae1552f6aa"
     },
     {
       "kind": "carreras",
@@ -82,7 +82,7 @@
     {
       "kind": "carreras",
       "id": "carreras:1217",
-      "updatedAtMs": 1796101802000,
+      "updatedAtMs": 1796168819000,
       "contentHash": "4aa9120e4bc0d7f6f167e0acf6099f62807289d2adff966ccc5751571dd79eb0"
     },
     {
@@ -226,7 +226,7 @@
     {
       "kind": "cursos",
       "id": "cursos:1405",
-      "updatedAtMs": 1796101802000,
+      "updatedAtMs": 1796168819000,
       "contentHash": "bfa11613fe965de5e8520eba11a45a6eab71fe81d8d7adcade32b32e24a95036"
     },
     {

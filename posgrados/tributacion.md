@@ -141,7 +141,7 @@ El [portal general de carreras de posgrado](https://www.fce.unl.edu.ar/posgrado/
 - **ID de propuesta:** 1077
 - **Inscripción:** Abierta
 - **Fecha límite de inscripción:** 2027-03-31
-- **Última actualización de este registro (Argentina):** 2026-11-30 12:55:34
+- **Última actualización de este registro (Argentina):** 2026-12-01 07:38:37
 
 **Respuesta frecuente oficial (dato del CRM):**
 
@@ -165,7 +165,7 @@ El [portal general de carreras de posgrado](https://www.fce.unl.edu.ar/posgrado/
 > Secretaria de Posgrado
 > Facultad de Ciencias Económicas
 > Universidad Nacional del Litoral
-> posgrado@fce\.unl\.edu\.ar / \+54 9 3425 19\-1199
+> posgrado@fce\.unl\.edu\.ar
 > Moreno 2557
 > Santa Fe \- Argentina
 <!-- posgrado-crm:end -->
