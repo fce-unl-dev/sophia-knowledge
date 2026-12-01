@@ -9,11 +9,12 @@
 ## Canales principales
 
 - **Posgrado** (Maestrías, Especializaciones, Doctorados, Diplomaturas): posgrado@fce.unl.edu.ar — WhatsApp **+54 9 342 449 1939**
-- **Secretaría Académica** (grado, ingreso, inscripciones, planes de estudio): academica@fce.unl.edu.ar (interno 113)
+- **Secretaría Académica** (grado, ingreso, inscripciones, planes de estudio): academica@fce.unl.edu.ar (interno 113) — Ubicación física: **primer piso del edificio nuevo** (Moreno 2557).
 - **Dirección de Alumnado** (trámites de alumnos, legajos, certificados): alumnado@fce.unl.edu.ar
 - **Comunicación y Difusión Institucional** (prensa, redes, comunicación): difusion@fce.unl.edu.ar
 - **Tesorería** (pagos, cuotas, facturas): tesoreria@fce.unl.edu.ar — Tel. (0342) 4571179 interno 145
 - **Relaciones Internacionales**: internacional@fce.unl.edu.ar
+- **Biblioteca FCE-UNL**: lunes a viernes de 7:30 a 19:30 hs (Moreno 2557). La Facultad ofrece **préstamo de notebooks para uso dentro de la Biblioteca**.
 
 ## Advertencias para Luca
 
@@ -30,5 +31,5 @@
 
 ---
 
-**Última revisión**: 2026-06-04
+**Última revisión**: 2026-12-01
 **Revisión humana**: confirmada
