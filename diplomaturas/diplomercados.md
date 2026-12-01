@@ -133,7 +133,7 @@ Para obtener el Diploma de aprobación de la Diplomatura, los alumnos deben cump
 - **ID de propuesta:** 1337
 - **Inscripción:** Abierta
 - **Fecha límite de inscripción:** 2027-03-31
-- **Última actualización de este registro (Argentina):** 2026-11-20 17:52:09
+- **Última actualización de este registro (Argentina):** 2026-11-30 12:54:35
 
 **Respuesta frecuente oficial (dato del CRM):**
 
@@ -145,7 +145,7 @@ Para obtener el Diploma de aprobación de la Diplomatura, los alumnos deben cump
 > Días y horarios: viernes de 17:00 a 21:00 hs y sábados de 9:00 a 12:30 hs\.
 > Duración: 8 meses\.
 > Aranceles y descuentos
-> Adjuntamos el detalle con los valores correspondientes\. Asimismo, te informamos los descuentos vigentes:
+> Adjuntamos el detalle con los valores correspondientes\. Asimismo, te informamos los descuentos vigentes \(se aplican a inscripción mas cuotas\)
 > 25% – Recientes egresados FCE UNL \(últimos 6 meses\)
 > 15% – Egresados FCE UNL \(hasta 5 años de graduación\)
 > 25% – Docentes FCE UNL

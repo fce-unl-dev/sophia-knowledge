@@ -166,7 +166,7 @@ Trabajo Final Integrador individual (60 hs). Plazo máximo: 3 años desde la ins
 - **ID de propuesta:** 1254
 - **Inscripción:** Abierta
 - **Fecha límite de inscripción:** 2027-03-31
-- **Última actualización de este registro (Argentina):** 2026-11-30 11:13:14
+- **Última actualización de este registro (Argentina):** 2026-11-30 12:55:52
 
 **Respuesta frecuente oficial (dato del CRM):**
 
@@ -184,7 +184,7 @@ Trabajo Final Integrador individual (60 hs). Plazo máximo: 3 años desde la ins
 > Más información sobre la carrera: https://www\.fce\.unl\.edu\.ar/ecyge
 > Inscripciones y aranceles \(Ciclo 2027\)
 > Inscripciones abiertas: https://www\.fce\.unl\.edu\.ar/posgrado/categorias/inscripciones\-carreras/
-> Te enviamos adjunto el detalle de los valores de la matrícula\. Asimismo, informamos los descuentos vigentes:
+> Te enviamos adjunto el detalle de los valores de la matrícula\. Asimismo, informamos los descuentos vigentes \(se aplican a inscripción mas cuotas\)
 > 25% – Recientes egresados FCE UNL \(últimos 6 meses\)
 > 25% – Docentes FCE UNL
 > 25% – Afiliados AEFIP

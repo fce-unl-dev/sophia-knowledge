@@ -274,7 +274,7 @@ La [nota institucional de la carrera](https://www.fce.unl.edu.ar/sindicatura/ind
 - **ID de propuesta:** 1080
 - **Inscripción:** Abierta
 - **Fecha límite de inscripción:** 2027-03-31
-- **Última actualización de este registro (Argentina):** 2026-11-20 17:56:45
+- **Última actualización de este registro (Argentina):** 2026-11-30 12:57:58
 
 **Respuesta frecuente oficial (dato del CRM):**
 
@@ -288,7 +288,7 @@ La [nota institucional de la carrera](https://www.fce.unl.edu.ar/sindicatura/ind
 > Más información sobre la carrera: https://www\.fce\.unl\.edu\.ar/sindicatura
 > Inscripciones y aranceles
 > Inscripciones abiertas: https://www\.fce\.unl\.edu\.ar/posgrado/categorias/inscripciones\-carreras/
-> Te enviamos adjunto el detalle de los valores de la matrícula para cada modalidad\. Asimismo, informamos los descuentos vigentes sobre dichos montos:
+> Te enviamos adjunto el detalle de los valores de la matrícula para cada modalidad\. Asimismo, informamos los descuentos vigentes sobre dichos montos \(inscripción mas cuotas\)
 > 25% – Recientes egresados FCE UNL \(últimos 6 meses\)
 > 25% – Docentes FCE UNL
 > 25% – Afiliados AEFIP
@@ -309,7 +309,7 @@ La [nota institucional de la carrera](https://www.fce.unl.edu.ar/sindicatura/ind
 - **ID de propuesta:** 1430
 - **Inscripción:** Abierta
 - **Fecha límite de inscripción:** 2027-03-31
-- **Última actualización de este registro (Argentina):** 2026-11-20 17:48:51
+- **Última actualización de este registro (Argentina):** 2026-11-30 12:52:43
 
 **Respuesta frecuente oficial (dato del CRM):**
 
@@ -323,7 +323,7 @@ La [nota institucional de la carrera](https://www.fce.unl.edu.ar/sindicatura/ind
 > Más información sobre la carrera: https://www\.fce\.unl\.edu\.ar/sindicatura
 > Inscripciones y aranceles
 > Inscripciones abiertas: https://www\.fce\.unl\.edu\.ar/posgrado/categorias/inscripciones\-carreras/
-> Te enviamos adjunto el detalle de los valores de la matrícula para cada modalidad\. Asimismo, informamos los descuentos vigentes sobre dichos montos:
+> Te enviamos adjunto el detalle de los valores de la matrícula para cada modalidad\. Asimismo, informamos los descuentos vigentes sobre dichos montos \(\(se aplican a inscripción mas cuotas\)
 > 25% – Recientes egresados FCE UNL \(últimos 6 meses\)
 > 25% – Docentes FCE UNL
 > 25% – Afiliados AEFIP

@@ -134,7 +134,7 @@ Nómina docente completa no publicada en fuentes oficiales; consultar con Secret
 - **ID de propuesta:** 1425
 - **Inscripción:** Abierta
 - **Fecha límite de inscripción:** 2026-12-31
-- **Última actualización de este registro (Argentina):** 2026-11-24 12:25:25
+- **Última actualización de este registro (Argentina):** 2026-11-30 12:50:33
 
 **Respuesta frecuente oficial (dato del CRM):**
 
@@ -144,8 +144,14 @@ Nómina docente completa no publicada en fuentes oficiales; consultar con Secret
 > A partir de una visión sistémica del desarrollo, la propuesta formativa se orienta a construir capacidades para la acción transformadora, combinando enfoques cuantitativos, cualitativos y participativos, con fuerte énfasis en la contextualización territorial\.
 > Es una carrera compartida entre la Facultad de Ciencias Económicas \(FCE\-UNL\) y la Facultad de Ciencias Exactas, Físicas y Naturales \(FCEFyN\-UNC\)\. Desarrollada en el marco del proyecto USGAT \(Unleashing Sustainable Growth through Applied Technologies\), financiado por el Programa Erasmus\+ \(CBHE\) de la Unión Europea, con la participación de 7 universidades de América Latina \(Colombia, Ecuador y Perú\) y 3 universidades europeas \(España e Italia\)\.
 > Para mas información podes acceder a: https://www\.fce\.unl\.edu\.ar/sitios/mids/
-> Su modalidad de dictado es presencial o vritual sincronica\.
+> Su modalidad de dictado es presencial con algunas instancias virtual sincrónica \(por zoom\)
 > Se encuentran abiertas las inscripciones ingresando en: https://www\.fce\.unl\.edu\.ar/posgrado/categorias/inscripciones\-carreras/
+> Adjuntamos valores de la matricula y detallamos descuentos \(en inscripcion y cada una de las cuotas\)
+> Recientes egresados FCE UNL  \(ultimos 6 meses\)	25%
+> Recientes egresados FCE UNL  \(hasta 5 años\)	15%
+> Profesionales matriculados CPCE y CCGE Santa Fe 	15%
+> Docentes FCE UNL	25%
+> AEFIP	25%
 > Quedamos a disposición ante cualquier consulta\.
 > Saludos
 > Secretaria de Posgrado

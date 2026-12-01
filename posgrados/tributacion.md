@@ -141,7 +141,7 @@ El [portal general de carreras de posgrado](https://www.fce.unl.edu.ar/posgrado/
 - **ID de propuesta:** 1077
 - **Inscripción:** Abierta
 - **Fecha límite de inscripción:** 2027-03-31
-- **Última actualización de este registro (Argentina):** 2026-11-20 17:55:28
+- **Última actualización de este registro (Argentina):** 2026-11-30 12:55:34
 
 **Respuesta frecuente oficial (dato del CRM):**
 
@@ -154,7 +154,7 @@ El [portal general de carreras de posgrado](https://www.fce.unl.edu.ar/posgrado/
 > Adjuntamos el detalle de los valores de la matrícula, disponibles bajo dos modalidades a elección:
 > Modalidad 1 \(Presencial\): asistencia a clases en la Facultad \(Moreno 2557, Santa Fe\)\.
 > Modalidad 2 \(Virtual sincrónica\): asistencia a clases a través de Zoom\.
-> Descuentos vigentes
+> Descuentos vigentes  \(se aplican a inscripción mas cuotas\)
 > 25% – Recientes egresados FCE UNL \(últimos 6 meses\)
 > 25% – Docentes FCE UNL
 > 25% – Afiliados AEFIP

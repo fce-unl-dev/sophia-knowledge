@@ -199,7 +199,7 @@ La facultad confirmó noviembre de 2026 como mes previsto de apertura para el ci
 - **ID de propuesta:** 1074
 - **Inscripción:** Abierta
 - **Fecha límite de inscripción:** 2027-03-31
-- **Última actualización de este registro (Argentina):** 2026-11-20 17:54:52
+- **Última actualización de este registro (Argentina):** 2026-11-30 12:55:11
 
 **Respuesta frecuente oficial (dato del CRM):**
 
@@ -217,7 +217,7 @@ La facultad confirmó noviembre de 2026 como mes previsto de apertura para el ci
 > Más información sobre el MBA: www\.fce\.unl\.edu\.ar/mba
 > Inscripciones y aranceles \(Ciclo 2027\)
 > Inscripciones abiertas: https://www\.fce\.unl\.edu\.ar/posgrado/categorias/inscripciones\-carreras/
-> Te enviamos adjunto el detalle de los valores de la matrícula\. Asimismo, informamos los descuentos vigentes:
+> Te enviamos adjunto el detalle de los valores de la matrícula\. Asimismo, informamos los descuentos vigentes \(se aplican a inscripción mas cuotas\)
 > 25% – Recientes egresados FCE UNL \(últimos 6 meses\)
 > 25% – Docentes FCE UNL
 > 25% – Afiliados AEFIP
