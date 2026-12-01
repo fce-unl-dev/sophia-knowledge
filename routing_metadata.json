@@ -888,6 +888,12 @@
       "title": "Ingreso 2026 a carreras de grado",
       "category": "Operativo"
     },
+    "operativos/planes-2027-aclaraciones.md": {
+      "sector": "grado",
+      "displayName": "Estudiantes de Grado",
+      "title": "Aclaraciones Oficiales — Planes de Estudio 2027 (CP, LA y LE)",
+      "category": "Operativo"
+    },
     "operativos/regimen-de-ensenanza.md": {
       "sector": "docentes",
       "displayName": "Docentes",
