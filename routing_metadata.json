@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-02",
   "description": "Metadatos de ruteo estático para derivar consultas de Luca según sector de contenido.",
   "stats": {
     "academica": 32,
@@ -12,7 +12,7 @@
     "posgrados_graduados": 35,
     "posgrados_cursos_sin_titulo": 28,
     "grado": 12,
-    "tramites_bedelia": 7,
+    "tramites_bedelia": 8,
     "normativa": 13
   },
   "mappings": {
@@ -889,8 +889,8 @@
       "category": "Operativo"
     },
     "operativos/planes-2027-aclaraciones.md": {
-      "sector": "grado",
-      "displayName": "Estudiantes de Grado",
+      "sector": "tramites_bedelia",
+      "displayName": "Trámites (No docentes y Bedelía)",
       "title": "Aclaraciones Oficiales — Planes de Estudio 2027 (CP, LA y LE)",
       "category": "Operativo"
     },
