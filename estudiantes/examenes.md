@@ -59,7 +59,7 @@
 
 ## Cronograma de Exámenes Finales (Snapshot Oficial)
 
-**Última actualización de planilla**: 2026-11-27
+**Última actualización de planilla**: 2026-12-02
 
 ### Primer turno 2026
 
@@ -425,10 +425,10 @@
 | 1/12/2026 | Martes | 3170 | Administración Pública | 15:00 Hs. | Desde el 24/11/2026 al 27/11/2026 |
 | 1/12/2026 | Martes | 2285 | Gestión de Sistemas Administrativos | 16:00 Hs | Desde el 24/11/2026 al 27/11/2026 |
 | 1/12/2026 | Martes | 5280 | Dirección Estratégica | 16:00 Hs | Desde el 24/11/2026 al 27/11/2026 |
-| 2/12/2026 | Miércoles | 3220 | Metodología de la Investigación | 09:00 Hs | Desde el 25/11/2026 al 30/11/2026 |
+| 2/12/2026 | Miércoles | 3220 | Metodología de la Investigación -  SUSPENDIDO | 09:00 Hs | Desde el 25/11/2026 al 30/11/2026 |
 | 2/12/2026 | Miércoles | 5160 | Teoría y Técnica Impositiva II | 09:00 Hs | Desde el 25/11/2026 al 30/11/2026 |
 | 2/12/2026 | Miércoles | 5285 | Gestión de la Innovación | 09:00 Hs | Desde el 25/11/2026 al 30/11/2026 |
-| 2/12/2026 | Miércoles | 3125 | Administración II | 09:00 Hs | Desde el 25/11/2026 al 30/11/2026 |
+| 2/12/2026 | Miércoles | 3125 | Administración II - SUSPENDIDO | 09:00 Hs | Desde el 25/11/2026 al 30/11/2026 |
 | 2/12/2026 | Miércoles | 2190 | Taller de Práctica Integradora I | 09:00 Hs | Desde el 25/11/2026 al 30/11/2026 |
 | 2/12/2026 | Miércoles | 4340 | Economía Laboral | 09:30 Hs | Desde el 25/11/2026 al 30/11/2026 |
 | 2/12/2026 | Miércoles | 2060 | Cálculo para Ciencias Económicas | 13:00 Hs | Desde el 25/11/2026 al 30/11/2026 |
@@ -442,20 +442,20 @@
 | 2/12/2026 | Miércoles | 5110 | Auditoría | 16:00 Hs. | Desde el 25/11/2026 al 30/11/2026 |
 | 2/12/2026 | Miércoles | 4135 | Contabilidad IV | 16:00 Hs. | Desde el 25/11/2026 al 30/11/2026 |
 | 2/12/2026 | Miércoles | 3365 | Macroeconomía II | 17:00 Hs. | Desde el 25/11/2026 al 30/11/2026 |
-| 3/12/2026 | Jueves | 1085 | Inglés - Idioma Extranjero II | 09:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
-| 3/12/2026 | Jueves | 1086 | Inglés - Idioma Extranjero I | 09:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
-| 3/12/2026 | Jueves | 1087 | Ciclo incial Idioma Extanjero - Acreditación Ingles | 09:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
-| 3/12/2026 | Jueves | 3085 | Inglés para las Ciencias Económicas | 09:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
+| 3/12/2026 | Jueves | 1085 | Inglés - Idioma Extranjero II - SUSPENDIDO | 09:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
+| 3/12/2026 | Jueves | 1086 | Inglés - Idioma Extranjero I - SUSPENDIDO | 09:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
+| 3/12/2026 | Jueves | 1087 | Ciclo incial Idioma Extanjero - Acreditación Ingles - SUSPENDIDO | 09:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
+| 3/12/2026 | Jueves | 3085 | Inglés para las Ciencias Económicas -  SUSPENDIDO | 09:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 5345 | Econometría | 09:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 4240 | Comercialización - LA | 09:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 5135 | Concursos y Títulos Valores - Final Escrito | 09:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 1035 | Instituciones de Derecho I | 14:30 Hs | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 4310 | Economía Monetaria | 14:30 Hs | Desde el 26/11/2026 al 1/12/2026 |
-| 3/12/2026 | Jueves | 2070 | Introducción a las Ciencias Sociales | 15:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
+| 3/12/2026 | Jueves | 2070 | Introducción a las Ciencias Sociales - SUSPENDIDO | 15:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 5360 | Economía Ambiental | 15:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 5260 | Sistemas de Información Gerencial | 15:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 4190 | Taller de Práctica Integradora II | 16:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
-| 3/12/2026 | Jueves | 4250 | Administración de Recursos Humanos | 16:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
+| 3/12/2026 | Jueves | 4250 | Administración de Recursos Humanos -  SUSPENDIDO | 16:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 5155 | Contabilidad V | 16:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 3335 | Matemática para Economistas | 17:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
 | 4/12/2026 | Viernes | 3040 | Costos y Gestión | 09:00 Hs | Desde el 27/11/2026 al 2/12/2026 |
@@ -471,7 +471,7 @@
 | 4/12/2026 | Viernes | 3130 | Derecho del Trabajo e Instituciones de la Seguridad Social | 15:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 4355 | Microeconomía II | 15:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 3370 | Sociología Económica | 15:00 Hs | Desde el 27/11/2026 al 2/12/2026 |
-| 4/12/2026 | Viernes | 5310 | Organización Industrial | 15:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
+| 4/12/2026 | Viernes | 5310 | Organización Industrial - SUSPENDIDO | 15:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 4160 | Finanzas Públicas | 15:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 4155 | Costos II | 17:00 Hs | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 5235 | Finanzas y Mercados de Capitales | 17:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
@@ -511,7 +511,7 @@
 | 16/12/2026 | Miércoles | 3220 | Metodología de la Investigación | 09:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 5160 | Teoría y Técnica Impositiva II | 09:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 5285 | Gestión de la Innovación | 09:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
-| 16/12/2026 | Miércoles | 3125 | Administración II | 09:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
+| 16/12/2026 | Miércoles | 3125 | Administración II -  SUSPENDIDO | 09:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 2190 | Taller de Práctica Integradora I | 09:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 4340 | Economía Laboral | 09:30 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 2060 | Cálculo para Ciencias Económicas | 13:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
@@ -538,7 +538,7 @@
 | 17/12/2026 | Jueves | 5360 | Economía Ambiental | 15:00 Hs. | Desde el 10/12/2026 al 15/12/2026 |
 | 17/12/2026 | Jueves | 5260 | Sistemas de Información Gerencial | 15:00 Hs. | Desde el 10/12/2026 al 15/12/2026 |
 | 17/12/2026 | Jueves | 4190 | Taller de Práctica Integradora II | 16:00 Hs | Desde el 10/12/2026 al 15/12/2026 |
-| 17/12/2026 | Jueves | 4250 | Administración de Recursos Humanos | 16:00 Hs. | Desde el 10/12/2026 al 15/12/2026 |
+| 17/12/2026 | Jueves | 4250 | Administración de Recursos Humanos -  SUSPENDIDO | 16:00 Hs. | Desde el 10/12/2026 al 15/12/2026 |
 | 17/12/2026 | Jueves | 5155 | Contabilidad V | 16:00 Hs. | Desde el 10/12/2026 al 15/12/2026 |
 | 17/12/2026 | Jueves | 3335 | Matemática para Economistas | 17:00 Hs. | Desde el 10/12/2026 al 15/12/2026 |
 | 18/12/2026 | Viernes | 3040 | Costos y Gestión | 09:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
@@ -767,5 +767,5 @@
 
 ---
 
-**Última revisión automática**: 2026-11-27 (candidato generado por scraper determinístico de estudiantes)
+**Última revisión automática**: 2026-12-02 (candidato generado por scraper determinístico de estudiantes)
 **Revisión humana**: pendiente
