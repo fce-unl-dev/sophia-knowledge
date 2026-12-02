@@ -20,6 +20,7 @@ import { execSync } from 'node:child_process';
 
 import { runStudentsScraper, STUDENT_TOPICS } from './scrape_students.mjs';
 import { classifyDiff } from './classify_diff.mjs';
+import { checkContentRegression } from './guards.mjs';
 
 const STUDENT_CATEGORY = 'Estudiantes';
 const DEFAULT_STATE_DIR = 'state/estudiantes';
@@ -101,25 +102,37 @@ export async function proposeStudentsUpdate({
     if (previousMarkdown === candidateMarkdown) {
       unchangedDocs.push(targetRelPath);
     } else {
-      if (!dryRun) {
-        await mkdir(dirname(targetAbsPath), { recursive: true });
-        await writeFile(targetAbsPath, candidateMarkdown, 'utf8');
-      }
-      if (previousMarkdown === null) createdDocs.push(targetRelPath);
-      else updatedDocs.push(targetRelPath);
+      const shrinkHit = previousMarkdown
+        ? checkContentRegression(candidateMarkdown, previousMarkdown, { label: targetRelPath })
+        : null;
+      if (shrinkHit) {
+        classifications.push({
+          path: targetRelPath,
+          decision: 'requires_review',
+          reason: shrinkHit.reason,
+          detailed_analysis: '',
+        });
+      } else {
+        if (!dryRun) {
+          await mkdir(dirname(targetAbsPath), { recursive: true });
+          await writeFile(targetAbsPath, candidateMarkdown, 'utf8');
+        }
+        if (previousMarkdown === null) createdDocs.push(targetRelPath);
+        else updatedDocs.push(targetRelPath);
 
-      // Clasificación de diff por IA o reglas
-      const classification = await classifyDiff(candidateMarkdown, previousMarkdown, {
-        sensitiveSections,
-        apiKey,
-        model,
-      });
-      classifications.push({
-        path: targetRelPath,
-        decision: classification.decision,
-        reason: classification.reason,
-        detailed_analysis: classification.detailed_analysis || '',
-      });
+        // Clasificación de diff por IA o reglas
+        const classification = await classifyDiff(candidateMarkdown, previousMarkdown, {
+          sensitiveSections,
+          apiKey,
+          model,
+        });
+        classifications.push({
+          path: targetRelPath,
+          decision: classification.decision,
+          reason: classification.reason,
+          detailed_analysis: classification.detailed_analysis || '',
+        });
+      }
     }
 
     if (!existingIndexPaths.has(targetRelPath)) {
@@ -173,26 +186,11 @@ export async function proposeStudentsUpdate({
   }
 
   const hasProposal = force || scraperReport.status !== 'unchanged' || docsChanged || addedIndexEntries.length > 0;
-  
-  let overallDecision = 'no_change';
-  let overallReason = 'No hay cambios materiales para proponer.';
-
-  if (hasProposal) {
-    overallDecision = 'auto_merge';
-    overallReason = 'Todos los cambios fueron clasificados como seguros para fusionar automáticamente.';
-
-    if (catalog.warnings?.length > 0) {
-      overallDecision = 'requires_review';
-      overallReason = 'Se detectaron warnings (advertencias) del scraper de estudiantes.';
-    }
-
-    const reviewRequiredDocs = classifications.filter((c) => c.decision === 'requires_review');
-    if (reviewRequiredDocs.length > 0) {
-      overallDecision = 'requires_review';
-      const paths = reviewRequiredDocs.map((d) => d.path).join(', ');
-      overallReason = `Los siguientes archivos requieren revisión: ${paths}`;
-    }
-  }
+  const { decision: overallDecision, reason: overallReason } = decideStudentsProposal({
+    hasProposal,
+    classifications,
+    noContentCount: summaryBase.no_content_count,
+  });
 
   const result = {
     ok: true,
@@ -217,6 +215,40 @@ export async function proposeStudentsUpdate({
   result.pr_summary = buildPrBody(result);
   await maybeWritePrBody(prBodyPath, result.pr_summary);
   return result;
+}
+
+export function decideStudentsProposal({
+  hasProposal = false,
+  classifications = [],
+  noContentCount = 0,
+} = {}) {
+  if (!hasProposal) {
+    return {
+      decision: 'no_change',
+      reason: 'No hay cambios materiales para proponer.',
+    };
+  }
+
+  const reviewRequiredDocs = classifications.filter((c) => c.decision === 'requires_review');
+  if (reviewRequiredDocs.length > 0) {
+    const paths = reviewRequiredDocs.map((d) => d.path).join(', ');
+    return {
+      decision: 'requires_review',
+      reason: `Los siguientes archivos requieren revisión: ${paths}`,
+    };
+  }
+
+  if (noContentCount > 0) {
+    return {
+      decision: 'requires_review',
+      reason: `Se detectaron ${noContentCount} tema(s) de estudiantes sin contenido útil.`,
+    };
+  }
+
+  return {
+    decision: 'auto_merge',
+    reason: 'Todos los cambios fueron clasificados como seguros para fusionar automáticamente.',
+  };
 }
 
 function normalizeStudentPath(path) {
