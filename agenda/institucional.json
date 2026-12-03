@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "refreshedAt": "2026-12-02T07:59:27.024Z",
+  "refreshedAt": "2026-12-03T12:35:40.507Z",
   "events": [
     {
       "date": "2026-12-03",
@@ -31,6 +31,11 @@
       "date": "2026-12-11",
       "title": "Lunch de Fin de Año",
       "url": "https://www.fce.unl.edu.ar/eventos/index.php?idEvento=989"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Reconocimiento Académico a Docentes - 2026",
+      "url": "https://www.fce.unl.edu.ar/eventos/index.php?idEvento=1016"
     },
     {
       "date": "2027-09-21",
