@@ -59,7 +59,7 @@
 
 ## Cronograma de Exámenes Finales (Snapshot Oficial)
 
-**Última actualización de planilla**: 2026-12-02
+**Última actualización de planilla**: 2026-12-04
 
 ### Primer turno 2026
 
@@ -457,7 +457,7 @@
 | 3/12/2026 | Jueves | 4190 | Taller de Práctica Integradora II | 16:00 Hs | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 4250 | Administración de Recursos Humanos -  SUSPENDIDO | 16:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
 | 3/12/2026 | Jueves | 5155 | Contabilidad V | 16:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
-| 3/12/2026 | Jueves | 3335 | Matemática para Economistas | 17:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
+| 3/12/2026 | Jueves | 3335 | Matemática para Economistas - SUSPENDIDO | 17:00 Hs. | Desde el 26/11/2026 al 1/12/2026 |
 | 4/12/2026 | Viernes | 3040 | Costos y Gestión | 09:00 Hs | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 3270 | Contabilidad para Administradores | 09:00 Hs | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 3380 | Economía del Sector Público | 09:00 Hs | Desde el 27/11/2026 al 2/12/2026 |
@@ -468,7 +468,7 @@
 | 4/12/2026 | Viernes | 1045 | Contabilidad I | 09:00 Hs | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 2025 | Informática | 15:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 3015 | Microeconomía | 15:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
-| 4/12/2026 | Viernes | 3130 | Derecho del Trabajo e Instituciones de la Seguridad Social | 15:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
+| 4/12/2026 | Viernes | 3130 | Derecho del Trabajo e Instituciones de la Seguridad Social - SUSPENDIDO | 15:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 4355 | Microeconomía II | 15:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 3370 | Sociología Económica | 15:00 Hs | Desde el 27/11/2026 al 2/12/2026 |
 | 4/12/2026 | Viernes | 5310 | Organización Industrial - SUSPENDIDO | 15:00 Hs. | Desde el 27/11/2026 al 2/12/2026 |
@@ -482,7 +482,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 9/12/2026 | Miércoles | 3160 | Habilitante de Sociedades | 09:00 Hs | Desde el 2/12/2026 al 7/12/2026 |
 | 9/12/2026 | Miércoles | 5135 | Habilitante de Concursos y Titulos Valores | 09:00 Hs | Desde el 2/12/2026 al 7/12/2026 |
-| 9/12/2026 | Miércoles | 3130 | Habilitante de Derecho del Trabajo e Instituciones de la Seguridad Social | 18:00 Hs | Desde el 2/12/2026 al 7/12/2026 |
+| 9/12/2026 | Miércoles | 3130 | Habilitante de Derecho del Trabajo e Instituciones de la Seguridad Social - SUSPENDIDO | 18:00 Hs | Desde el 2/12/2026 al 7/12/2026 |
 | 14/12/2026 | Lunes | 2265 | Psicología Organizacional y del Trabajo | 09:00 Hs | Desde el 7/12/2026 al 10/12/2026 |
 | 14/12/2026 | Lunes | 1015 | Matemática Como Lenguaje | 09:00 Hs | Desde el 7/12/2026 al 10/12/2026 |
 | 14/12/2026 | Lunes | 5145 | Administración III | 09:00 Hs | Desde el 7/12/2026 al 10/12/2026 |
@@ -516,7 +516,7 @@
 | 16/12/2026 | Miércoles | 4340 | Economía Laboral | 09:30 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 2060 | Cálculo para Ciencias Económicas | 13:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 1055 | Introducción a la Economía | 19:00 Hs. | Desde el 9/12/2026 al 14/12/2026 |
-| 16/12/2026 | Miércoles | 2035 | Contabilidad II | 16:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
+| 16/12/2026 | Miércoles | 2035 | Contabilidad II -  SUSPENDIDO | 16:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 5320 | Política Económica Argentina | 15:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 4210 | Sociología de las Organizaciones | 15:00 Hs. | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 3235 | Instituciones de Derecho III | 16:00 Hs. | Desde el 9/12/2026 al 14/12/2026 |
@@ -546,12 +546,12 @@
 | 18/12/2026 | Viernes | 3380 | Economía del Sector Público | 09:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 3250 | Planeamiento y Control | 09:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 3160 | Sociedades - Final Escrito | 09:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
-| 18/12/2026 | Viernes | 3360 | Historia y Estructura Económica Argentina | 09:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
-| 18/12/2026 | Viernes | 5070 | Historia Social y Económica Argentina | 09:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
+| 18/12/2026 | Viernes | 3360 | Historia Social y Económica Argentina -  SUSPENDIDO | 09:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
+| 18/12/2026 | Viernes | 5070 | Historia y Estructura Económica Argentina -  SUSPENDIDO | 09:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 1045 | Contabilidad I | 09:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 2025 | Informática | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 3015 | Microeconomía | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
-| 18/12/2026 | Viernes | 3130 | Derecho del Trabajo e Instituciones de la Seguridad Social | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
+| 18/12/2026 | Viernes | 3130 | Derecho del Trabajo e Instituciones de la Seguridad Social - SUSPENDIDO | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 4355 | Microeconomía II | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 3370 | Sociología Económica | 15:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 5310 | Organización Industrial | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
@@ -767,5 +767,5 @@
 
 ---
 
-**Última revisión automática**: 2026-12-02 (candidato generado por scraper determinístico de estudiantes)
+**Última revisión automática**: 2026-12-04 (candidato generado por scraper determinístico de estudiantes)
 **Revisión humana**: pendiente
