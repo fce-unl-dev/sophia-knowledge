@@ -13,6 +13,8 @@
 | `academica/calendario-academico.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `academica/cambio-2026-de-planes-de-estudio.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `academica/contador-publico-nacional.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
+| `academica/diplomatura-universitaria-en-administracion-y-gestion-de-consorcios.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
+| `academica/diplomatura-universitaria-en-criptomoendas-y-blockchain.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `academica/diplomatura-universitaria-superior-en-fortalecimiento-y-desarrollo-de-las-empresas-familiares.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `academica/ingreso-grado.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `academica/licenciado-en-administracion.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |

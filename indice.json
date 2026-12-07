@@ -1,6 +1,6 @@
 {
-  "version": 83,
-  "lastUpdated": "2026-12-04",
+  "version": 84,
+  "lastUpdated": "2026-12-07",
   "description": "Índice de archivos MD que componen la base de conocimiento de Sophia. Cada entry tiene path relativo al raíz del repo, descripción corta para el agente, categoría y código de programa si aplica. Los cursos de formación se indexan como un MD por curso para evitar duplicación con documentos agregados.",
   "items": [
     {
@@ -116,6 +116,18 @@
       "title": "Tecnicatura Universitaria en Control y Auditoría Gubernamental",
       "category": "Académica",
       "canonicalUrl": "https://www.fce.unl.edu.ar/academica/tecnicatura-universitaria-en-control-y-auditoria-gubernamental/"
+    },
+    {
+      "path": "academica/diplomatura-universitaria-en-administracion-y-gestion-de-consorcios.md",
+      "title": "Diplomatura Universitaria en Administración y Gestión de Consorcios",
+      "category": "Académica",
+      "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-administracion-y-gestion-de-consorcios/"
+    },
+    {
+      "path": "academica/diplomatura-universitaria-en-criptomoendas-y-blockchain.md",
+      "title": "Diplomatura Universitaria en Criptomoendas y Blockchain.",
+      "category": "Académica",
+      "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-criptomoendas-y-blockchain/"
     },
     {
       "path": "ciencia/actividades-de-investigacion.md",
