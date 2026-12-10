@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-04",
+  "lastUpdated": "2026-12-07",
   "description": "Metadatos de ruteo estático para derivar consultas de Luca según sector de contenido.",
   "stats": {
-    "academica": 32,
+    "academica": 34,
     "institucional": 24,
     "ciencia": 22,
     "extension": 6,
@@ -128,6 +128,18 @@
       "sector": "posgrados_cursos_sin_titulo",
       "displayName": "Oferta sin título de grado (cursos, diplomaturas y tecnicaturas)",
       "title": "Tecnicatura Universitaria en Control y Auditoría Gubernamental",
+      "category": "Académica"
+    },
+    "academica/diplomatura-universitaria-en-administracion-y-gestion-de-consorcios.md": {
+      "sector": "academica",
+      "displayName": "Académica",
+      "title": "Diplomatura Universitaria en Administración y Gestión de Consorcios",
+      "category": "Académica"
+    },
+    "academica/diplomatura-universitaria-en-criptomoendas-y-blockchain.md": {
+      "sector": "academica",
+      "displayName": "Académica",
+      "title": "Diplomatura Universitaria en Criptomoendas y Blockchain.",
       "category": "Académica"
     },
     "ciencia/actividades-de-investigacion.md": {
