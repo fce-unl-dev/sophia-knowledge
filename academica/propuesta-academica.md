@@ -27,7 +27,7 @@
 - Diplomatura Universitaria en Gestión Financiera del Sector Público
 - Diplomatura Universitaria en Gestión para el Trabajo en Organizaciones
 - Diplomatura Universitaria en Administración y Gestión de Consorcios
-- Diplomatura Universitaria en Criptomoendas y Blockchain.
+- Diplomatura Universitaria en Criptomonedas y Blockchain.
 - Diplomatura Universitaria en Dirección, Innovación y Gestión para Pymes.
 - 2 Carreras de Pregrado con modalidad a distancia
 - Tecnicatura en Administración y Gestión Pública
@@ -72,5 +72,5 @@
 
 ---
 
-**Última revisión automática**: 2026-12-07 (candidato generado por el scraper de secciones WordPress)
+**Última revisión automática**: 2026-12-10 (candidato generado por el scraper de secciones WordPress)
 **Revisión humana**: pendiente

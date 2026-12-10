@@ -9,6 +9,7 @@
 
 - Académica » Diplomatura Universitaria en Administración y Gestión de Consorcios
 - Diplomatura Universitaria en Administración y Gestión de Consorcios
+- INGRESAR AL SITIO WEB
 - Naturaleza Académica: Trayecto formativo de educación continua orientado a la capacitación, actualización y perfeccionamiento profesional permanente, encuadrado en la Resolución C.S. Nº 299/22 de la UNL. No constituye carrera de posgrado ni otorga título habilitante.
 - Instituciones Organizadoras y Aval Académico: Iniciativa académica conjunta y compartida entre la Facultad de Ciencias Económicas de la Universidad Nacional del Litoral (FCE – UNL), la Facultad de Ciencias Económicas y Estadística de la Universidad Nacional de Rosario (FCEyE – UNR) y la Cámara de Administradores de Edificios en Propiedad Horizontal, Fideicomisos Constructivos, Conjuntos Inmobiliarios y Desarrollos Urbanos de la Provincia de Santa Fe – Primera Circunscripción (CAPH Santa Fe).
 - Respaldo Normativo: Aprobada por el Consejo Directivo de la FCE-UNL mediante Resolución C.D. Nº 683/26 (Expediente FCE-1300649-26).
@@ -29,5 +30,5 @@
 
 ---
 
-**Última revisión automática**: 2026-12-07 (candidato generado por el scraper de secciones WordPress)
+**Última revisión automática**: 2026-12-10 (candidato generado por el scraper de secciones WordPress)
 **Revisión humana**: pendiente
