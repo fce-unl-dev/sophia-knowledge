@@ -159,6 +159,7 @@
 | `estudiantes/sica.md` | Pendiente / N/D | 🔴 N/D | 🟢 -15 d (2026-12-04) |
 | `estudiantes/siu-guarani.md` | Pendiente / N/D | 🔴 N/D | 🟢 -15 d (2026-12-04) |
 | `estudiantes/tramites-internos.md` | Pendiente / N/D | 🔴 N/D | 🟢 -15 d (2026-12-04) |
+| `diplomaturas/gfsp.md` | Draft autogenerado | 🟡 -20 d (2026-12-10) | 🟢 -21 d (2026-12-10) |
 | `posgrado-general/becas-docentes.md` | Revisado | 🔴 183 d (2026-05-21) | 🔴 185 d (2026-05-18) |
 | `posgrado-general/carreras-otras-unidades-overview.md` | Revisado | 🔴 183 d (2026-05-21) | 🔴 185 d (2026-05-18) |
 | `posgrado-general/cursos-overview.md` | Revisado | 🔴 183 d (2026-05-21) | 🔴 185 d (2026-05-18) |
@@ -176,7 +177,6 @@
 | `compartidos/mdypp.md` | Revisado | 🟢 71 d (2026-09-10) | 🔴 70 d (2026-09-10) |
 | `compartidos/negocios-agroalimentarios.md` | Revisado | 🟢 71 d (2026-09-10) | 🔴 70 d (2026-09-10) |
 | `diplomaturas/diplomercados.md` | Revisado | 🟢 71 d (2026-09-10) | 🔴 70 d (2026-09-10) |
-| `diplomaturas/gfsp.md` | Revisado | 🟢 71 d (2026-09-10) | 🔴 70 d (2026-09-10) |
 | `posgrados/diplotributos.md` | Revisado | 🟢 71 d (2026-09-10) | 🔴 70 d (2026-09-10) |
 | `posgrados/maea.md` | Revisado | 🟢 71 d (2026-09-10) | 🔴 70 d (2026-09-10) |
 | `posgrados/maf.md` | Revisado | 🟢 71 d (2026-09-10) | 🔴 70 d (2026-09-10) |

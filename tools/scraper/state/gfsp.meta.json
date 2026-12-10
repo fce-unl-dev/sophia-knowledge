@@ -2,8 +2,8 @@
   "slug": "gfsp",
   "url": "https://www.fce.unl.edu.ar/gfsp/",
   "strategy": "fce-microsite",
-  "content_hash": "9ba8c611b9d71beed1ee3eaa9b7fa1a34bedea84b3e3aca070fa75dbc4db1796",
-  "previous_hash": "92b5511a7493c1a4d615ed3823d2e0a01c67be5391ab05b92a7364a0cc3d7caf",
+  "content_hash": "fb0e4fae12d5847afc3bea2028b6928aa097646ebd728c887a9df4ae6686efd2",
+  "previous_hash": "9ba8c611b9d71beed1ee3eaa9b7fa1a34bedea84b3e3aca070fa75dbc4db1796",
   "pages_count": 12,
   "pages": [
     {
@@ -59,7 +59,7 @@
     {
       "url": "https://www.fce.unl.edu.ar/gfsp/index.php?act=showCategoria&id=185",
       "title": "Informes e Inscripción",
-      "length": 930
+      "length": 939
     },
     {
       "url": "https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=233",
@@ -67,6 +67,6 @@
       "length": 455
     }
   ],
-  "scraped_at": "2026-09-10T10:22:59.411Z",
-  "last_checked_at": "2026-09-10T10:22:59.411Z"
+  "scraped_at": "2026-12-10T21:41:33.033Z",
+  "last_checked_at": "2026-12-10T21:41:33.033Z"
 }
