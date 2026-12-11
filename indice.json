@@ -1,6 +1,6 @@
 {
-  "version": 84,
-  "lastUpdated": "2026-12-07",
+  "version": 85,
+  "lastUpdated": "2026-12-10",
   "description": "Índice de archivos MD que componen la base de conocimiento de Sophia. Cada entry tiene path relativo al raíz del repo, descripción corta para el agente, categoría y código de programa si aplica. Los cursos de formación se indexan como un MD por curso para evitar duplicación con documentos agregados.",
   "items": [
     {
@@ -128,6 +128,12 @@
       "title": "Diplomatura Universitaria en Criptomoendas y Blockchain.",
       "category": "Académica",
       "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-criptomoendas-y-blockchain/"
+    },
+    {
+      "path": "academica/diplomatura-universitaria-en-criptomonedas-y-blockchain.md",
+      "title": "Diplomatura Universitaria en Criptomonedas y Blockchain.",
+      "category": "Académica",
+      "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-criptomonedas-y-blockchain/"
     },
     {
       "path": "ciencia/actividades-de-investigacion.md",
