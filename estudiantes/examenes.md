@@ -59,7 +59,7 @@
 
 ## Cronograma de Exámenes Finales (Snapshot Oficial)
 
-**Última actualización de planilla**: 2026-12-04
+**Última actualización de planilla**: 2026-12-12
 
 ### Primer turno 2026
 
@@ -486,7 +486,7 @@
 | 14/12/2026 | Lunes | 2265 | Psicología Organizacional y del Trabajo | 09:00 Hs | Desde el 7/12/2026 al 10/12/2026 |
 | 14/12/2026 | Lunes | 1015 | Matemática Como Lenguaje | 09:00 Hs | Desde el 7/12/2026 al 10/12/2026 |
 | 14/12/2026 | Lunes | 5145 | Administración III | 09:00 Hs | Desde el 7/12/2026 al 10/12/2026 |
-| 14/12/2026 | Lunes | 4230 | Administración de Operaciones | 18:00 Hs | Desde el 7/12/2026 al 10/12/2026 |
+| 14/12/2026 | Lunes | 4230 | Administración de Operaciones | 15:00 Hs | Desde el 7/12/2026 al 10/12/2026 |
 | 14/12/2026 | Lunes | 4020 | Matemática Financiera | 14:00 Hs | Desde el 7/12/2026 al 10/12/2026 |
 | 14/12/2026 | Lunes | 1025 | Administración I | 15:00 Hs. | Desde el 7/12/2026 al 10/12/2026 |
 | 14/12/2026 | Lunes | 2015 | Macroeconomía | 15:00 Hs. | Desde el 7/12/2026 al 10/12/2026 |
@@ -504,7 +504,7 @@
 | 15/12/2026 | Martes | 5215 | Inteligencia de Mercados | 14:00 Hs. | Desde el 8/12/2026 al 11/12/2026 |
 | 15/12/2026 | Martes | 3260 | Gestión y Políticas Públicas | 15:00 Hs. | Desde el 8/12/2026 al 11/12/2026 |
 | 15/12/2026 | Martes | 4350 | Evaluación de Proyectos | 15:00 Hs. | Desde el 8/12/2026 al 11/12/2026 |
-| 15/12/2026 | Martes | 5350 | Desarrollo Económico | 15:00 Hs. | Desde el 8/12/2026 al 11/12/2026 |
+| 15/12/2026 | Martes | 5350 | Desarrollo Económico | 09:00 Hs. | Desde el 8/12/2026 al 11/12/2026 |
 | 15/12/2026 | Martes | 3170 | Administración Pública | 15:00 Hs. | Desde el 8/12/2026 al 11/12/2026 |
 | 15/12/2026 | Martes | 2285 | Gestión de Sistemas Administrativos | 16:00 Hs | Desde el 8/12/2026 al 11/12/2026 |
 | 15/12/2026 | Martes | 5280 | Dirección Estratégica | 16:00 Hs | Desde el 8/12/2026 al 11/12/2026 |
@@ -514,7 +514,7 @@
 | 16/12/2026 | Miércoles | 3125 | Administración II -  SUSPENDIDO | 09:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 2190 | Taller de Práctica Integradora I | 09:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 4340 | Economía Laboral | 09:30 Hs | Desde el 9/12/2026 al 14/12/2026 |
-| 16/12/2026 | Miércoles | 2060 | Cálculo para Ciencias Económicas | 13:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
+| 16/12/2026 | Miércoles | 2060 | Cálculo para Ciencias Económicas - SUSPENDIDO | 13:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 1055 | Introducción a la Economía | 19:00 Hs. | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 2035 | Contabilidad II -  SUSPENDIDO | 16:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 5320 | Política Económica Argentina | 15:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
@@ -554,7 +554,7 @@
 | 18/12/2026 | Viernes | 3130 | Derecho del Trabajo e Instituciones de la Seguridad Social - SUSPENDIDO | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 4355 | Microeconomía II | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 3370 | Sociología Económica | 15:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
-| 18/12/2026 | Viernes | 5310 | Organización Industrial | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
+| 18/12/2026 | Viernes | 5310 | Organización Industrial - Suspendido | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 4160 | Finanzas Públicas | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 4155 | Costos II | 17:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 5235 | Finanzas y Mercados de Capitales | 17:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
@@ -767,5 +767,5 @@
 
 ---
 
-**Última revisión automática**: 2026-12-04 (candidato generado por scraper determinístico de estudiantes)
+**Última revisión automática**: 2026-12-12 (candidato generado por scraper determinístico de estudiantes)
 **Revisión humana**: pendiente
