@@ -165,8 +165,8 @@ Trabajo Final Integrador individual (60 hs). Plazo máximo: 3 años desde la ins
 
 - **ID de propuesta:** 1254
 - **Inscripción:** Abierta
-- **Fecha límite de inscripción:** 2027-03-31
-- **Última actualización de este registro (Argentina):** 2026-11-30 12:55:52
+- **Fecha límite de inscripción:** 2027-03-21
+- **Última actualización de este registro (Argentina):** 2026-12-11 16:19:30
 
 **Respuesta frecuente oficial (dato del CRM):**
 
@@ -192,8 +192,6 @@ Trabajo Final Integrador individual (60 hs). Plazo máximo: 3 años desde la ins
 > 15% – Profesionales matriculados en CPCE y CCGE Santa Fe
 > Quedamos a tu entera disposición ante cualquier consulta o aclaración adicional\.
 > Saludos cordiales,
->
->
 > Secretaria de Posgrado
 > FCE\-UNL
 > Email posgrado@fce\.unl\.edu\.ar

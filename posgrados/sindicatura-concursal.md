@@ -308,8 +308,8 @@ La [nota institucional de la carrera](https://www.fce.unl.edu.ar/sindicatura/ind
 
 - **ID de propuesta:** 1430
 - **Inscripción:** Abierta
-- **Fecha límite de inscripción:** 2027-03-31
-- **Última actualización de este registro (Argentina):** 2026-11-30 12:52:43
+- **Fecha límite de inscripción:** 2027-03-21
+- **Última actualización de este registro (Argentina):** 2026-12-11 16:19:45
 
 **Respuesta frecuente oficial (dato del CRM):**
 

@@ -10,7 +10,7 @@
     {
       "kind": "carreras",
       "id": "carreras:1073",
-      "updatedAtMs": 1795207937000,
+      "updatedAtMs": 1796998675000,
       "contentHash": "e609be42fdc59d37277a3ce38d154484a4f606d248ac534b7ba4bd0db8b955a2"
     },
     {
@@ -82,7 +82,7 @@
     {
       "kind": "carreras",
       "id": "carreras:1217",
-      "updatedAtMs": 1796933526000,
+      "updatedAtMs": 1797045758000,
       "contentHash": "4aa9120e4bc0d7f6f167e0acf6099f62807289d2adff966ccc5751571dd79eb0"
     },
     {
@@ -100,8 +100,8 @@
     {
       "kind": "carreras",
       "id": "carreras:1254",
-      "updatedAtMs": 1796054152000,
-      "contentHash": "0e0f97821a1beb7409ab0b50f5f9d86e36f6b583d247b3ac2463e15834c44aea"
+      "updatedAtMs": 1797016770000,
+      "contentHash": "66bd283ee978bb04631a7ab7f73e537e41f8e7d1c4fe69fac0b53b3f4963f09c"
     },
     {
       "kind": "carreras",
@@ -154,8 +154,8 @@
     {
       "kind": "carreras",
       "id": "carreras:1430",
-      "updatedAtMs": 1796053963000,
-      "contentHash": "2f0d0f28ac3b0c9ef751710807051fc8abff487ae35375cbef9073d0f39cb133"
+      "updatedAtMs": 1797016785000,
+      "contentHash": "aee0d76572f404efc5dcc55b1bf4ad0b4f177397328be9d18c60f9ac892827b0"
     },
     {
       "kind": "cursos",
@@ -226,7 +226,7 @@
     {
       "kind": "cursos",
       "id": "cursos:1405",
-      "updatedAtMs": 1796933527000,
+      "updatedAtMs": 1797045758000,
       "contentHash": "bfa11613fe965de5e8520eba11a45a6eab71fe81d8d7adcade32b32e24a95036"
     },
     {
