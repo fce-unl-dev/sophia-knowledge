@@ -33,5 +33,5 @@
 
 ---
 
-**Última revisión automática**: 2026-12-12 (candidato generado por scraper determinístico de estudiantes)
+**Última revisión automática**: 2026-12-16 (candidato generado por scraper determinístico de estudiantes)
 **Revisión humana**: pendiente
