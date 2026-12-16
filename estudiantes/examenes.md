@@ -59,7 +59,7 @@
 
 ## Cronograma de Exámenes Finales (Snapshot Oficial)
 
-**Última actualización de planilla**: 2026-12-12
+**Última actualización de planilla**: 2026-12-16
 
 ### Primer turno 2026
 
@@ -513,7 +513,7 @@
 | 16/12/2026 | Miércoles | 5285 | Gestión de la Innovación | 09:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 3125 | Administración II -  SUSPENDIDO | 09:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 2190 | Taller de Práctica Integradora I | 09:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
-| 16/12/2026 | Miércoles | 4340 | Economía Laboral | 09:30 Hs | Desde el 9/12/2026 al 14/12/2026 |
+| 16/12/2026 | Miércoles | 4340 | Economía Laboral - SUSPENDIDO | 09:30 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 2060 | Cálculo para Ciencias Económicas - SUSPENDIDO | 13:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 1055 | Introducción a la Economía | 19:00 Hs. | Desde el 9/12/2026 al 14/12/2026 |
 | 16/12/2026 | Miércoles | 2035 | Contabilidad II -  SUSPENDIDO | 16:00 Hs | Desde el 9/12/2026 al 14/12/2026 |
@@ -557,7 +557,7 @@
 | 18/12/2026 | Viernes | 5310 | Organización Industrial - Suspendido | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 4160 | Finanzas Públicas | 15:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
 | 18/12/2026 | Viernes | 4155 | Costos II | 17:00 Hs | Desde el 11/12/2026 al 16/12/2026 |
-| 18/12/2026 | Viernes | 5235 | Finanzas y Mercados de Capitales | 17:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
+| 18/12/2026 | Viernes | 5235 | Finanzas y Mercados de Capitales | 14:00 Hs. | Desde el 11/12/2026 al 16/12/2026 |
 
 ### Séptimo turno 2026
 
@@ -639,7 +639,7 @@
 | 15/2/2027 | Lunes | 5310 | Organización Industrial | 15:00 Hs. | Desde el 8/2/2027 al 11/2/2027 |
 | 15/2/2027 | Lunes | 4160 | Finanzas Públicas | 15:00 Hs. | Desde el 8/2/2027 al 11/2/2027 |
 | 15/2/2027 | Lunes | 4155 | Costos II | 17:00 Hs | Desde el 8/2/2027 al 11/2/2027 |
-| 15/2/2027 | Lunes | 5235 | Finanzas y Mercados de Capitales | 17:00 Hs. | Desde el 8/2/2027 al 11/2/2027 |
+| 15/2/2027 | Lunes | 5235 | Finanzas y Mercados de Capitales | 14:00 Hs. | Desde el 8/2/2027 al 11/2/2027 |
 | 15/2/2027 | Lunes | 4230 | Administración de Operaciones | 18:00 Hs | Desde el 8/2/2027 al 11/2/2027 |
 
 ### Octavo turno 2026
@@ -723,7 +723,7 @@
 | 26/2/2027 | Viernes | 5310 | Organización Industrial | 15:00 Hs. | Desde el 19/2/2027 al 24/2/2027 |
 | 26/2/2027 | Viernes | 4160 | Finanzas Públicas | 15:00 Hs. | Desde el 19/2/2027 al 24/2/2027 |
 | 26/2/2027 | Viernes | 4155 | Costos II | 17:00 Hs | Desde el 19/2/2027 al 24/2/2027 |
-| 26/2/2027 | Viernes | 5235 | Finanzas y Mercados de Capitales | 17:00 Hs. | Desde el 19/2/2027 al 24/2/2027 |
+| 26/2/2027 | Viernes | 5235 | Finanzas y Mercados de Capitales | 14:00 Hs. | Desde el 19/2/2027 al 24/2/2027 |
 
 ## Enlaces y sistemas relacionados
 
@@ -767,5 +767,5 @@
 
 ---
 
-**Última revisión automática**: 2026-12-12 (candidato generado por scraper determinístico de estudiantes)
+**Última revisión automática**: 2026-12-16 (candidato generado por scraper determinístico de estudiantes)
 **Revisión humana**: pendiente

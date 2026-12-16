@@ -12,9 +12,8 @@
 
 - Estudiantes » INGRESO 2026
 - INGRESO 2026
-- INFORMACIÓN IMPORTANTE: INGRESO 2026.
-- Se informa que por Resolución CS Nº118, se extiende la presentación de la constancia de “Titulo secundario en tramite” hasta el día 11 de mayo de 2026 inclusive, siendo esta fecha limite para su presentación a través del sistema SIGEST.
-- Aquellos estudiantes que no completen dicho tramite, NO podrán continuar con sus estudios universitarios.
+- Estimados/as estudiantes:
+- Les avisamos que se encuentra abierta la inscripción a examen hasta el día jueves 17/12/2026 de la asignatura “Resolución de problemas y competencias lecto-cognitivas en el área de Ciencias Económicas”. Los y las estudiantes que hayan aprobado el examen del día 03/08/2026 deberán inscribirse a través de SIU Guaraní en la sección Exámenes Finales para visualizar su nota correspondiente.
 
 ## Enlaces y sistemas relacionados
 
@@ -33,5 +32,5 @@
 
 ---
 
-**Última revisión automática**: 2026-12-12 (candidato generado por scraper determinístico de estudiantes)
+**Última revisión automática**: 2026-12-16 (candidato generado por scraper determinístico de estudiantes)
 **Revisión humana**: pendiente

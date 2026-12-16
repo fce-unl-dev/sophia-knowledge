@@ -1,13 +1,13 @@
 {
   "slug": "estudiantes",
   "strategy": "fce-students-menu-topics",
-  "content_hash": "0bdc74cbb6a2ee70a9e9fa967e22129190aa46705523423055d7ceb6604624e3",
-  "previous_hash": "d33df205b0def654b3cb1e68ca40045c7f7218bdcd0fc0d2d0130268594779fd",
+  "content_hash": "ebfd02017dbaaaefdf4a46083b290712a45fc5a4bc7d1c315f356aec20fd82e2",
+  "previous_hash": "0bdc74cbb6a2ee70a9e9fa967e22129190aa46705523423055d7ceb6604624e3",
   "status": "changed",
   "topics_count": 14,
   "candidates_count": 14,
   "excluded_count": 1,
   "warnings_count": 8,
-  "scraped_at": "2026-12-12T01:22:21.892Z",
-  "last_checked_at": "2026-12-12T01:22:21.892Z"
+  "scraped_at": "2026-12-16T03:38:22.476Z",
+  "last_checked_at": "2026-12-16T03:38:22.476Z"
 }
