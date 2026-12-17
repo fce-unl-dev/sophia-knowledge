@@ -1,6 +1,6 @@
 {
   "version": 87,
-  "lastUpdated": "2026-12-16",
+  "lastUpdated": "2026-12-17",
   "description": "Índice de archivos MD que componen la base de conocimiento de Sophia. Cada entry tiene path relativo al raíz del repo, descripción corta para el agente, categoría y código de programa si aplica. Los cursos de formación se indexan como un MD por curso para evitar duplicación con documentos agregados.",
   "items": [
     {
@@ -56,6 +56,24 @@
       "title": "Contador Público/ Contador Público Nacional",
       "category": "Académica",
       "canonicalUrl": "https://www.fce.unl.edu.ar/academica/contador-publico-nacional/"
+    },
+    {
+      "path": "academica/diplomatura-universitaria-en-administracion-y-gestion-de-consorcios.md",
+      "title": "Diplomatura Universitaria en Administración y Gestión de Consorcios",
+      "category": "Académica",
+      "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-administracion-y-gestion-de-consorcios/"
+    },
+    {
+      "path": "academica/diplomatura-universitaria-en-criptomoendas-y-blockchain.md",
+      "title": "Diplomatura Universitaria en Criptomoendas y Blockchain.",
+      "category": "Académica",
+      "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-criptomoendas-y-blockchain/"
+    },
+    {
+      "path": "academica/diplomatura-universitaria-en-criptomonedas-y-blockchain.md",
+      "title": "Diplomatura Universitaria en Criptomonedas y Blockchain.",
+      "category": "Académica",
+      "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-criptomonedas-y-blockchain/"
     },
     {
       "path": "academica/diplomatura-universitaria-superior-en-fortalecimiento-y-desarrollo-de-las-empresas-familiares.md",
@@ -116,24 +134,6 @@
       "title": "Tecnicatura Universitaria en Control y Auditoría Gubernamental",
       "category": "Académica",
       "canonicalUrl": "https://www.fce.unl.edu.ar/academica/tecnicatura-universitaria-en-control-y-auditoria-gubernamental/"
-    },
-    {
-      "path": "academica/diplomatura-universitaria-en-administracion-y-gestion-de-consorcios.md",
-      "title": "Diplomatura Universitaria en Administración y Gestión de Consorcios",
-      "category": "Académica",
-      "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-administracion-y-gestion-de-consorcios/"
-    },
-    {
-      "path": "academica/diplomatura-universitaria-en-criptomoendas-y-blockchain.md",
-      "title": "Diplomatura Universitaria en Criptomoendas y Blockchain.",
-      "category": "Académica",
-      "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-criptomoendas-y-blockchain/"
-    },
-    {
-      "path": "academica/diplomatura-universitaria-en-criptomonedas-y-blockchain.md",
-      "title": "Diplomatura Universitaria en Criptomonedas y Blockchain.",
-      "category": "Académica",
-      "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-criptomonedas-y-blockchain/"
     },
     {
       "path": "ciencia/actividades-de-investigacion.md",
@@ -356,6 +356,13 @@
       "canonicalUrl": "https://drive.google.com/file/d/1bIMjp96BgyQvs_mInElLkHSO-be_-xNn/view?usp=drivesdk"
     },
     {
+      "path": "complementos/04-posgrado-info-costos-carrera-para-la-ia.md",
+      "title": "Info costos carrera para la IA",
+      "category": "Complementario",
+      "sector": "posgrados_graduados",
+      "canonicalUrl": "https://docs.google.com/spreadsheets/d/1z9qO4IpYjOW5jC2ccsRHUaqnFmK0rOWX9Tzy6rneY_k/edit?usp=drivesdk"
+    },
+    {
       "path": "complementos/04-posgrado-manual-alumnos-carga-de-comprobantes-de-pago.md",
       "title": "Manual para la Carga de Comprobantes de Pago en el Sistema de Posgrado",
       "category": "Complementario",
@@ -396,6 +403,132 @@
       "category": "Complementario",
       "sector": "normativa",
       "canonicalUrl": "https://drive.google.com/file/d/1c6t6L6fggKeeQ_cPRiUBYMpt6vRymCmn/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-cpn-res-c-s-n-503-del-25-10-18-expte-n-fce-0941908-18-aprueba-correlatividades-contador-publico.md",
+      "title": "CPN Res_ C_S_ Nº 503 del 25-10-18 Expte_ Nº FCE-0941908-18 Aprueba Correlatividades Contador Publico",
+      "category": "Complementario",
+      "sector": "normativa",
+      "canonicalUrl": "https://drive.google.com/file/d/1sa3DjCYyY_lLh0zkKsUZzFb2rYvuBWqT/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-cpn-res-c-s-nordm-502-del-25-10-18-expte-nordmfce-0941917-18-modificacion-plan-de-estudios-contador-publico.md",
+      "title": "CPN Res. C.S. 502 del 25-10-18 Expte. FCE-0941917-18 Modificación Plan de Estudios Contador Público",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/16YPLZ1JP45NyvZKgNdxhQTunMERmWjJ6/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-la-441-25-fce-1246305-25-correlatividades-lic-administracion.md",
+      "title": "Régimen de Correlatividades de la Licenciatura en Administración (Res. C.S. N° 441/25)",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/1ZZutyUOhnsZTeZtyaGngkU4hdoaY0Mv7/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-la-res-c-s-nordm-631-del-12-12-19-expte-nordm-fce-1013236-19-plan-de-estudios-licenciatura-en-administracion-fce.md",
+      "title": "Resolución C.S. N° 631/19 - Plan de Estudios Licenciatura en Administración FCE",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/1apuo0yvftD1k4HOSjaaM_6q54KO2jThK/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-le-res-c-s-nordm-632-del-12-12-19-expte-nordm-fce-1013235-19-modifica-plan-estudio-licenciatura-en-economia.md",
+      "title": "Resolución C.S. N° 632/19 - Modificación del Plan de Estudios de la Licenciatura en Economía",
+      "category": "Complementario",
+      "sector": "normativa",
+      "canonicalUrl": "https://drive.google.com/file/d/1we5MI_o4kH1gw1n21OjWFXZ-Olwad7zO/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-le-res-c-s-nordm-635-del-12-12-19-expte-nordm-fce-1013240-19-aprob-correlatividades-licenciatura-en-economia.md",
+      "title": "Resolución C.S. N° 635/19 - Régimen de Correlatividades Licenciatura en Economía",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/1V21bp5d6Yuv6FqKJemfMpKZCcEtXhzNZ/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-cp-481-26-fce-1303853-26-modif-contador-publico.md",
+      "title": "Modificación del Plan de Estudios de la Carrera de Contador Público (Resolución CS N° 481/26)",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/1XBkB87WYxCmUiPu_rqAkAlnjK8SKH3CE/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-cp-482-26-fce-1303855-26-correlatividades-cp.md",
+      "title": "Régimen de Correlatividades de la carrera de Contador Público (Resolución CS n.º 482/26)",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/1nXq6P5uWg1kLpoeTwj5L9h-74Zp-eA8Z/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-cp-transicion-rdcd-fce-1305430-26-777.md",
+      "title": "CP - Transición - RDCD_FCE-1305430-26_777",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/120pDMK8yzOGfwJ_6Ls4DRRuhN1dSDYmD/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-la-483-26-fce-1303854-26-modif-lic-administracion.md",
+      "title": "RESOLUCIÓN CS N.º 483/26 - Modificación del Plan de Estudios de la Licenciatura en Administración",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/1NUDrdUVBtYsp2G196iNv0bzx-eBM_trm/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-la-484-26-fce-1303857-26-correlatividades-la.md",
+      "title": "Régimen de Correlatividades de la Licenciatura en Administración (Resolución CS n.º 484/26)",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/1BdwJt37fmzc9MHGz7tiywHFjlwOhndYj/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-la-transicion-rdcd-fce-1305428-26-778.md",
+      "title": "Plan de Transición y Régimen de Equivalencias para la Licenciatura en Administración (Resolución C.D. N° 778/26)",
+      "category": "Complementario",
+      "sector": "normativa",
+      "canonicalUrl": "https://drive.google.com/file/d/1FAIf8fQ-HCktD7NAZLjgg6Zn7FJBs2ly/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-le-485-26-fce-1303856-26-modif-lic-econom-a-0a.md",
+      "title": "Modificación del Plan de Estudios de la Licenciatura en Economía (Resolución CS N° 485/26)",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/1kJh90T4tVQ_GGf_xEf2H67xD3NuR2z3r/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-le-486-26-fce-1303858-26-correlatividades-lic-economia.md",
+      "title": "Régimen de Correlatividades - Licenciatura en Economía (Resolución C.S. N° 486/26)",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/1wrpVYQEhllK3_ofk7yDf_-SD449Vnqbs/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-le-transicion-rdcd-fce-1305429-26-779.md",
+      "title": "Plan de Transición de la Licenciatura en Economía (Resolución C.D. N° 779/26)",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://drive.google.com/file/d/1ulaKpbQjPxZxPK014dxwsYD-dBxpljXB/view?usp=drivesdk"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-propuesta-de-cursado-2027-cp-docx.md",
+      "title": "Propuesta de Cursado 2027 para Contador Público",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://docs.google.com/document/d/1Rks5nW21-ToK7mbGi8bm7aa7bc7jiB07/edit?usp=drivesdk&ouid=100797842743075400935&rtpof=true&sd=true"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-propuesta-de-cursado-2027-la-docx.md",
+      "title": "Propuesta de Cursado 2027 para la Licenciatura en Administración",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://docs.google.com/document/d/18HuoFJOtGyShGCD_kqVQfSAxkdHlznbG/edit?usp=drivesdk&ouid=100797842743075400935&rtpof=true&sd=true"
+    },
+    {
+      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-propuesta-de-cursado-2027-le-docx.md",
+      "title": "Propuesta de Cursado 2027 para la Licenciatura en Economía (LE)",
+      "category": "Complementario",
+      "sector": "academica",
+      "canonicalUrl": "https://docs.google.com/document/d/1QAaezloM7G-ww6bbsZnsf9GsIBmVfKun/edit?usp=drivesdk&ouid=100797842743075400935&rtpof=true&sd=true"
     },
     {
       "path": "cursos-posgrado/analisis-espacial-para-la-innovacion-en-el-desarrollo-sostenible.md",
@@ -534,6 +667,13 @@
       "category": "Diplomatura universitaria superior",
       "programCode": "DIPCRISIS",
       "canonicalUrl": "https://www.fce.unl.edu.ar/diploconcursos/"
+    },
+    {
+      "path": "diplomaturas/diplocripto.md",
+      "title": "Diplomatura Universitaria en Criptomoendas y Blockchain",
+      "category": "Diplomatura universitaria",
+      "programCode": "diplocripto",
+      "canonicalUrl": "https://www.fce.unl.edu.ar/sitios/diplocripto/"
     },
     {
       "path": "diplomaturas/diplomercados.md",
@@ -1087,139 +1227,6 @@
       "category": "Especialización",
       "programCode": "TRIB",
       "canonicalUrl": "https://fce.unl.edu.ar/tributacion/"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-propuesta-de-cursado-2027-cp-docx.md",
-      "title": "Propuesta de Cursado 2027 para Contador Público",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://docs.google.com/document/d/1Rks5nW21-ToK7mbGi8bm7aa7bc7jiB07/edit?usp=drivesdk&ouid=100797842743075400935&rtpof=true&sd=true"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-propuesta-de-cursado-2027-la-docx.md",
-      "title": "Propuesta de Cursado 2027 para la Licenciatura en Administración",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://docs.google.com/document/d/18HuoFJOtGyShGCD_kqVQfSAxkdHlznbG/edit?usp=drivesdk&ouid=100797842743075400935&rtpof=true&sd=true"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-propuesta-de-cursado-2027-le-docx.md",
-      "title": "Propuesta de Cursado 2027 para la Licenciatura en Economía (LE)",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://docs.google.com/document/d/1QAaezloM7G-ww6bbsZnsf9GsIBmVfKun/edit?usp=drivesdk&ouid=100797842743075400935&rtpof=true&sd=true"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-le-transicion-rdcd-fce-1305429-26-779.md",
-      "title": "Plan de Transición de la Licenciatura en Economía (Resolución C.D. N° 779/26)",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/1ulaKpbQjPxZxPK014dxwsYD-dBxpljXB/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-cp-transicion-rdcd-fce-1305430-26-777.md",
-      "title": "CP - Transición - RDCD_FCE-1305430-26_777",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/120pDMK8yzOGfwJ_6Ls4DRRuhN1dSDYmD/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-la-transicion-rdcd-fce-1305428-26-778.md",
-      "title": "Plan de Transición y Régimen de Equivalencias para la Licenciatura en Administración (Resolución C.D. N° 778/26)",
-      "category": "Complementario",
-      "sector": "normativa",
-      "canonicalUrl": "https://drive.google.com/file/d/1FAIf8fQ-HCktD7NAZLjgg6Zn7FJBs2ly/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-le-486-26-fce-1303858-26-correlatividades-lic-economia.md",
-      "title": "Régimen de Correlatividades - Licenciatura en Economía (Resolución C.S. N° 486/26)",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/1wrpVYQEhllK3_ofk7yDf_-SD449Vnqbs/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-le-485-26-fce-1303856-26-modif-lic-econom-a-0a.md",
-      "title": "Modificación del Plan de Estudios de la Licenciatura en Economía (Resolución CS N° 485/26)",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/1kJh90T4tVQ_GGf_xEf2H67xD3NuR2z3r/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-la-483-26-fce-1303854-26-modif-lic-administracion.md",
-      "title": "RESOLUCIÓN CS N.º 483/26 - Modificación del Plan de Estudios de la Licenciatura en Administración",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/1NUDrdUVBtYsp2G196iNv0bzx-eBM_trm/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-cpn-res-c-s-n-503-del-25-10-18-expte-n-fce-0941908-18-aprueba-correlatividades-contador-publico.md",
-      "title": "CPN Res_ C_S_ Nº 503 del 25-10-18 Expte_ Nº FCE-0941908-18 Aprueba Correlatividades Contador Publico",
-      "category": "Complementario",
-      "sector": "normativa",
-      "canonicalUrl": "https://drive.google.com/file/d/1sa3DjCYyY_lLh0zkKsUZzFb2rYvuBWqT/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-le-res-c-s-nordm-635-del-12-12-19-expte-nordm-fce-1013240-19-aprob-correlatividades-licenciatura-en-economia.md",
-      "title": "Resolución C.S. N° 635/19 - Régimen de Correlatividades Licenciatura en Economía",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/1V21bp5d6Yuv6FqKJemfMpKZCcEtXhzNZ/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-le-res-c-s-nordm-632-del-12-12-19-expte-nordm-fce-1013235-19-modifica-plan-estudio-licenciatura-en-economia.md",
-      "title": "Resolución C.S. N° 632/19 - Modificación del Plan de Estudios de la Licenciatura en Economía",
-      "category": "Complementario",
-      "sector": "normativa",
-      "canonicalUrl": "https://drive.google.com/file/d/1we5MI_o4kH1gw1n21OjWFXZ-Olwad7zO/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-la-res-c-s-nordm-631-del-12-12-19-expte-nordm-fce-1013236-19-plan-de-estudios-licenciatura-en-administracion-fce.md",
-      "title": "Resolución C.S. N° 631/19 - Plan de Estudios Licenciatura en Administración FCE",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/1apuo0yvftD1k4HOSjaaM_6q54KO2jThK/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-cpn-res-c-s-nordm-502-del-25-10-18-expte-nordmfce-0941917-18-modificacion-plan-de-estudios-contador-publico.md",
-      "title": "CPN Res. C.S. 502 del 25-10-18 Expte. FCE-0941917-18 Modificación Plan de Estudios Contador Público",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/16YPLZ1JP45NyvZKgNdxhQTunMERmWjJ6/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-anterior-la-441-25-fce-1246305-25-correlatividades-lic-administracion.md",
-      "title": "Régimen de Correlatividades de la Licenciatura en Administración (Res. C.S. N° 441/25)",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/1ZZutyUOhnsZTeZtyaGngkU4hdoaY0Mv7/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-cp-481-26-fce-1303853-26-modif-contador-publico.md",
-      "title": "Modificación del Plan de Estudios de la Carrera de Contador Público (Resolución CS N° 481/26)",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/1XBkB87WYxCmUiPu_rqAkAlnjK8SKH3CE/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/04-posgrado-info-costos-carrera-para-la-ia.md",
-      "title": "Info costos carrera para la IA",
-      "category": "Complementario",
-      "sector": "posgrados_graduados",
-      "canonicalUrl": "https://docs.google.com/spreadsheets/d/1z9qO4IpYjOW5jC2ccsRHUaqnFmK0rOWX9Tzy6rneY_k/edit?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-la-484-26-fce-1303857-26-correlatividades-la.md",
-      "title": "Régimen de Correlatividades de la Licenciatura en Administración (Resolución CS n.º 484/26)",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/1BdwJt37fmzc9MHGz7tiywHFjlwOhndYj/view?usp=drivesdk"
-    },
-    {
-      "path": "complementos/15-cambio-de-planes-de-estudio-2027-nuevo-cp-482-26-fce-1303855-26-correlatividades-cp.md",
-      "title": "Régimen de Correlatividades de la carrera de Contador Público (Resolución CS n.º 482/26)",
-      "category": "Complementario",
-      "sector": "academica",
-      "canonicalUrl": "https://drive.google.com/file/d/1nXq6P5uWg1kLpoeTwj5L9h-74Zp-eA8Z/view?usp=drivesdk"
     }
   ]
 }
