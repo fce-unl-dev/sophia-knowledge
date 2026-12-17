@@ -557,6 +557,12 @@
       "indice_path": "diplomaturas/diplocripto.md",
       "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/",
       "strategy": "fce-microsite"
+    },
+    {
+      "slug": "diploconsorcios",
+      "indice_path": "diplomaturas/diploconsorcios.md",
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios",
+      "strategy": "fce-microsite"
     }
   ]
 }
