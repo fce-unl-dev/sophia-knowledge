@@ -1,0 +1,92 @@
+{
+  "slug": "diploconsorcios",
+  "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios",
+  "strategy": "fce-microsite",
+  "content_hash": "06215defe564cd2bd012369d3284187c88396cc1223969dcbc9cd6ab849cc6d8",
+  "previous_hash": null,
+  "pages_count": 16,
+  "pages": [
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/",
+      "title": "Profesionalizá la gestión y administración de consorcios",
+      "length": 1063
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=334",
+      "title": "Fundamentación",
+      "length": 1416
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=335",
+      "title": "Objetivos generales y específicos",
+      "length": 1751
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=336",
+      "title": "Destinatarios y perfil de ingreso",
+      "length": 1349
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=337",
+      "title": "Competencias o perfil de egreso",
+      "length": 1139
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=338",
+      "title": "Estructura modular del plan de estudios",
+      "length": 658
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=339",
+      "title": "Detalle analítico por cada módulo",
+      "length": 5528
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=340",
+      "title": "Dinámica del cursado",
+      "length": 408
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=341",
+      "title": "Régimen de aprobación",
+      "length": 813
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=342",
+      "title": "Condiciones para obtener certificación de aprobación vs. asistencia",
+      "length": 318
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=343",
+      "title": "Dirección / Coordinación académica",
+      "length": 358
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=344",
+      "title": "Docentes / disertantes invitados",
+      "length": 575
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=345",
+      "title": "Paso a paso para inscribirse",
+      "length": 847
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=346",
+      "title": "Aranceles y formas de pago",
+      "length": 257
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showSubcategoria&id=347",
+      "title": "Canales de consulta",
+      "length": 636
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diploconsorcios/index.php?act=showNoticia&id=822",
+      "title": "Novedades",
+      "length": 649
+    }
+  ],
+  "scraped_at": "2026-12-17T18:32:16.629Z",
+  "last_checked_at": "2026-12-17T18:32:16.629Z"
+}
