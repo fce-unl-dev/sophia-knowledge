@@ -90,7 +90,7 @@ Equipo docente con experiencia en el campo académico y profesional en administr
 - **Fecha de inicio**: **2027-04**
 - **Estado**: Abierta
 - **Fuente del dato**: https://www.fce.unl.edu.ar/gfsp/index.php?act=showCategoria&id=185
-- **Última actualización del dato**: **2026-12-10**
+- **Última actualización del dato**: **2026-12-17**
 
 > Nota: Si la fecha indicada ya pasó respecto a la fecha actual, Luca debe declararlo explícitamente y derivar al contacto oficial para confirmar la próxima cohorte.
 
@@ -118,20 +118,20 @@ Equipo docente con experiencia en el campo académico y profesional en administr
 
 ## Fuentes consultadas
 
-- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=226 (Objetivos)
-- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=227 (Presentación de la carrera)
-- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=229 (Requisitos de ingreso)
-- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=224 (Duración)
-- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=228 (Destinatarios/as)
-- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=225 (Modalidad de dictado)
-- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=232 (Requisitos para la obtención de la Certificación Académica)
-- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=230 (Estructura curricular)
-- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=231 (Contenidos mínimos de las Asignaturas)
-- https://www.fce.unl.edu.ar/gfsp/index.php?act=showCategoria&id=185 (Informes e Inscripción)
-- https://www.fce.unl.edu.ar/academica/wp-content/uploads/sites/6/2018/09/Diplomatura-Gesti%C3%B3n-Financiera-2026.pdf (Dossier Informativo)
-- https://servicios.unl.edu.ar/bienestar/inscripcion/4857 (Link de inscripción online)
-- https://www.fce.unl.edu.ar/media/diplomaturas/inscripcionGFSP.pdf (Instructivo de inscripción)
+- https://www.fce.unl.edu.ar/gfsp/ (información de interés y fecha límite de inscripción)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=226 (objetivos)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=227 (presentación de la carrera)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=229 (requisitos de ingreso)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=224 (duración)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=228 (destinatarios/as)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=225 (modalidad de dictado)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=232 (requisitos para la obtención de la certificación académica)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=230 (estructura curricular)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=231 (contenidos mínimos de las asignaturas)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showCategoria&id=185 (informes e inscripción)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=233 (conducción FCE)
+- https://www.fce.unl.edu.ar/gfsp/index.php?act=showNoticia&id=820 (novedades e inscripciones abiertas)
 
 ---
 
-**Última revisión humana**: 2026-12-11
+**Última revisión humana**: PENDIENTE — draft autogenerado el 2026-12-17 por pipeline de scraping.

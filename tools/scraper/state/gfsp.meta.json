@@ -2,14 +2,14 @@
   "slug": "gfsp",
   "url": "https://www.fce.unl.edu.ar/gfsp/",
   "strategy": "fce-microsite",
-  "content_hash": "fb0e4fae12d5847afc3bea2028b6928aa097646ebd728c887a9df4ae6686efd2",
-  "previous_hash": "9ba8c611b9d71beed1ee3eaa9b7fa1a34bedea84b3e3aca070fa75dbc4db1796",
-  "pages_count": 12,
+  "content_hash": "ed59a4b4570deff200c7892b71fbb9fa8cabd7bc684589192947c5eb11b0223b",
+  "previous_hash": "fb0e4fae12d5847afc3bea2028b6928aa097646ebd728c887a9df4ae6686efd2",
+  "pages_count": 13,
   "pages": [
     {
       "url": "https://www.fce.unl.edu.ar/gfsp/",
       "title": "INFORMACIÓN DE INTERÉS",
-      "length": 27
+      "length": 291
     },
     {
       "url": "https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=226",
@@ -59,14 +59,19 @@
     {
       "url": "https://www.fce.unl.edu.ar/gfsp/index.php?act=showCategoria&id=185",
       "title": "Informes e Inscripción",
-      "length": 939
+      "length": 1191
     },
     {
       "url": "https://www.fce.unl.edu.ar/gfsp/index.php?act=showSubcategoria&id=233",
       "title": "Conducción FCE",
       "length": 455
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/gfsp/index.php?act=showNoticia&id=820",
+      "title": "Novedades",
+      "length": 533
     }
   ],
-  "scraped_at": "2026-12-10T21:41:33.033Z",
-  "last_checked_at": "2026-12-10T21:41:33.033Z"
+  "scraped_at": "2026-12-17T12:08:41.797Z",
+  "last_checked_at": "2026-12-17T12:08:41.797Z"
 }
