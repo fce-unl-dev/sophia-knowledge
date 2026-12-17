@@ -160,6 +160,7 @@
 | `estudiantes/sica.md` | Pendiente / N/D | 🔴 N/D | 🟢 -27 d (2026-12-16) |
 | `estudiantes/siu-guarani.md` | Pendiente / N/D | 🔴 N/D | 🟢 -27 d (2026-12-16) |
 | `estudiantes/tramites-internos.md` | Pendiente / N/D | 🔴 N/D | 🟢 -27 d (2026-12-16) |
+| `diplomaturas/diplocripto.md` | Draft autogenerado | 🟡 -27 d (2026-12-17) | 🟢 -28 d (2026-12-17) |
 | `diplomaturas/gfsp.md` | Draft autogenerado | 🟡 -27 d (2026-12-17) | 🟢 -28 d (2026-12-17) |
 | `posgrado-general/becas-docentes.md` | Revisado | 🔴 183 d (2026-05-21) | 🔴 185 d (2026-05-18) |
 | `posgrado-general/carreras-otras-unidades-overview.md` | Revisado | 🔴 183 d (2026-05-21) | 🔴 185 d (2026-05-18) |

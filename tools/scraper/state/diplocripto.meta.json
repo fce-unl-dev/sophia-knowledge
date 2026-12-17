@@ -1,0 +1,92 @@
+{
+  "slug": "diplocripto",
+  "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/",
+  "strategy": "fce-microsite",
+  "content_hash": "133dce160f0e2aafd1bd2e5b2d3155dc7222a8b07a50703a47a44d891c4dcda7",
+  "previous_hash": null,
+  "pages_count": 16,
+  "pages": [
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/",
+      "title": "Dominá el ecosistema de Criptomonedas y Blockchain",
+      "length": 891
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=348",
+      "title": "Fundamentación",
+      "length": 1255
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=349",
+      "title": "Objetivos generales y específicos",
+      "length": 1118
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=350",
+      "title": "Destinatarios y perfil de ingreso",
+      "length": 855
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=351",
+      "title": "Competencias o perfil de egreso",
+      "length": 1034
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=352",
+      "title": "Estructura modular",
+      "length": 1074
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=353",
+      "title": "Contenidos de los módulos",
+      "length": 5326
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=354",
+      "title": "Dinámica del cursado",
+      "length": 666
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=355",
+      "title": "Régimen de aprobación",
+      "length": 625
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=356",
+      "title": "Condiciones para obtener certificación de aprobación vs. asistencia",
+      "length": 512
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=357",
+      "title": "Dirección / Coordinación académica",
+      "length": 545
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=358",
+      "title": "Docentes / disertantes invitados",
+      "length": 666
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=359",
+      "title": "Paso a paso para inscribirse",
+      "length": 1155
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=360",
+      "title": "Aranceles y formas de pago",
+      "length": 766
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showSubcategoria&id=361",
+      "title": "Canales de consulta",
+      "length": 707
+    },
+    {
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/index.php?act=showNoticia&id=821",
+      "title": "Novedades",
+      "length": 638
+    }
+  ],
+  "scraped_at": "2026-12-17T18:30:48.561Z",
+  "last_checked_at": "2026-12-17T18:30:48.561Z"
+}
