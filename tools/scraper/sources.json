@@ -551,6 +551,12 @@
       "indice_path": "posgrados/diplotributos.md",
       "url": "https://www.fce.unl.edu.ar/diplotributos/index.php",
       "strategy": "fce-microsite"
+    },
+    {
+      "slug": "diplocripto",
+      "indice_path": "diplomaturas/diplocripto.md",
+      "url": "https://www.fce.unl.edu.ar/sitios/diplocripto/",
+      "strategy": "fce-microsite"
     }
   ]
 }
