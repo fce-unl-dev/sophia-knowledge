@@ -144,4 +144,4 @@ Normativas y resoluciones de respaldo: Resolución C.S. N° 800/25 (Creación de
 
 ---
 
-**Última revisión humana**: PENDIENTE — draft autogenerado el 2026-12-17 por pipeline de scraping.
+**Última revisión humana**: 2026-12-17
