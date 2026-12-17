@@ -119,4 +119,4 @@ El equipo docente se caracteriza por su interdisciplinariedad y complementarieda
 
 ---
 
-**Última revisión humana**: PENDIENTE — draft autogenerado el 2026-12-17 por pipeline de scraping.
+**Última revisión humana**: 2026-12-17
