@@ -669,6 +669,13 @@
       "canonicalUrl": "https://www.fce.unl.edu.ar/diploconcursos/"
     },
     {
+      "path": "diplomaturas/diploconsorcios.md",
+      "title": "Diplomatura Universitaria en Administración y Gestión de Consorcios",
+      "category": "Diplomatura universitaria",
+      "programCode": "diploconsorcios",
+      "canonicalUrl": "https://www.fce.unl.edu.ar/sitios/diploconsorcios"
+    },
+    {
       "path": "diplomaturas/diplocripto.md",
       "title": "Diplomatura Universitaria en Criptomoendas y Blockchain",
       "category": "Diplomatura universitaria",
