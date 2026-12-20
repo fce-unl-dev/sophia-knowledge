@@ -46,6 +46,7 @@ jobs:
           tools/scraper/tests/scrape_agenda.test.mjs
           tools/scraper/tests/build_agenda_snapshot.test.mjs
           tools/scraper/tests/evaluate_agenda_update.test.mjs
+          tools/scraper/tests/agenda_pr.test.mjs
 
       - name: Evaluate agenda diff and decision
         id: evaluate
@@ -70,13 +71,17 @@ jobs:
           retention-days: 3
 
       - name: Open PR and auto-merge if low risk
-        if: inputs.dry_run != true
+        if: inputs.dry_run != true && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           branch="kb-sync/agenda-institucional"
           decision="${{ steps.evaluate.outputs.decision }}"
+          validate_agenda_repo() {
+            node tools/scraper/validate_index.mjs --kb-root=../.. --json &&
+              node tools/scraper/validate_links.mjs --kb-root=../.. --json
+          }
 
           git config user.name 'sophia-kb-bot'
           git config user.email 'bot@fce.unl.edu.ar'
@@ -85,6 +90,10 @@ jobs:
 
           if git diff --cached --quiet; then
             echo "No diff in agenda/institucional.json"
+            if [ "$decision" = auto_merge ]; then
+              validate_agenda_repo
+              node tools/scraper/agenda_pr.mjs reconcile "$(git rev-parse HEAD)"
+            fi
             exit 0
           fi
 
@@ -100,10 +109,12 @@ jobs:
 
           if [ "$decision" = "auto_merge" ]; then
             echo "Validando repositorio antes de actualizar main..."
-            if ( cd tools/scraper && node validate_index.mjs --kb-root=../.. --json && node validate_links.mjs --kb-root=../.. --json ); then
+            if validate_agenda_repo; then
               for attempt in 1 2 3 4 5; do
+                echo "Intento de publicación $attempt de 5"
                 if git push origin HEAD:main; then
                   echo "Agenda institucional actualizada directamente en main."
+                  node tools/scraper/agenda_pr.mjs reconcile "$(git rev-parse HEAD)"
                   exit 0
                 fi
                 git fetch origin main
@@ -118,7 +129,12 @@ jobs:
             fi
           fi
 
-          git push -f origin "$branch"
+          remote=$(git ls-remote origin "refs/heads/$branch")
+          previous=$(printf '%s' "$remote" | cut -f1)
+          if [ -n "$previous" ]; then
+            node tools/scraper/agenda_pr.mjs verify-fallback "$previous"
+          fi
+          git push --force-with-lease="refs/heads/$branch:$previous" origin "$branch"
 
           gh label create needs-review --color D97706 --description "Requiere revisión humana antes de mergear" || true
           gh label create auto-update --color 2563EB --description "Cambio KB de bajo riesgo propuesto por sync automático" || true
