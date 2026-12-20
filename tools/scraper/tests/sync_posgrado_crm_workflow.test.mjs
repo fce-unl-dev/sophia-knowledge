@@ -83,20 +83,29 @@ test('official CRM workflow schedules frequent serial runs and supports a safe p
   assert.match(workflow, /Unexpected CRM sync status '\$status' for mode '\$MODE'.*GITHUB_STEP_SUMMARY/);
 });
 
-test('official CRM workflow fails closed before publishing and pushes validated updates directly to main', () => {
+test('official CRM workflow fails closed before publishing and proposes validated updates only by PR', () => {
   const gates = ['npm test --prefix tools/scraper', 'node --check "$file"',
     'validate_index.mjs', 'validate_links.mjs', 'check_freshness_report.mjs',
     'git diff --check'];
   const publish = workflow.indexOf('git commit -m');
   assert.ok(publish > 0);
-  for (const gate of gates) assert.ok(workflow.indexOf(gate) < publish, `${gate} must precede commit`);
+  for (const gate of gates) assert.ok(workflow.includes(gate) && workflow.indexOf(gate) < publish, `${gate} must precede commit`);
   assert.match(workflow, /\[ "\$exit_code" -ne 0 \] \|\| \[ "\$status" = error \] \|\| \[ "\$status" = needs_review \]/);
   assert.match(workflow, /if: steps\.sync\.outputs\.status == 'updated'/);
   assert.match(workflow, /git diff --name-only -z; git ls-files --others --exclude-standard -z/);
   assert.match(workflow, /git add -- "\$path"/);
-  assert.match(workflow, /git push origin HEAD:main/);
-  assert.match(workflow, /git fetch origin main/);
-  assert.match(workflow, /git rebase origin\/main/);
-  assert.doesNotMatch(workflow, /git push -f|git push --force|kb-sync\//);
+  assert.match(workflow, /if: github.ref == 'refs\/heads\/main'/);
+  assert.match(workflow, /branch="kb-crm\/official-json-\$\{GITHUB_RUN_ID\}-\$\{GITHUB_RUN_ATTEMPT\}"/);
+  assert.match(workflow, /git push origin "HEAD:refs\/heads\/\$branch"/);
+  assert.match(workflow, /gh pr create --base main --head "\$branch"/);
+  assert.match(workflow, /snapshotChanged.*allowed\["\$snapshot"\]=1/);
+  assert.match(workflow, /Approve pending Validate KB/);
+  assert.doesNotMatch(workflow, /HEAD:main|git rebase|gh pr merge|git push -f|git push --force|kb-sync\//);
   assert.doesNotMatch(workflow, /needs-review|mark-as-reviewed|\|\| echo/);
+});
+
+test('an open CRM PR pauses apply without claiming publication', () => {
+  assert.match(workflow, /startswith\("kb-crm\/official-json-"\)/);
+  assert.match(workflow, /echo 'pending=true' >> "\$GITHUB_OUTPUT"/);
+  assert.match(workflow, /id: sync\s+if: steps.prepare.outputs.pending != 'true'/);
 });

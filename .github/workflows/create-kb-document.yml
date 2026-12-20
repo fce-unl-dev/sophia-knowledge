@@ -1,0 +1,69 @@
+name: Propose KB document
+
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: 'JSON document request from the admin panel'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  propose:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tools/scraper
+      - name: Build document from trusted code
+        id: candidate
+        env:
+          KB_REQUEST: ${{ inputs.request }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SOPHIA_SCRAPER_TOKEN: ${{ secrets.SOPHIA_SCRAPER_TOKEN }}
+        run: node tools/scraper/create_kb_document.mjs
+      - name: Generate and validate the complete candidate
+        run: |
+          set -euo pipefail
+          node tools/scraper/generate_routing_metadata.mjs
+          node tools/scraper/freshness_report.mjs --kb-root=../.. --format=md --reference-date="$(date -u +%F)" --out=freshness.md
+          npm test --prefix tools/scraper
+          for file in tools/scraper/*.mjs; do node --check "$file"; done
+          node tools/scraper/validate_index.mjs --kb-root=../.. --json
+          node tools/scraper/validate_links.mjs --kb-root=../.. --json
+          node tools/scraper/check_freshness_report.mjs --kb-root=.
+      - name: Open draft for editorial review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.candidate.outputs.slug }}
+          DOCUMENT: ${{ steps.candidate.outputs.path }}
+          MODE: ${{ steps.candidate.outputs.mode }}
+        run: |
+          set -euo pipefail
+          git add -- "$DOCUMENT" indice.json routing_metadata.json freshness.md
+          if [ "$MODE" = auto ]; then
+            git add -- tools/scraper/sources.json "tools/scraper/state/$SLUG.meta.json"
+          fi
+          git diff --cached --check
+          git diff --quiet
+          test -z "$(git ls-files --others --exclude-standard)"
+          git config user.name 'sophia-kb-bot'
+          git config user.email 'bot@fce.unl.edu.ar'
+          git commit -m "feat(kb): propose $SLUG"
+          branch="kb-create/$SLUG"
+          gh auth setup-git
+          test "$(git rev-parse HEAD^)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          git push origin "HEAD:refs/heads/$branch"
+          url=$(gh pr create --draft --base main --head "$branch" --title "feat(kb): propose $SLUG" \
+            --body "Mode: $MODE. Complete and review $DOCUMENT before marking ready. Approve pending Validate KB runs and check results before merging.")
+          echo "Draft pending editorial review: $url" >> "$GITHUB_STEP_SUMMARY"

@@ -21,7 +21,8 @@ La base de conocimiento de Luca se actualiza combinando **sincronización autom�
 
 1. **Sincronización automática con el CRM de Posgrado (cada 15 minutos):**
    - El sistema consulta automáticamente los endpoints oficiales del CRM (`propuestas` y `cursos`).
-   - Actualiza directamente en los archivos de `posgrados/`, `diplomaturas/`, `compartidos/` y `cursos-posgrado/` el estado de inscripción (*Abierta* / *Cerrada*), la fecha límite y la respuesta frecuente oficial (FAQ) cargada en el CRM.
+   - Propone actualizar por PR en los archivos de `posgrados/`, `diplomaturas/`, `compartidos/` y `cursos-posgrado/` el estado de inscripción (*Abierta* / *Cerrada*), la fecha límite y la respuesta frecuente oficial (FAQ) cargada en el CRM.
+   - Mientras haya un PR del CRM abierto, las siguientes aplicaciones quedan en pausa. Aprobar la ejecución de `Validate KB` si está pendiente, comprobar los resultados y fusionar o cerrar el PR. La vista previa sigue disponible.
    - Si en el CRM se da de alta una carrera o curso nuevo que todavía no tiene archivo o ruta asignada en Luca, el sistema frena preventivamente y avisa al equipo técnico para vincularlo.
 
 2. **Agenda Institucional diaria (todos los días a las 07:17):**
@@ -93,10 +94,23 @@ El agente de producción (`agente-sophia-v2`) consume este repositorio de manera
 
 | Workflow | Frecuencia / Disparo | Comportamiento y Regla de Publicación |
 |---|---|---|
-| `sync-posgrado-crm-kb.yml` | Cada 15 minutos + manual | Sincroniza estados de inscripción y FAQs desde el CRM (`/posgradosCRM/index.php?act=DatosParaCrawler.*`). Publica directo en `main` con reintento/rebase si pasa las validaciones de contrato (`posgrado_crm_routes.json`); falla cerrado ante propuestas desconocidas o errores de red/WAF. |
+| `sync-posgrado-crm-kb.yml` | Cada 15 minutos + manual | Sincroniza estados de inscripción y FAQs desde el CRM (`/posgradosCRM/index.php?act=DatosParaCrawler.*`). Propone por PR (incluso si solo cambia el snapshot) si pasa las validaciones de contrato (`posgrado_crm_routes.json`); falla cerrado ante propuestas desconocidas o errores de red/WAF. |
 | `preview-agenda-kb.yml` | Diario (07:17 ART) + manual | Actualiza `agenda/institucional.json` desde la agenda oficial de la FCE. Cuando pasa las validaciones (`auto-update`), pushea directo a `main` sin abrir PR efímero; abre PR `needs-review` ante anomalías, vaciamientos o fallas de validación. |
 | `ingest-drive.yml` | Diario (06:00 ART) + manual | Ingiere documentos y planillas de la carpeta institucional de Google Drive hacia `complementos/`. **Siempre abre un PR con etiqueta `needs-review`** (nunca auto-mergea). |
 | `propose-posgrado-courses-kb.yml` | Semanal / manual | Detecta cursos nuevos de posgrado en la web oficial, genera su ficha `.md`, los registra en `posgrado_crm_routes.json` y propone el alta por PR (o auto-mergea si no tiene señales de revisión). |
 | `propose-sections-kb.yml` | 2 veces/semana + manual | Detecta cambios en secciones institucionales de `fce.unl.edu.ar`. Si `auto_merge` y pasa las validaciones + `freshness.md`, pushea directo a `main`; ante anomalías o señales de revisión abre PR `needs-review`. |
 | `propose-courses-kb.yml`, `propose-students-kb.yml` | Programado / manual | Detectan cambios en páginas oficiales de cursos de formación y estudiantes. Publican cambios mecánicos limpios o abren PR `needs-review` si detectan anomalías o pérdidas de datos. |
 | `validate-kb.yml` | En cada push y PR | Valida integridad de `indice.json`, `routing_metadata.json`, enlaces, formato y suite de tests (`npm test`). |
+
+### Alta de fichas desde el panel
+
+`create-kb-document.yml` recibe en `main` un único parámetro `request` (texto JSON).
+Ejemplo manual: `{"title":"Programa de ejemplo","section":"diplomaturas","category":"Diplomatura universitaria","creationMode":"manual"}`.
+Se admiten `programCode` y `canonicalUrl` (HTTPS institucional UNL). En modo `auto` se requieren además
+`scrapingUrl` (HTTPS de fce.unl.edu.ar o www.fce.unl.edu.ar, URL final sin redirecciones)
+y `scrapingStrategy` (`fce-microsite`, `fce-wordpress` o `wordpress-homepage`).
+El alta automática ejecuta el pipeline antes de crear el PR; si falla, no publica la ficha.
+Ambos modos abren un PR borrador en `kb-create/<slug>`. Completar la ficha manual, verificar fuentes
+y regenerar el reporte con `node tools/scraper/check_freshness_report.mjs --kb-root=. --write`
+tras editar. Aprobar la ejecución de Validate KB si está pendiente y exigir controles en verde.
+Antes de reintentar, revisar si ya existe la rama: el flujo nunca fuerza su reemplazo.
