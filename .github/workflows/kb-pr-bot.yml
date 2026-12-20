@@ -2,6 +2,9 @@ name: Open validated KB proposal
 
 on:
   workflow_call:
+    secrets:
+      KB_PR_APP_PRIVATE_KEY:
+        required: true
     inputs:
       branch:
         type: string

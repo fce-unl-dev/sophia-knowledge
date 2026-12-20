@@ -9,7 +9,12 @@ for (const name of ['create-kb-document', 'sync-posgrado-crm-kb']) {
   test(name + ' retains default PR author but never falls back after App opt-in', async () => {
     const source = await workflow(name);
     assert.match(source, /APP_CLIENT_ID: \$\{\{ vars\.KB_PR_APP_CLIENT_ID \}\}/);
-    assert.doesNotMatch(source, /PRIVATE_KEY|environment:|create-github-app-token/);
+    assert.doesNotMatch(source, /environment:|create-github-app-token/);
+    const [build, caller] = source.split('\n  open-with-app:\n');
+    assert.doesNotMatch(build, /PRIVATE_KEY/);
+    const mapping = '      KB_PR_APP_PRIVATE_KEY: ${{ secrets.KB_PR_APP_PRIVATE_KEY }}';
+    assert.ok(caller.includes('    secrets:\n' + mapping + '\n    with:'));
+    assert.doesNotMatch(caller.replace(mapping, ''), /PRIVATE_KEY|secrets\./);
     assert.match(source, /if \[ -n "\$APP_CLIENT_ID" \]; then[\s\S]+echo "sha=\$\(git rev-parse HEAD\)"[\s\S]+exit 0\s+fi\s+url=\$\(gh pr create/);
     assert.match(source, /if: needs\.\w+\.outputs\.branch != ''/);
     assert.match(source, /uses: \.\/\.github\/workflows\/kb-pr-bot\.yml/);
@@ -19,6 +24,7 @@ for (const name of ['create-kb-document', 'sync-posgrado-crm-kb']) {
 
 test('App job isolates the key, checks candidate identity, and grants minimal scope', async () => {
   const source = await workflow('kb-pr-bot');
+  assert.match(source, /workflow_call:\n    secrets:\n      KB_PR_APP_PRIVATE_KEY:\n        required: true/);
   assert.match(source, /environment: kb-pr-bot/);
   assert.match(source, /github.ref == 'refs\/heads\/main'/);
   assert.match(source, /actions\/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e/);
