@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Preview or publish validated official CRM changes'
+        description: 'Preview or propose validated official CRM changes'
         required: true
         default: apply
         type: choice
@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -37,7 +38,7 @@ jobs:
       - name: Install scraper dependencies
         run: npm ci --prefix tools/scraper
 
-      - name: Select execution mode and reject overlapping CRM proposals
+      - name: Select execution mode and pause overlapping CRM proposals
         id: prepare
         env:
           GH_TOKEN: ${{ github.token }}
@@ -50,15 +51,16 @@ jobs:
           test -z "$(git status --porcelain)" || { echo 'Checkout is not clean.' >&2; exit 1; }
           if [ "$mode" = apply ]; then
             existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
-              --jq '.[] | select(.head.ref | startswith("kb-crm/official-json-")) | .html_url')
+              --jq '.[] | select(.head.repo.full_name == .base.repo.full_name and (.head.ref | startswith("kb-crm/official-json-"))) | .html_url')
             if [ -n "$existing" ]; then
               printf 'An official CRM PR is already open; resolve it before another sync:\n%s\n' "$existing" | tee -a "$GITHUB_STEP_SUMMARY" >&2
-              exit 1
+              echo 'pending=true' >> "$GITHUB_OUTPUT"
             fi
           fi
 
       - name: Read and plan official CRM feeds
         id: sync
+        if: steps.prepare.outputs.pending != 'true'
         env:
           MODE: ${{ steps.prepare.outputs.mode }}
         run: |
@@ -99,7 +101,7 @@ jobs:
         with:
           name: posgrado-crm-report
           path: ${{ runner.temp }}/posgrado-crm-report.json
-          if-no-files-found: warn
+          if-no-files-found: ${{ steps.prepare.outputs.pending == 'true' && 'ignore' || 'warn' }}
           retention-days: 14
 
       - name: Refresh canonical freshness after CRM updates
@@ -128,7 +130,7 @@ jobs:
           node tools/scraper/check_freshness_report.mjs --kb-root=.
           git diff --check
 
-      - name: Propose and merge validated routine changes
+      - name: Propose validated routine changes
         if: steps.sync.outputs.status == 'updated'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -168,36 +170,22 @@ jobs:
           git config user.email 'bot@fce.unl.edu.ar'
           git commit -m 'chore(kb): sync official postgraduate CRM JSON'
 
-          pushed=false
-          for attempt in 1 2 3 4 5; do
-            if git push origin HEAD:main; then
-              pushed=true
-              break
-            fi
-            git fetch origin main
-            git rebase origin/main
-            reference_date=$(sed -n 's/^\*\*Generado el:\*\* \([0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\)$/\1/p' freshness.md)
-            if [ -n "$reference_date" ]; then
-              node tools/scraper/freshness_report.mjs --kb-root=../.. --format=md --reference-date="$reference_date" --out=freshness.md
-              if ! git diff --quiet -- freshness.md; then
-                git add freshness.md
-                git commit --amend --no-edit
-              fi
-            fi
-            sleep 2
-          done
-
-          if [ "$pushed" != true ]; then
-            echo "Could not push official postgraduate CRM sync directly to main after 5 attempts." >&2
-            exit 1
-          fi
+          branch="kb-crm/official-json-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git push origin "HEAD:refs/heads/$branch"
 
           updates=$(jq '.updates | length' "$report")
           quarantined=$(jq '.quarantined | length' "$report")
           snapshot_only=$(jq -r '.snapshotOnly' "$report")
+          body="$RUNNER_TEMP/posgrado-crm-pr.md"
           {
-            echo "### Official postgraduate CRM sync pushed to \`main\`"
+            echo "### Official postgraduate CRM proposal"
             echo "- Updated KB files: $updates"
             echo "- Snapshot-only update: $snapshot_only"
             echo "- Quarantined known records (not published): $quarantined"
+            echo "- Approve pending Validate KB runs and verify checks before merging."
+          } > "$body"
+          url=$(gh pr create --base main --head "$branch" --title 'chore(kb): sync official postgraduate CRM JSON' --body-file "$body")
+          {
+            echo "Pending review (not published): $url"
+            cat "$body"
           } >> "$GITHUB_STEP_SUMMARY"
