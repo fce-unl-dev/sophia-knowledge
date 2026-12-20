@@ -93,6 +93,8 @@ jobs:
     if: needs.propose.outputs.branch != ''
     permissions: {}
     uses: ./.github/workflows/kb-pr-bot.yml
+    secrets:
+      KB_PR_APP_PRIVATE_KEY: ${{ secrets.KB_PR_APP_PRIVATE_KEY }}
     with:
       branch: ${{ needs.propose.outputs.branch }}
       sha: ${{ needs.propose.outputs.sha }}
