@@ -133,6 +133,7 @@
 | `internacionales/programa-competitividad-global.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `internacionales/redes.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `operativos/planes-2027-aclaraciones.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
+| `operativos/prueba-de-ci-p1-444-no-publicar.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `cursos/capacitacion-en-power-bi-gestion-estrategica-de-datos-para-la-toma-de-decisiones.md` | Pendiente / N/D | 🔴 N/D | 🔴 106 d (2026-09-04) |
 | `cursos/formacion-de-gerentes-para-retail.md` | Pendiente / N/D | 🔴 N/D | 🔴 106 d (2026-09-04) |
 | `cursos/formacion-de-repositores-para-supermercado.md` | Pendiente / N/D | 🔴 N/D | 🔴 106 d (2026-09-04) |

@@ -1,6 +1,6 @@
 {
   "version": 87,
-  "lastUpdated": "2026-12-17",
+  "lastUpdated": "2026-12-20",
   "description": "Índice de archivos MD que componen la base de conocimiento de Sophia. Cada entry tiene path relativo al raíz del repo, descripción corta para el agente, categoría y código de programa si aplica. Los cursos de formación se indexan como un MD por curso para evitar duplicación con documentos agregados.",
   "items": [
     {
@@ -1050,6 +1050,11 @@
       "title": "Aclaraciones Oficiales — Planes de Estudio 2027 (CP, LA y LE)",
       "category": "Operativo",
       "canonicalUrl": "https://www.fce.unl.edu.ar/academica/cambio-2026-de-planes-de-estudio/"
+    },
+    {
+      "path": "operativos/prueba-de-ci-p1-444-no-publicar.md",
+      "title": "Prueba de CI P1 444 - no publicar",
+      "category": "Operativos"
     },
     {
       "path": "operativos/regimen-de-ensenanza.md",
