@@ -25,6 +25,10 @@ concurrency:
 jobs:
   sync:
     if: github.ref == 'refs/heads/main'
+    outputs:
+      branch: ${{ steps.publish.outputs.branch }}
+      sha: ${{ steps.publish.outputs.sha }}
+      summary: ${{ steps.publish.outputs.summary }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -131,8 +135,10 @@ jobs:
           git diff --check
 
       - name: Propose validated routine changes
+        id: publish
         if: steps.sync.outputs.status == 'updated'
         env:
+          APP_CLIENT_ID: ${{ vars.KB_PR_APP_CLIENT_ID }}
           GH_TOKEN: ${{ github.token }}
           FRESHNESS_CHANGED: ${{ steps.freshness.outputs.changed }}
         run: |
@@ -171,6 +177,12 @@ jobs:
           git commit -m 'chore(kb): sync official postgraduate CRM JSON'
 
           branch="kb-crm/official-json-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          if [ -n "$APP_CLIENT_ID" ]; then
+            [[ "$APP_CLIENT_ID" =~ ^[a-zA-Z0-9_.-]+$ ]] || { echo "Invalid App client ID." >&2; exit 1; }
+          fi
+          existing_ref=$(git ls-remote origin "refs/heads/$branch")
+          test -z "$existing_ref" || { echo "Inspect existing branch $branch before retrying." >&2; exit 1; }
+          echo "Candidate: $branch at $(git rev-parse HEAD). Check for an existing PR before retrying." >> "$GITHUB_STEP_SUMMARY"
           git push origin "HEAD:refs/heads/$branch"
 
           updates=$(jq '.updates | length' "$report")
@@ -184,8 +196,26 @@ jobs:
             echo "- Quarantined known records (not published): $quarantined"
             echo "- Approve pending Validate KB runs and verify checks before merging."
           } > "$body"
+          if [ -n "$APP_CLIENT_ID" ]; then
+            {
+              echo "sha=$(git rev-parse HEAD)"
+              echo "branch=$branch"
+              echo "summary=Updated documents: $updates. Snapshot only: $snapshot_only. Quarantined: $quarantined. Verify Validate KB before merging."
+            } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           url=$(gh pr create --base main --head "$branch" --title 'chore(kb): sync official postgraduate CRM JSON' --body-file "$body")
           {
             echo "Pending review (not published): $url"
             cat "$body"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  open-with-app:
+    needs: sync
+    if: needs.sync.outputs.branch != ''
+    permissions: {}
+    uses: ./.github/workflows/kb-pr-bot.yml
+    with:
+      branch: ${{ needs.sync.outputs.branch }}
+      sha: ${{ needs.sync.outputs.sha }}
+      summary: ${{ needs.sync.outputs.summary }}
