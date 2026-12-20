@@ -114,3 +114,25 @@ Ambos modos abren un PR borrador en `kb-create/<slug>`. Completar la ficha manua
 y regenerar el reporte con `node tools/scraper/check_freshness_report.mjs --kb-root=. --write`
 tras editar. Aprobar la ejecución de Validate KB si está pendiente y exigir controles en verde.
 Antes de reintentar, revisar si ya existe la rama: el flujo nunca fuerza su reemplazo.
+
+### Autor opcional de PR para altas y CRM
+
+Sin `KB_PR_APP_CLIENT_ID`, ambos flujos usan `GITHUB_TOKEN` y pueden requerir autorización
+manual para ejecutar Validate KB. Para que el evento de apertura provenga de una GitHub App:
+
+1. Crear una GitHub App privada en la cuenta propietaria. Instalarla **solo** en
+   `fce-unl-dev/sophia-knowledge` con Contents: Read y Pull requests: Read and write.
+2. Crear primero el entorno `kb-pr-bot`, restringir despliegues a la rama `main` (sin etiquetas)
+   y guardar la clave PEM únicamente como secreto de entorno `KB_PR_APP_PRIVATE_KEY`.
+   No usar un secreto de repositorio. Si el entorno exige revisores, su aprobación seguirá siendo necesaria.
+3. Definir la variable de repositorio `KB_PR_APP_CLIENT_ID` con el Client ID, no el App ID.
+   En la siguiente propuesta, verificar el autor del PR y que Validate KB ejecute sus controles.
+   No se aprueban ejecuciones ni se fusionan cambios automáticamente. El push de la rama
+   sigue usando `GITHUB_TOKEN`. Otros flujos no cambian. Para revertir, quitar la variable.
+
+Si falla la apertura, comprobar en el resumen la rama y el SHA, buscar un PR existente y
+revisar si la rama cambió. Si el SHA coincide y no hay PR, corregir la configuración y
+**reejecutar solo los trabajos fallidos** de la App, no el alta completa. Si no se puede
+recuperar el trabajo, abrir manualmente el PR desde la rama verificada hacia `main`
+(borrador para `kb-create/`). No sobrescribir la rama. La clave no está disponible durante
+el push: una configuración inválida puede dejar una rama sin PR, nunca un cambio publicado.
