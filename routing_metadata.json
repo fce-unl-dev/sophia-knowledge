@@ -12,7 +12,7 @@
     "posgrados_graduados": 35,
     "posgrados_cursos_sin_titulo": 30,
     "grado": 12,
-    "tramites_bedelia": 8,
+    "tramites_bedelia": 9,
     "normativa": 13
   },
   "mappings": {
@@ -1037,6 +1037,12 @@
       "displayName": "Trámites (No docentes y Bedelía)",
       "title": "Aclaraciones Oficiales — Planes de Estudio 2027 (CP, LA y LE)",
       "category": "Operativo"
+    },
+    "operativos/prueba-tecnica-de-alta-p1-440-no-publicar.md": {
+      "sector": "tramites_bedelia",
+      "displayName": "Trámites (No docentes y Bedelía)",
+      "title": "Prueba técnica de alta P1 440 - no publicar",
+      "category": "Operativos"
     },
     "operativos/regimen-de-ensenanza.md": {
       "sector": "docentes",
