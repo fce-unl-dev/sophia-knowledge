@@ -95,10 +95,10 @@ El agente de producción (`agente-sophia-v2`) consume este repositorio de manera
 | Workflow | Frecuencia / Disparo | Comportamiento y Regla de Publicación |
 |---|---|---|
 | `sync-posgrado-crm-kb.yml` | Cada 15 minutos + manual | Sincroniza estados de inscripción y FAQs desde el CRM (`/posgradosCRM/index.php?act=DatosParaCrawler.*`). Propone por PR (incluso si solo cambia el snapshot) si pasa las validaciones de contrato (`posgrado_crm_routes.json`); falla cerrado ante propuestas desconocidas o errores de red/WAF. |
-| `preview-agenda-kb.yml` | Diario (07:17 ART) + manual | Actualiza `agenda/institucional.json` desde la agenda oficial de la FCE. Cuando pasa las validaciones (`auto-update`), pushea directo a `main` sin abrir PR efímero; abre PR `needs-review` ante anomalías, vaciamientos o fallas de validación. |
+| `preview-agenda-kb.yml` | Diario (07:17 ART) + manual | Actualiza `agenda/institucional.json` desde la agenda oficial de la FCE. Propone un PR `auto-update` que solo se fusiona tras `Validate KB`; abre PR `needs-review` ante anomalías, vaciamientos o fallas de validación. |
 | `ingest-drive.yml` | Diario (06:00 ART) + manual | Ingiere documentos y planillas de la carpeta institucional de Google Drive hacia `complementos/`. **Siempre abre un PR con etiqueta `needs-review`** (nunca auto-mergea). |
 | `propose-posgrado-courses-kb.yml` | Semanal / manual | Detecta cursos nuevos de posgrado en la web oficial, genera su ficha `.md`, los registra en `posgrado_crm_routes.json` y propone el alta por PR (o auto-mergea si no tiene señales de revisión). |
-| `propose-sections-kb.yml` | 2 veces/semana + manual | Detecta cambios en secciones institucionales de `fce.unl.edu.ar`. Si `auto_merge` y pasa las validaciones + `freshness.md`, pushea directo a `main`; ante anomalías o señales de revisión abre PR `needs-review`. |
+| `propose-sections-kb.yml` | 2 veces/semana + manual | Detecta cambios en secciones institucionales de `fce.unl.edu.ar`. Si `auto_merge` y pasa `Validate KB` (incluido `freshness.md`), fusiona el PR; ante anomalías o señales de revisión abre PR `needs-review`. |
 | `propose-courses-kb.yml`, `propose-students-kb.yml` | Programado / manual | Detectan cambios en páginas oficiales de cursos de formación y estudiantes. Publican cambios mecánicos limpios o abren PR `needs-review` si detectan anomalías o pérdidas de datos. |
 | `validate-kb.yml` | En cada push y PR | Valida integridad de `indice.json`, `routing_metadata.json`, enlaces, formato y suite de tests (`npm test`). |
 
@@ -115,9 +115,9 @@ y regenerar el reporte con `node tools/scraper/check_freshness_report.mjs --kb-r
 tras editar. Aprobar la ejecución de Validate KB si está pendiente y exigir controles en verde.
 Antes de reintentar, revisar si ya existe la rama: el flujo nunca fuerza su reemplazo.
 
-### Autor opcional de PR para altas y CRM
+### GitHub App para propuestas y sincronizaciones
 
-Sin `KB_PR_APP_CLIENT_ID`, ambos flujos usan `GITHUB_TOKEN` y pueden requerir autorización
+Sin `KB_PR_APP_CLIENT_ID`, solo el alta y el CRM conservan compatibilidad con `GITHUB_TOKEN` y pueden requerir autorización
 manual para ejecutar Validate KB. Para que el evento de apertura provenga de una GitHub App:
 
 1. Crear una GitHub App privada en la cuenta propietaria. Instalarla **solo** en
@@ -127,8 +127,25 @@ manual para ejecutar Validate KB. Para que el evento de apertura provenga de una
    No usar un secreto de repositorio. Si el entorno exige revisores, su aprobación seguirá siendo necesaria.
 3. Definir la variable de repositorio `KB_PR_APP_CLIENT_ID` con el Client ID, no el App ID.
    En la siguiente propuesta, verificar el autor del PR y que Validate KB ejecute sus controles.
-   No se aprueban ejecuciones ni se fusionan cambios automáticamente. El push de la rama
-   sigue usando `GITHUB_TOKEN`. Otros flujos no cambian. Para revertir, quitar la variable.
+   El push de la rama usa `GITHUB_TOKEN`. El trabajo de la App solo verifica el SHA y abre el PR.
+   Se requieren las etiquetas `needs-review` y `auto-update`.
+
+Drive, Sync (un flujo reutilizable por fuente), cursos, posgrado, estudiantes, secciones,
+Agenda y Mark as Reviewed requieren la App. No se reescribe una rama con PR pendiente:
+resolver la propuesta y repetir la sincronización. Si se conserva una rama anterior, se usa el sufijo
+`--run-<id>-<intento>` sin sobrescribirla. No borrar aportes humanos.
+
+`kb-publish.yml` verifica que `Validate KB` pase en el primer intento para el PR y
+SHA propuestos. Solo puede fusionar cambios de bajo riesgo con la etiqueta exclusiva
+`auto-update`, nunca Drive. Las fichas pendientes requieren intervención humana;
+tras fusionarlas, Mark as Reviewed propone las fechas y el reporte por un PR separado
+en `kb-reviewed/<número>`, sin recursión.
+
+**Comprobación antes de exigir CI:** ejecutar Preview Institutional Agenda desde
+`main` con `dry_run=false` y `review_only=true`. Comprobar que el PR de la App
+tiene etiqueta `needs-review` y que el evento `pull_request` dispara `validate`
+sin aprobación. Si no hay cambios o existe un PR abierto, la ejecución no prueba el CI.
+Cerrar la prueba sin fusionar y eliminar solo la rama verificada, si corresponde.
 
 Si falla la apertura, comprobar en el resumen la rama y el SHA, buscar un PR existente y
 revisar si la rama cambió. Si el SHA coincide y no hay PR, corregir la configuración y

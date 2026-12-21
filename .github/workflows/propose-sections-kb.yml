@@ -36,6 +36,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: read
 
 concurrency:
   group: propose-sections-kb
@@ -43,6 +44,8 @@ concurrency:
 
 jobs:
   propose:
+    outputs:
+      proposal: ${{ steps.stage.outputs.proposal }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -57,26 +60,27 @@ jobs:
         id: proposal
         working-directory: tools/scraper
         env:
+          SECTION: ${{ inputs.section }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SOPHIA_SCRAPER_TOKEN: ${{ secrets.SOPHIA_SCRAPER_TOKEN }}
         run: |
           set +e
-          extra_args=""
+          extra_args=()
           if [ "${{ inputs.mode }}" = "force" ]; then
-            extra_args="$extra_args --force"
+            extra_args+=("--force")
           fi
           if [ "${{ inputs.mode }}" = "dry-run" ]; then
-            extra_args="$extra_args --dry-run"
+            extra_args+=("--dry-run")
           fi
-          if [ -n "${{ inputs.section }}" ]; then
-            extra_args="$extra_args --section=${{ inputs.section }}"
+          if [ -n "$SECTION" ]; then
+            extra_args+=("--section=$SECTION")
           fi
 
           node propose_sections_update.mjs \
             --kb-root=../.. \
             --pr-body=/tmp/sections-pr-body.md \
             --report-out=/tmp/sections-proposal.json \
-            $extra_args
+            "${extra_args[@]}"
           # ok:false (rejected) sale con exit 1; no debe abortar el reporte.
           set -e
 
@@ -97,7 +101,8 @@ jobs:
           echo "Dry-run completado. No se abre PR ni se pushea ninguna rama."
 
       - name: Open human-review PR
-        if: inputs.mode != 'dry-run' && (steps.proposal.outputs.decision == 'auto_merge' || steps.proposal.outputs.decision == 'requires_review')
+        id: stage
+        if: github.ref == 'refs/heads/main' && inputs.mode != 'dry-run' && (steps.proposal.outputs.decision == 'auto_merge' || steps.proposal.outputs.decision == 'requires_review')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -127,48 +132,18 @@ jobs:
           fi
 
           git commit -m "chore(kb): propose sections update ($decision)"
-
-          if [ "$decision" = "auto_merge" ]; then
-            echo "Gate de validación previo a actualizar main…"
-            if ( cd tools/scraper && node validate_index.mjs --kb-root=../.. --json && node validate_links.mjs --kb-root=../.. --json ) && node tools/scraper/check_freshness_report.mjs --kb-root=.; then
-              for attempt in 1 2 3 4 5; do
-                if git push origin HEAD:main; then
-                  echo "Secciones web actualizadas directamente en main."
-                  exit 0
-                fi
-                git fetch origin main
-                git rebase origin/main
-                node tools/scraper/check_freshness_report.mjs --kb-root=. --write
-                if ! git diff --quiet -- freshness.md; then
-                  git add freshness.md
-                  git commit --amend --no-edit
-                fi
-                sleep 2
-              done
-              echo "::warning::No se pudo pushear directo a main; se abre PR como respaldo."
-            else
-              echo "::warning::Validación falló: NO se actualiza main. El PR queda para revisión humana."
-              title="KB sync: secciones web — requiere revisión humana"
-              label="needs-review"
-            fi
-          fi
-
-          git push -f origin "$branch"
-
-          gh label create needs-review --color D97706 --description "Requiere revisión humana antes de mergear" || true
-          gh label create auto-update --color 2563EB --description "Cambio KB de bajo riesgo propuesto por sync automático" || true
-
-          gh pr create \
-            --base main \
-            --head "$branch" \
-            --title "$title" \
-            --label "$label" \
-            --body-file /tmp/sections-pr-body.md || \
-          gh pr edit "$branch" \
-            --title "$title" \
-            --body-file /tmp/sections-pr-body.md
+          bash tools/scraper/stage_proposal.sh "$branch" "$title" /tmp/sections-pr-body.md "$label"
 
       - name: Report rejected
         if: steps.proposal.outputs.decision == 'rejected'
         run: |
           echo "::warning::La propuesta de secciones fue rechazada por validación defensiva (crawl vacío, path inseguro o sectionId desconocido). Revisar logs y summary."
+
+  publish:
+    needs: propose
+    if: needs.propose.outputs.proposal != ''
+    uses: ./.github/workflows/kb-publish.yml
+    secrets:
+      KB_PR_APP_PRIVATE_KEY: ${{ secrets.KB_PR_APP_PRIVATE_KEY }}
+    with:
+      proposal: ${{ needs.propose.outputs.proposal }}

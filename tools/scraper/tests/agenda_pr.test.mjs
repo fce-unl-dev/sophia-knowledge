@@ -94,8 +94,9 @@ test('fails closed on API errors, changed heads and unsafe fallback pushes', () 
 test('workflow cleanup only follows validated main publication or unchanged safe snapshot', async () => {
   const source = await readFile(new URL('../../../.github/workflows/preview-agenda-kb.yml', import.meta.url), 'utf8');
   assert.match(source, /if: inputs\.dry_run != true && github\.ref == 'refs\/heads\/main'/);
-  assert.match(source, /if git push origin HEAD:main; then\s+.*\s+node tools\/scraper\/agenda_pr.mjs reconcile/);
+  assert.doesNotMatch(source, /HEAD:main/);
+  assert.match(source, /REVIEW_ONLY.*true/);
   assert.match(source, /if git diff --cached --quiet; then[\s\S]*?auto_merge[\s\S]*?validate_agenda_repo[\s\S]*?agenda_pr.mjs reconcile[\s\S]*?exit 0/);
   assert.doesNotMatch(source, /git push -f /);
-  assert.match(source, /--force-with-lease=/);
+  assert.match(source, /stage_proposal\.sh/);
 });

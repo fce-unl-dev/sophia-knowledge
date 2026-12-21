@@ -5,7 +5,13 @@ on:
     secrets:
       KB_PR_APP_PRIVATE_KEY:
         required: true
+    outputs:
+      number:
+        value: ${{ jobs.open.outputs.number }}
     inputs:
+      title:
+        type: string
+        required: false
       branch:
         type: string
         required: true
@@ -21,10 +27,13 @@ permissions: {}
 jobs:
   open:
     if: github.ref == 'refs/heads/main' && github.repository == 'fce-unl-dev/sophia-knowledge'
+    outputs:
+      number: ${{ steps.publish.outputs.number }}
     environment: kb-pr-bot
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
+      SYNC_TITLE: ${{ inputs.title }}
       BRANCH: ${{ inputs.branch }}
       EXPECTED_SHA: ${{ inputs.sha }}
     steps:
@@ -37,7 +46,8 @@ jobs:
           test -n "$APP_CLIENT_ID"
           test -n "$APP_KEY"
           [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]
-          [[ "$BRANCH" =~ ^kb-create/[a-z0-9-]{1,100}$ || "$BRANCH" =~ ^kb-crm/official-json-[0-9]+-[0-9]+$ ]]
+          [[ "$BRANCH" =~ ^kb-create/[a-z0-9-]{1,100}$ || "$BRANCH" =~ ^kb-crm/official-json-[0-9]+-[0-9]+$ ||
+             "$BRANCH" =~ ^kb-sync/[a-z0-9-]{1,100}(--run-[0-9]+-[0-9]+)?$ || "$BRANCH" =~ ^kb-reviewed/[0-9]+(--run-[0-9]+-[0-9]+)?$ ]]
       - name: Mint scoped installation token
         id: app
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
@@ -48,6 +58,7 @@ jobs:
           permission-contents: read
           permission-pull-requests: write
       - name: Verify pushed commit and open PR
+        id: publish
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           SUMMARY: ${{ inputs.summary }}
@@ -66,7 +77,15 @@ jobs:
               --jq '.[] | select(.head.repo.full_name == .base.repo.full_name and (.head.ref | startswith("kb-crm/official-json-"))) | .html_url')
             test -z "$existing" || { echo "CRM proposal already open: $existing" >&2; exit 1; }
           fi
+          if [[ "$BRANCH" == kb-sync/* || "$BRANCH" == kb-reviewed/* ]]; then
+            test -n "$SYNC_TITLE"
+            title="$SYNC_TITLE"
+            draft=false
+          fi
           result=$(gh api --method POST "$repo/pulls" -f head="$BRANCH" -f base=main \
             -f title="$title" -f body="$SUMMARY" -F draft="$draft")
           jq -e --arg sha "$EXPECTED_SHA" '.head.sha == $sha and .html_url != null' <<< "$result" >/dev/null
           jq -r '"Pending review (not published): " + .html_url' <<< "$result" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$BRANCH" == kb-sync/* || "$BRANCH" == kb-reviewed/* ]]; then
+            jq -er '"number=" + (.number | tostring)' <<< "$result" >> "$GITHUB_OUTPUT"
+          fi

@@ -146,8 +146,9 @@ describe('Drive massive-removal confirmation', () => {
     assert.ok(commands.indexOf('cd tools/scraper') < commands.findIndex((line) => line.includes('--confirm-removals')));
 
     const workflow = await readFile(join(here, '../../../.github/workflows/ingest-drive.yml'), 'utf8');
-    assert.match(workflow, /git fetch origin kb-sync\/update-drive/);
-    assert.match(workflow, /--track origin\/kb-sync\/update-drive/);
+    assert.match(workflow, /STAGED_BRANCH: .*steps\.stage\.outputs\.staged_branch/);
+    assert.match(workflow, /git fetch origin \$STAGED_BRANCH/);
+    assert.match(workflow, /--track origin\/\$STAGED_BRANCH/);
   });
 
   test('workflow validates before Git mutation and renders both PR body modes', async () => {
