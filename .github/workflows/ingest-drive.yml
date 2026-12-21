@@ -89,6 +89,17 @@ jobs:
             echo "::error::Falta el secret SOPHIA_DRIVE_SA_KEY (JSON de la cuenta de servicio con acceso a Drive). Configurarlo en el repo antes de correr la ingesta de Drive."
             exit 1
           fi
+          if [ "${{ inputs.mode }}" = "dry-run" ]; then
+            export DRIVE_DRY_RUN_COUNTS="$RUNNER_TEMP/drive-counts.json"
+            node scrape_drive.mjs --write-candidates >/dev/null 2>&1
+            jq -ce '
+              {listed, processed, unchanged, duplicates, errors, anomalousRemovals} |
+              select(all(.[]; type == "number" and . >= 0 and floor == .)) |
+              select(.listed > 0 and .listed == (.processed + .unchanged + .duplicates + .errors))
+            ' "$DRIVE_DRY_RUN_COUNTS" 2>/dev/null
+            jq -e '.errors == 0 and .anomalousRemovals == 0' "$DRIVE_DRY_RUN_COUNTS" >/dev/null 2>&1
+            exit 0
+          fi
           extra_args=""
           if [ "${{ inputs.mode }}" = "force" ]; then
             extra_args="--force"
@@ -98,7 +109,7 @@ jobs:
       # Cuarentena visible: cada archivo que no entró al KB aparece en el resumen
       # del run, con qué hacer, aunque la corrida no genere PR.
       - name: Publish unprocessed Drive files
-        if: always()
+        if: always() && inputs.mode != 'dry-run'
         working-directory: tools/scraper
         run: |
           set -euo pipefail
@@ -106,11 +117,6 @@ jobs:
           node drive_quarantine.mjs warnings "$report"
           node drive_quarantine.mjs markdown "$report" > "$RUNNER_TEMP/drive-quarantine.md"
           cat "$RUNNER_TEMP/drive-quarantine.md" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Stop on dry-run
-        if: inputs.mode == 'dry-run'
-        run: |
-          echo "Dry-run completado. Se detectaron candidatos pero NO se aplicaron al KB ni se abrió PR."
 
       - name: Apply candidates to KB
         id: apply

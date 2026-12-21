@@ -9,6 +9,10 @@ const ORIGINS = {
 };
 const ART_OFFSET_MS = 3 * 60 * 60 * 1000;
 
+export function formatArtTimestamp(ms) {
+  return new Date(ms - ART_OFFSET_MS).toISOString().slice(0, 19).replace('T', ' ');
+}
+
 export class FeedContractError extends Error {
   constructor(code, detail) {
     super(`${code}: ${detail}`);

@@ -94,7 +94,7 @@ El agente de producción (`agente-sophia-v2`) consume este repositorio de manera
 
 | Workflow | Frecuencia / Disparo | Comportamiento y Regla de Publicación |
 |---|---|---|
-| `sync-posgrado-crm-kb.yml` | Cada 15 minutos + manual | Sincroniza estados de inscripción y FAQs desde el CRM (`/posgradosCRM/index.php?act=DatosParaCrawler.*`). Propone por PR (incluso si solo cambia el snapshot) si pasa las validaciones de contrato (`posgrado_crm_routes.json`); falla cerrado ante propuestas desconocidas o errores de red/WAF. |
+| `sync-posgrado-crm-kb.yml` | Cada 15 minutos + manual | Sincroniza estados de inscripción y FAQs desde el CRM (`/posgradosCRM/index.php?act=DatosParaCrawler.*`). Propone por PR solo cambios de contenido o inventario (incluido el snapshot sin cambios de fichas) si pasa las validaciones de contrato (`posgrado_crm_routes.json`); falla cerrado ante propuestas desconocidas o errores de red/WAF. |
 | `preview-agenda-kb.yml` | Diario (07:17 ART) + manual | Actualiza `agenda/institucional.json` desde la agenda oficial de la FCE. Propone un PR `auto-update` que solo se fusiona tras `Validate KB`; abre PR `needs-review` ante anomalías, vaciamientos o fallas de validación. |
 | `ingest-drive.yml` | Diario (06:00 ART) + manual | Ingiere documentos y planillas de la carpeta institucional de Google Drive hacia `complementos/`. **Siempre abre un PR con etiqueta `needs-review`** (nunca auto-mergea). |
 | `propose-posgrado-courses-kb.yml` | Semanal / manual | Detecta cursos nuevos de posgrado en la web oficial, genera su ficha `.md`, los registra en `posgrado_crm_routes.json` y propone el alta por PR (o auto-mergea si no tiene señales de revisión). |
@@ -114,6 +114,12 @@ Ambos modos abren un PR borrador en `kb-create/<slug>`. Completar la ficha manua
 y regenerar el reporte con `node tools/scraper/check_freshness_report.mjs --kb-root=. --write`
 tras editar. Aprobar la ejecución de Validate KB si está pendiente y exigir controles en verde.
 Antes de reintentar, revisar si ya existe la rama: el flujo nunca fuerza su reemplazo.
+
+El CRM valida las fechas contra la última versión publicada antes de comparar el contenido
+por ID. Si solo avanza la fecha de un registro idéntico, se conserva la fecha publicada
+en la ficha y el snapshot, incluso cuando otros registros sí cambian. Las fechas omitidas
+no pasan a ser nuevas referencias de orden. Un retroceso respecto del snapshot o un
+cambio de contenido sin nueva fecha sigue sujeto a las validaciones del contrato.
 
 ### GitHub App para propuestas y sincronizaciones
 

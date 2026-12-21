@@ -71,7 +71,7 @@ function validateSnapshot(snapshot) {
   return snapshot;
 }
 
-function compareSnapshots(previous, current, parsed, routes) {
+function compareSnapshots(previous, parsed, routes) {
   if (!previous) return [];
   const mappedCourses = new Set(Object.keys(routes?.cursos ?? {}).map(id => `cursos:${id}`));
   return KINDS.flatMap(kind => compareFeedSnapshots(
@@ -127,13 +127,23 @@ export async function syncPosgradoCrm({ root, apply = false, fetchImpl = fetch, 
     try { oldSnapshotText = await readFile(join(root, snapshotPath), 'utf8'); }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
     const oldSnapshot = oldSnapshotText === null ? null : validateSnapshot(JSON.parse(oldSnapshotText));
-    report.anomalies.push(...compareSnapshots(oldSnapshot, nextSnapshot, parsed, routes));
+    // Check ordering against the raw feed before retaining published dates.
+    report.anomalies.push(...compareSnapshots(oldSnapshot, parsed, routes));
+    const previous = new Map(oldSnapshot?.records.map(record => [record.id, record]));
+    const retainedDates = new Map();
+    for (const record of nextSnapshot.records) {
+      const prior = previous.get(record.id);
+      if (prior?.contentHash === record.contentHash && record.updatedAtMs > prior.updatedAtMs) {
+        record.updatedAtMs = prior.updatedAtMs;
+        retainedDates.set(record.id, prior.updatedAtMs);
+      }
+    }
     const index = JSON.parse(await readFile(join(root, 'indice.json'), 'utf8'));
     const paths = new Set([...Object.values(routes.carreras ?? {}).map(target => target?.[0]),
       ...Object.values(routes.cursos ?? {})]);
     const documents = Object.fromEntries(await Promise.all([...paths].map(async path =>
       [path, await readFile(join(root, path), 'utf8')])));
-    const plan = planPosgradoCrmUpdates({ rawFeeds, index, documents, routes, now });
+    const plan = planPosgradoCrmUpdates({ rawFeeds, index, documents, routes, now, retainedDates });
     report.anomalies.push(...plan.anomalies);
     report.quarantined = plan.quarantined;
     report.skipped = plan.skipped;

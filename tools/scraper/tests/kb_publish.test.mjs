@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 
 const read = file => readFileSync(new URL('../../../' + file, import.meta.url), 'utf8');
 const workflow = name => read('.github/workflows/' + name + '.yml');
@@ -92,4 +94,27 @@ test('review metadata includes all rebase commits and rejects incomplete PR file
   assert.equal(inspect(pages), 'first file.md\0next\nfile.md\0');
   assert.throws(() => inspect(pages.slice(1)));
   assert.throws(() => inspect([[...pages[0], ...pages[0], pages[1][0]]]));
+});
+
+test('review job does not disable the actual git pending Markdown guard', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'kb-pathspecs-'));
+  t.after(() => rmSync(cwd, { recursive:true, force:true }));
+  const source = workflow('mark-as-reviewed');
+  const prefix = source.slice(source.indexOf('          gh api --paginate'), source.indexOf('          bash tools/scraper/stage_proposal.sh'));
+  const exports = prefix.split('\n').filter(line => line.includes('export GIT_LITERAL_PATHSPECS'));
+  const script = read('tools/scraper/stage_proposal.sh');
+  const guard = script.slice(script.indexOf('if [[ "$label" == auto-update'), script.indexOf('payload='));
+  const git = (...args) => execFileSync('git', args, {cwd, stdio:'pipe'});
+  git('init', '-q');
+  git('config','user.name','fixture');
+  git('config','user.email','fixture@example.invalid');
+  git('commit','--allow-empty','-qm','initial');
+  writeFileSync(join(cwd, 'pending [1].md'), '**Última revisión humana**: PENDIENTE — draft autogenerado\n');
+  git('add','--all');
+  git('commit','-qm','propose');
+  const label = execFileSync('bash', ['-c', [
+    'set -euo pipefail', ...exports, 'branch=kb-reviewed/42 label=auto-update body=body.txt',
+    guard, 'echo "$label"',
+  ].join('\n')], {cwd, env:{PATH:process.env.PATH, RUNNER_TEMP:cwd}, encoding:'utf8'});
+  assert.equal(label.trim(), 'needs-review');
 });

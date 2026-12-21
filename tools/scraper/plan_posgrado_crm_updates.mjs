@@ -1,6 +1,6 @@
 // Pure proposal boundary: official CRM text is data, never a routing instruction.
 import routesDefault from './posgrado_crm_routes.json' with { type: 'json' };
-import { parsePosgradoFeed } from './posgrado_json_contract.mjs';
+import { parsePosgradoFeed, formatArtTimestamp } from './posgrado_json_contract.mjs';
 
 const BEGIN = '<!-- posgrado-crm:begin -->';
 const END = '<!-- posgrado-crm:end -->';
@@ -153,7 +153,7 @@ function inspectBlocks(content, path, routes, { allowLegacyClaims = false } = {}
  * Proposes in-memory updates only. Callers must reject publication when anomalies exist;
  * comparison with a persisted previous feed snapshot is a separate required gate.
  */
-export function planPosgradoCrmUpdates({ rawFeeds, index, documents, routes = routesDefault, now = Date.now() }) {
+export function planPosgradoCrmUpdates({ rawFeeds, index, documents, routes = routesDefault, now = Date.now(), retainedDates = new Map() }) {
   const anomalies = validateRoutes(routes, index, documents);
   const result = { updates: [], anomalies, skipped: [], quarantined: [], deferred: [{
     kind: 'basicos', target: routes?.basicos?.target,
@@ -213,7 +213,9 @@ export function planPosgradoCrmUpdates({ rawFeeds, index, documents, routes = ro
     if (inspection.code) { anomalies.push(inspection); continue; }
     let content = original;
     for (const record of records.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }))) {
-      const replacement = render(record);
+      const replacement = render(retainedDates.has(record.id)
+        ? { ...record, updatedAt: formatArtTimestamp(retainedDates.get(record.id)) }
+        : record);
       const existing = inspection.blocks.find(block => `${block[1]}:${block[2]}` === record.id);
       if (existing) content = content.replace(existing[0], replacement);
       else content = `${content.trimEnd()}\n\n${replacement}\n`;
