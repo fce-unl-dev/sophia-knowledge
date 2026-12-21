@@ -47,6 +47,12 @@ export async function proposePosgradoCoursesUpdate({
     kbRoot, stateDir, today, writeCandidates: true, fetchImpl,
   });
 
+  if (scraper.active_count === 0 && scraper.no_open_enrollment === true) {
+    return finalize({
+      ok: true, decision: 'no_change', reason: 'NO HAY INSCRIPCIONES ABIERTAS',
+      active_count: 0, created_docs: [], removed_docs: [], today,
+    }, { prBodyPath, reportOutPath });
+  }
   if (scraper.active_count === 0) {
     return finalize({
       ok: false, decision: 'rejected',
@@ -298,5 +304,6 @@ if (invokedDirectly) {
     prBodyPath: values['pr-body'] ? resolve(values['pr-body']) : null,
     reportOutPath: values['report-out'] ? resolve(values['report-out']) : null,
   });
+  if (!result.ok) process.exitCode = 1;
   console.log(JSON.stringify({ decision: result.decision, reason: result.reason, created: result.created_docs, missing: result.missing_from_source }, null, 2));
 }

@@ -180,7 +180,7 @@ test('checked-in documents accept the six faculty-reconciled routes', async () =
 
 test('CRM workflow retains the full report on failure and exposes only safe identifiers', async () => {
   const workflow = await readFile(join(root, '.github/workflows/sync-posgrado-crm-kb.yml'), 'utf8');
-  assert.match(workflow, /name: Preserve CRM diagnostic report\n\s+if: always\(\)\n\s+uses: actions\/upload-artifact@v4/);
+  assert.match(workflow, /name: Preserve CRM diagnostic report\n\s+if: always\(\)\n\s+uses: actions\/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9/);
   assert.match(workflow, /path: \$\{\{ runner.temp \}\}\/posgrado-crm-report.json/);
   assert.ok(workflow.includes('record: \\(.id | safe)'));
   assert.ok(workflow.includes('^[a-zA-Z0-9_:-]+$'));

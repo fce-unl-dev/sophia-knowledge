@@ -96,7 +96,28 @@ test('workflow cleanup only follows validated main publication or unchanged safe
   assert.match(source, /if: inputs\.dry_run != true && github\.ref == 'refs\/heads\/main'/);
   assert.doesNotMatch(source, /HEAD:main/);
   assert.match(source, /REVIEW_ONLY.*true/);
-  assert.match(source, /if git diff --cached --quiet; then[\s\S]*?auto_merge[\s\S]*?validate_agenda_repo[\s\S]*?agenda_pr.mjs reconcile[\s\S]*?exit 0/);
+  assert.match(source, /auto_merge \|\| .*no_change[\s\S]*?validate_agenda_repo[\s\S]*?agenda_pr.mjs reconcile[\s\S]*?no_change[\s\S]*?git diff --cached --quiet[\s\S]*?exit 0/);
   assert.doesNotMatch(source, /git push -f /);
   assert.match(source, /stage_proposal\.sh/);
+});
+
+test('reconciles retained run-suffixed App proposals while preserving unrelated or changed refs', () => {
+  const branch = 'kb-sync/agenda-institucional--run-123-1';
+  for (const [ref, close] of [[branch, true], [branch + '-other', false], ['kb-sync/unrelated', false]]) {
+    const f = fixture();
+    f.pr.head.ref = ref;
+    f.pr.user = {login:'luca-fce-unl-bot[bot]', type:'Bot'};
+    reconcile(main, (path, write) => {
+      if (path.startsWith('pulls?') && path.endsWith('page=1')) return Array(100).fill({head:{ref:'other'}});
+      return f.api(path, write);
+    });
+    assert.equal(f.writes.length, Number(close));
+  }
+  const f = fixture();
+  f.pr.head.ref = branch;
+  reconcile(main, (path, write) => {
+    if (path === 'pulls/438' && !write) return {...f.pr, head:{...f.pr.head, ref:'kb-sync/agenda-institucional'}};
+    return f.api(path, write);
+  });
+  assert.deepEqual(f.writes, []);
 });

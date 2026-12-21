@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const repo = 'fce-unl-dev/sophia-knowledge';
 const branch = 'kb-sync/agenda-institucional';
+const agendaBranch = /^kb-sync\/agenda-institucional(?:--run-\d+-\d+)?$/;
 const file = 'agenda/institucional.json';
 const bot = 'github-actions[bot]';
 const app = 'luca-fce-unl-bot[bot]';
@@ -16,8 +17,8 @@ function github(path, close = false) {
   return JSON.parse(execFileSync('gh', args, { encoding: 'utf8', timeout: 15000, stdio: 'pipe' }));
 }
 
-function eligible(pr, sha) {
-  return shaPattern.test(sha) && pr.head?.sha === sha && pr.head.ref === branch && pr.base?.ref === 'main' &&
+function eligible(pr, sha, expectedBranch = branch) {
+  return shaPattern.test(sha) && pr.head?.sha === sha && pr.head.ref === expectedBranch && agendaBranch.test(expectedBranch) && pr.base?.ref === 'main' &&
     pr.head.repo?.full_name === repo && pr.base.repo?.full_name === repo &&
     [bot, app].includes(pr.user?.login) && pr.user.type === 'Bot' && pr.draft === false && pr.merged === false &&
     pr.commits === 1 && pr.changed_files === 1 && pr.comments === 0 && pr.review_comments === 0 &&
@@ -58,16 +59,25 @@ function preserve(number) {
 
 export function reconcile(main, api = github) {
   if (!shaPattern.test(main)) throw new Error('invalid main SHA');
-  const prs = api('pulls?state=open&' + filter);
-  if (!Array.isArray(prs) || prs.length > 1) throw new Error('unexpected agenda PR list');
-  if (!prs.length) return;
-  const { number, head } = prs[0];
+  // Collect before closing: mutations during pagination could skip entries.
+  const proposals = [];
+  for (let page = 1; ; page++) {
+    const prs = api('pulls?state=open&base=main&per_page=100&page=' + page);
+    if (!Array.isArray(prs) || prs.length > 100) throw new Error('unexpected agenda PR list');
+    proposals.push(...prs.filter(pr => agendaBranch.test(pr.head?.ref) && pr.head?.repo?.full_name === repo));
+    if (prs.length < 100) break;
+    if (page >= 20) throw new Error('too many PRs to reconcile safely');
+  }
+  for (const proposal of proposals) reconcileOne(main, api, proposal);
+}
+
+function reconcileOne(main, api, { number, head }) {
   if (!Number.isSafeInteger(number)) throw new Error('invalid agenda PR number');
-  const sha = head.sha;
+  const { sha, ref } = head;
   const path = 'pulls/' + number;
   const current = () => {
     const pr = api(path);
-    return pr.state === 'open' && eligible(pr, sha);
+    return pr.state === 'open' && eligible(pr, sha, ref);
   };
   if (!current()) return preserve(number);
   const published = readSnapshot(api, main);

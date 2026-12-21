@@ -82,7 +82,8 @@ jobs:
             "${extra_args[@]}"
 
           cat /tmp/posgrado-proposal.json
-          decision=$(jq -r '.decision' /tmp/posgrado-proposal.json)
+          decision=$(jq -ser 'select(length == 1) | .[0] | select(.ok == true) |
+            .decision | select(IN("no_change","auto_merge","requires_review"))' /tmp/posgrado-proposal.json)
           echo "decision=$decision" >> "$GITHUB_OUTPUT"
           echo "### Posgrado courses proposal" >> "$GITHUB_STEP_SUMMARY"
           cat /tmp/posgrado-pr-body.md >> "$GITHUB_STEP_SUMMARY"
@@ -139,10 +140,6 @@ jobs:
             printf '\n[operation:%s]\n' "$OPERATION_ID" >> /tmp/posgrado-pr-body.md
           fi
           bash tools/scraper/stage_proposal.sh "$branch" "$title" /tmp/posgrado-pr-body.md "$label"
-
-      - name: Report rejected
-        if: steps.proposal.outputs.decision == 'rejected'
-        run: echo "::warning::La propuesta de cursos de posgrado fue rechazada por validación defensiva (sin cursos activos). Revisar logs."
 
   publish:
     needs: propose
