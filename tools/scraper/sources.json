@@ -176,6 +176,8 @@
       "slug": "posgrado-inscripciones-carreras",
       "indice_path": "posgrado-general/inscripciones-en-carreras.md",
       "url": "https://www.fce.unl.edu.ar/posgrado/categorias/inscripciones-carreras/",
+      "minRawChars": 380,
+      "requiredBodyTerms": ["inscripciones que se encuentran abiertas", "cursos de posgrado"],
       "strategy": "fce-wordpress"
     },
     {
@@ -206,6 +208,8 @@
       "slug": "posgrado-beneficios-graduados",
       "indice_path": "posgrado-general/beneficios-graduados.md",
       "url": "https://www.fce.unl.edu.ar/posgrado/2025/02/10/beneficios-graduados-fce-unl/",
+      "minRawChars": 540,
+      "requiredBodyTerms": ["beneficios exclusivos", "recientes graduados", "posgrado@fce.unl.edu.ar"],
       "strategy": "fce-wordpress"
     },
     {

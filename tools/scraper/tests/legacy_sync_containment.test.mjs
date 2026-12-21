@@ -95,3 +95,26 @@ test('synthetic review fixture remains valid before and after Mark as Reviewed',
   const index = JSON.parse(await readFile(join(repoRoot,'indice.json'), 'utf8'));
   assert.ok(!index.items.some(item => item.path === path));
 });
+
+test('shared programs use institutional authentication and fail closed on a challenge', async t => {
+  const sourcesData = JSON.parse(await readFile(join(repoRoot, 'tools/scraper/sources.json'), 'utf8'));
+  const previous = process.env.SOPHIA_SCRAPER_TOKEN;
+  t.after(() => {
+    if (previous === undefined) delete process.env.SOPHIA_SCRAPER_TOKEN;
+    else process.env.SOPHIA_SCRAPER_TOKEN = previous;
+  });
+  process.env.SOPHIA_SCRAPER_TOKEN = 'fixture';
+  for (const slug of ['doctorado-estudios-sociales', 'negocios-agroalimentarios']) {
+    const source = sourcesData.sources.find(s => s.slug === slug);
+    let authenticated = false;
+    const result = await runPipelineForSource(source, {
+      kbRoot: repoRoot, sourcesData, fetchImpl: async (url, options) => {
+        authenticated = url === source.url && options.headers['X-Sophia-Token'] === 'fixture';
+        return new Response('Bot Detection- BUNKERWEB');
+      },
+    });
+    assert.equal(authenticated, true);
+    assert.equal(result.decision, 'error');
+    assert.equal(result.reason, 'anti_bot_challenge');
+  }
+});

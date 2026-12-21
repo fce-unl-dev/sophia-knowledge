@@ -473,4 +473,23 @@ describe('generateForSource', () => {
       await rm(tmp, { recursive: true, force: true });
     }
   });
+
+  test('short postgraduate pages require substantive body text before generation', async (t) => {
+    const { tmp, kbRoot, stateDir } = await buildEnv();
+    t.after(() => rm(tmp, { recursive: true, force: true }));
+    const sourcesData = JSON.parse(await readFile(new URL('../sources.json', import.meta.url), 'utf8'));
+    for (const [slug, length, body] of [
+      ['posgrado-inscripciones-carreras', 406, 'Inscripciones que se encuentran abiertas a carreras; cursos de posgrado'],
+      ['posgrado-beneficios-graduados', 576, 'Beneficios exclusivos para recientes graduados. Contacto: posgrado@fce.unl.edu.ar'],
+    ]) {
+      const source = sourcesData.sources.find(s => s.slug === slug);
+      const generate = async raw => {
+        await writeFile(join(stateDir, slug + '.raw.txt'), raw);
+        return generateForSource(source, { sourcesData, stateDir, kbRoot, apiKey: 'KEY', fetchImpl: okFetch('# Test'), write: false });
+      };
+      assert.equal((await generate(body.padEnd(length, '.'))).status, 'generated');
+      assert.equal((await generate(body)).status, 'insufficient-raw');
+      assert.equal((await generate('--- INICIO: ' + body + '\n' + '.'.repeat(700))).status, 'insufficient-raw');
+    }
+  });
 });
