@@ -33,6 +33,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Label proposal and require automatic Validate KB on this exact PR head
+        id: validate
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NUMBER: ${{ needs.open.outputs.number }}
@@ -56,18 +57,41 @@ jobs:
                 exit 1
               }
               jq -r '.html_url' <<< "$run" >> "$GITHUB_STEP_SUMMARY"
-              if [[ "$LABEL" != auto-update || "$BRANCH" == kb-sync/update-drive* ]]; then exit 0; fi
-              gh api "$repo/pulls/$NUMBER" | jq -e --arg sha "$SHA" --arg branch "$BRANCH" '
-                .state == "open" and .draft == false and .base.ref == "main" and
-                .head.sha == $sha and .head.ref == $branch and
-                .head.repo.full_name == .base.repo.full_name and
-                .user.login == "luca-fce-unl-bot[bot]" and
-                [.labels[].name] == ["auto-update"]' >/dev/null
-              gh api --method PUT "$repo/pulls/$NUMBER/merge" -f sha="$SHA" -f merge_method=squash |
-                jq -e '.merged == true'
+              if [[ "$LABEL" != auto-update || "$BRANCH" == kb-sync/update-drive* ]]; then
+                echo "PR #$NUMBER validated; pending human review (not published)." >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "eligible=true" >> "$GITHUB_OUTPUT"
+              fi
               exit 0
             fi
             sleep 10
           done
           echo "::error::No completed Validate KB run found for PR #$NUMBER; not merging."
           exit 1
+
+      - name: Publish exact validated head to main
+        id: merge
+        if: steps.validate.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ needs.open.outputs.number }}
+          SHA: ${{ fromJSON(inputs.proposal).sha }}
+          BRANCH: ${{ fromJSON(inputs.proposal).branch }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo/pulls/$NUMBER" | jq -e --arg sha "$SHA" --arg branch "$BRANCH" '
+            .state == "open" and .draft == false and .base.ref == "main" and
+            .head.sha == $sha and .head.ref == $branch and
+            .head.repo.full_name == .base.repo.full_name and
+            .user.login == "luca-fce-unl-bot[bot]" and
+            [.labels[].name] == ["auto-update"]' >/dev/null
+          gh api --method PUT "$repo/pulls/$NUMBER/merge" -f sha="$SHA" -f merge_method=squash |
+            jq -e '.merged == true'
+          echo "PR #$NUMBER published to main." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Identify failed KB phase
+        if: failure()
+        env:
+          PHASE: ${{ steps.merge.outcome == 'failure' && 'publication' || 'PR validation' }}
+        run: echo "::error title=KB automation::$PHASE failed. Inspect the PR and checks."

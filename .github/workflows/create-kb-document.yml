@@ -37,6 +37,7 @@ jobs:
           SOPHIA_SCRAPER_TOKEN: ${{ secrets.SOPHIA_SCRAPER_TOKEN }}
         run: node tools/scraper/create_kb_document.mjs
       - name: Generate and validate the complete candidate
+        id: validate
         run: |
           set -euo pipefail
           node tools/scraper/generate_routing_metadata.mjs
@@ -87,6 +88,12 @@ jobs:
           url=$(gh pr create --draft --base main --head "$branch" --title "feat(kb): propose $SLUG" \
             --body "Mode: $MODE. Complete and review $DOCUMENT before marking ready. Approve pending Validate KB runs and check results before merging.")
           echo "Draft pending editorial review: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Identify failed KB phase
+        if: failure()
+        env:
+          PHASE: ${{ steps.candidate.outcome == 'failure' && 'extraction' || steps.validate.outcome == 'failure' && 'validation' || steps.publish.outcome == 'failure' && 'publication staging' || 'setup or reporting' }}
+        run: echo "::error title=KB automation::$PHASE failed. Inspect the failed step before retrying."
 
   open-with-app:
     needs: propose

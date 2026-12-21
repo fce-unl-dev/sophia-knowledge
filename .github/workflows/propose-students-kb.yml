@@ -57,7 +57,7 @@ jobs:
           node-version: '22'
 
       - name: Generate students proposal
-        id: proposal
+        id: extract
         working-directory: tools/scraper
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -78,8 +78,12 @@ jobs:
             --report-out=/tmp/students-proposal.json \
             "${extra_args[@]}"
 
-          cat /tmp/students-proposal.json
-          decision=$(jq -r '.decision' /tmp/students-proposal.json)
+      - name: Validate proposal report
+        id: proposal
+        run: |
+          set -euo pipefail
+          decision=$(jq -ser 'select(length == 1) | .[0] | select(.ok == true) |
+            .decision | select(IN("no_change","auto_merge","requires_review"))' /tmp/students-proposal.json)
           echo "decision=$decision" >> "$GITHUB_OUTPUT"
           echo "### Students proposal" >> "$GITHUB_STEP_SUMMARY"
           cat /tmp/students-pr-body.md >> "$GITHUB_STEP_SUMMARY"
@@ -132,10 +136,11 @@ jobs:
           fi
           bash tools/scraper/stage_proposal.sh "$branch" "$title" /tmp/students-pr-body.md "$label"
 
-      - name: Report rejected
-        if: steps.proposal.outputs.decision == 'rejected'
-        run: |
-          echo "::warning::La propuesta de Estudiantes fue rechazada por validación defensiva. Revisar logs y summary."
+      - name: Identify failed KB phase
+        if: failure()
+        env:
+          PHASE: ${{ steps.extract.outcome == 'failure' && 'extraction' || steps.proposal.outcome == 'failure' && 'validation' || steps.stage.outcome == 'failure' && 'publication staging' || 'setup or reporting' }}
+        run: echo "::error title=KB automation::$PHASE failed. Inspect the failed step before retrying."
 
   publish:
     needs: propose

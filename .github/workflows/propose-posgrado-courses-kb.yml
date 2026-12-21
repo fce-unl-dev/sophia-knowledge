@@ -63,7 +63,7 @@ jobs:
         run: npm ci
 
       - name: Generate posgrado courses proposal
-        id: proposal
+        id: extract
         working-directory: tools/scraper
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -79,9 +79,17 @@ jobs:
             --kb-root=../.. \
             --pr-body=/tmp/posgrado-pr-body.md \
             --report-out=/tmp/posgrado-proposal.json \
-            "${extra_args[@]}"
+            "${extra_args[@]}" || {
+              # Only a structured rejection belongs to the validation step.
+              rc=$?
+              [[ "$rc" == 1 ]] || exit "$rc"
+              jq -se 'length == 1 and .[0].ok == false and .[0].decision == "rejected"' /tmp/posgrado-proposal.json >/dev/null || exit "$rc"
+            }
 
-          cat /tmp/posgrado-proposal.json
+      - name: Validate proposal report
+        id: proposal
+        run: |
+          set -euo pipefail
           decision=$(jq -ser 'select(length == 1) | .[0] | select(.ok == true) |
             .decision | select(IN("no_change","auto_merge","requires_review"))' /tmp/posgrado-proposal.json)
           echo "decision=$decision" >> "$GITHUB_OUTPUT"
@@ -140,6 +148,12 @@ jobs:
             printf '\n[operation:%s]\n' "$OPERATION_ID" >> /tmp/posgrado-pr-body.md
           fi
           bash tools/scraper/stage_proposal.sh "$branch" "$title" /tmp/posgrado-pr-body.md "$label"
+
+      - name: Identify failed KB phase
+        if: failure()
+        env:
+          PHASE: ${{ steps.extract.outcome == 'failure' && 'extraction' || steps.proposal.outcome == 'failure' && 'validation' || steps.stage.outcome == 'failure' && 'publication staging' || 'setup or reporting' }}
+        run: echo "::error title=KB automation::$PHASE failed. Inspect the failed step before retrying."
 
   publish:
     needs: propose

@@ -69,8 +69,9 @@ test('source workflow requires a single matching report and exact exit status', 
   t.after(() => rm(cwd, { recursive:true, force:true }));
   const workflow = name => readFile(join(repoRoot, '.github/workflows/' + name + '.yml'), 'utf8');
   assert.match(await workflow('sync-kb'), /fail-fast: false/);
-  const step = (await workflow('sync-source')).split('id: pipeline')[1].split('run: |')[1]
-    .split('      - name:')[0].replaceAll('/tmp/report.json', 'report.json');
+  const source = await workflow('sync-source');
+  const step = ['extract', 'pipeline'].map(id => source.split('id: ' + id)[1].split('run: |')[1]
+    .split('      - name:')[0].replaceAll('/tmp/report.json', 'report.json')).join('\n');
   const overlay = {decision:'rejected', reason:'protected_crm_overlay', steps:{}, kb_path:'test.md', slug:'test', mode:'refresh'};
   const run = (data, code) => spawnSync('bash', ['-c', 'node() { echo "$REPORT"; return "$CODE"; }\n' + step + '\ncat "$GITHUB_OUTPUT"'], {
     cwd, encoding:'utf8', env:{PATH:process.env.PATH, GITHUB_OUTPUT:'step.out', SLUG:'test', MODE:'refresh',

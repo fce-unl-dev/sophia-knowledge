@@ -124,6 +124,7 @@ jobs:
           fi
 
       - name: Run complete KB validation before proposing an update
+        id: validate
         if: steps.sync.outputs.status == 'updated'
         run: |
           set -euo pipefail
@@ -209,6 +210,12 @@ jobs:
             echo "Pending review (not published): $url"
             cat "$body"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Identify failed KB phase
+        if: failure()
+        env:
+          PHASE: ${{ steps.sync.outcome == 'failure' && 'extraction' || steps.validate.outcome == 'failure' && 'validation' || steps.publish.outcome == 'failure' && 'publication staging' || steps.freshness.outcome == 'failure' && 'validation' || 'setup or reporting' }}
+        run: echo "::error title=KB automation::$PHASE failed. Inspect the failed step before retrying."
 
   open-with-app:
     needs: sync

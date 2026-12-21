@@ -85,7 +85,13 @@ jobs:
           result=$(gh api --method POST "$repo/pulls" -f head="$BRANCH" -f base=main \
             -f title="$title" -f body="$SUMMARY" -F draft="$draft")
           jq -e --arg sha "$EXPECTED_SHA" '.head.sha == $sha and .html_url != null' <<< "$result" >/dev/null
-          jq -r '"Pending review (not published): " + .html_url' <<< "$result" >> "$GITHUB_STEP_SUMMARY"
           if [[ "$BRANCH" == kb-sync/* || "$BRANCH" == kb-reviewed/* ]]; then
+            jq -r '"PR opened; awaiting validation: " + .html_url' <<< "$result" >> "$GITHUB_STEP_SUMMARY"
             jq -er '"number=" + (.number | tostring)' <<< "$result" >> "$GITHUB_OUTPUT"
+          else
+            jq -r '"Pending review (not published): " + .html_url' <<< "$result" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Report PR creation failure
+        if: failure()
+        run: echo "::error title=KB publication::PR creation failed. Check the branch and App steps."
