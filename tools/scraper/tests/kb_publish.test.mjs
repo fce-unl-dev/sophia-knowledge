@@ -118,3 +118,44 @@ test('review job does not disable the actual git pending Markdown guard', t => {
   ].join('\n')], {cwd, env:{PATH:process.env.PATH, RUNNER_TEMP:cwd}, encoding:'utf8'});
   assert.equal(label.trim(), 'needs-review');
 });
+
+test('review requires a matching same-repository merged sync PR on a main push', t => {
+  const source = workflow('mark-as-reviewed');
+  assert.match(source, /on:\n  push:\n    branches: \[main\]/);
+  assert.doesNotMatch(source, /pull_request_target|github\.event\.pull_request/);
+  assert.equal(source.match(/if: steps\.source\.outputs\.number != ''/g).length, 2);
+  const step = source.split('id: source')[1].split('run: |')[1].split('      - uses:')[0];
+  const cwd = mkdtempSync(join(tmpdir(),'kb-review-'));
+  t.after(() => rmSync(cwd,{recursive:true,force:true}));
+  const repo = {full_name:'owner/kb'}, sha = 'b'.repeat(40);
+  const pr = {number:456,merged_at:'2026-12-21T00:00:00Z',merge_commit_sha:sha,
+    head:{ref:'kb-sync/p1-review-context',repo},base:{ref:'main',repo}};
+  const mock = `
+    gh() {
+      case "$*" in
+        *commits/*/pulls*) echo "$PAGES" ;;
+        *pulls/456) echo "$DETAIL" ;;
+        *) exit 3 ;;
+      esac
+    }
+  `;
+  function run(list, overrides={}) {
+    const output = join(cwd,'outputs');
+    writeFileSync(output,'');
+    execFileSync('bash',['-c',mock+step],{cwd,stdio:'pipe',env:{
+      PATH:process.env.PATH,GITHUB_REPOSITORY:repo.full_name,GITHUB_SHA:sha,GITHUB_OUTPUT:output,
+      PAGES:JSON.stringify([[],list]),DETAIL:JSON.stringify({...pr,merged:true,changed_files:3,...overrides}),
+    }});
+    return readFileSync(output,'utf8');
+  }
+  assert.equal(run([pr]),'number=456\nexpected=3\n');
+  assert.equal(run([]),'');
+  for (const change of [{merge_commit_sha:'other'}, {head:{ref:'kb-reviewed/456',repo}},
+    {base:{ref:'other',repo}}, {head:{...pr.head,repo:{full_name:'fork/kb'}}}]) {
+    assert.equal(run([{...pr,...change}]),'');
+    assert.throws(() => run([pr],change));
+  }
+  assert.throws(() => run([pr,pr]));
+  assert.throws(() => run([pr],{merged:false}));
+  assert.throws(() => run([pr],{changed_files:null}));
+});
