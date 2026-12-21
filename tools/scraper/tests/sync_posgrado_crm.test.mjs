@@ -220,3 +220,56 @@ test('HTML challenge response reports unexpected_content_type with title and use
   assert.match(result.errors[0].message, /BunkerWeb Challenge/);
   assert.equal(seenUa[0], 'sophia-kb-scraper/0.1');
 });
+
+test('new timestamps with identical per-record content do not publish documents or snapshots', async t => {
+  const root = await setup(t);
+  const data = feeds();
+  await run(root, data, true);
+  const files = () => Promise.all([SNAPSHOT, COURSE, CAREER].map(file => readFile(join(root, file), 'utf8')));
+  const before = await files();
+  data.basicos.fecha_actualizacion = '2026-10-06 10:15:00';
+  data.cursos.cursos[0].fecha_actualizacion = '2026-10-06 10:30:00';
+  data.carreras.carreras[0].fecha_actualizacion = '2026-10-06 10:45:00';
+  for (const apply of [false, true]) {
+    const result = await run(root, data, apply);
+    assert.equal(result.status, apply ? 'unchanged' : 'dry_run');
+    assert.deepEqual(result.updates, []);
+    assert.equal(result.snapshotChanged, false);
+    assert.equal(result.snapshotOnly, false);
+    assert.equal(result.applied, false);
+    assert.deepEqual(await files(), before);
+  }
+
+  data.cursos.cursos[0].respuesta_frecuente = 'New FAQ';
+  const mixed = await run(root, data, true);
+  assert.deepEqual(mixed.updates.map(update => update.path), [COURSE]);
+  assert.equal(mixed.snapshotChanged, true);
+  const after = await files();
+  assert.equal(after[2], before[2]);
+  assert.match(after[1], /New FAQ/);
+  assert.match(after[1], /10:30:00/);
+  const earlier = JSON.parse(before[0]).records;
+  const changed = JSON.parse(after[0]).records.filter((record, i) =>
+    record.updatedAtMs !== earlier[i].updatedAtMs);
+  assert.deepEqual(changed.map(record => record.id), ['cursos:1415']);
+  assert.equal((await run(root, data, true)).status, 'unchanged');
+
+  data.cursos.cursos[0].fecha_actualizacion = '2026-10-06 10:29:00';
+  data.basicos.secciones[0].contenido_completo = 'Updated contact';
+  const blocked = await run(root, data, true);
+  assert.ok(blocked.anomalies.some(issue => issue.code === 'timestamp_regression'));
+  assert.deepEqual(await files(), after);
+});
+
+test('deferred content still produces a snapshot-only proposal', async t => {
+  const root = await setup(t);
+  const data = feeds();
+  await run(root, data, true);
+  data.basicos.fecha_actualizacion = '2026-10-06 10:15:00';
+  data.basicos.secciones[0].contenido_completo = 'Updated contact';
+  data.cursos.cursos[0].fecha_actualizacion = '2026-10-06 10:30:00';
+  const result = await run(root, data, true);
+  assert.equal(result.status, 'updated');
+  assert.equal(result.snapshotOnly, true);
+  assert.deepEqual(result.updates, []);
+});

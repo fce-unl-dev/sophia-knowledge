@@ -3,7 +3,7 @@
 
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -117,4 +117,33 @@ describe('integración con la ingesta', () => {
     assert.match(issueStep, /steps\.scrape\.outcome == 'success'/);
     assert.match(issueStep, /gh issue close/);
   });
+});
+
+test('public Drive dry-run exposes counts only and fails closed', async t => {
+  const workflow = await readFile(join(here, '../../../.github/workflows/ingest-drive.yml'), 'utf8');
+  const scrape = workflow.split('id: scrape')[1].split('run: |')[1].split('# Cuarentena visible')[0];
+  assert.match(workflow, /Publish unprocessed Drive files\s+if: always\(\) && inputs.mode != 'dry-run'/);
+  const cwd = await mkdtemp(join(tmpdir(), 'drive-counts-'));
+  t.after(() => rm(cwd, { recursive:true, force:true }));
+  await writeFile(join(cwd, 'scrape_drive.mjs'), `
+    import { writeFileSync } from 'node:fs';
+    console.log('private name'); console.error('private error');
+    writeFileSync(process.env.DRIVE_DRY_RUN_COUNTS, process.env.COUNTS);
+  `);
+  const counts = {listed:5, processed:1, unchanged:3, duplicates:1, errors:0, anomalousRemovals:0};
+  const run = extra => {
+    const result = spawnSync('bash', ['-c', scrape.replaceAll('${{ inputs.mode }}','dry-run')], {
+      cwd, encoding:'utf8', env:{PATH:process.env.PATH, RUNNER_TEMP:cwd, SOPHIA_DRIVE_SA_KEY:'fixture',
+        COUNTS:JSON.stringify({...counts, name:'private name', ...extra})},
+    });
+    assert.doesNotMatch(result.stdout + result.stderr, /private/);
+    return result;
+  };
+  const valid = run({});
+  assert.equal(valid.status, 0);
+  assert.deepEqual(JSON.parse(valid.stdout), counts);
+  for (const extra of [{errors:1, listed:6}, {anomalousRemovals:8}, {unchanged:undefined},
+    {processed:'private'}, {listed:7}, {listed:0, processed:0, unchanged:0, duplicates:0}]) {
+    assert.notEqual(run(extra).status, 0);
+  }
 });

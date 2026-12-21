@@ -48,12 +48,11 @@ jobs:
               else .[] | select(.status == "added" or .status == "modified" or .status == "renamed")
                 | .filename | select(endswith(".md")) | ., "\u0000"
               end' > "$RUNNER_TEMP/review-files"
-          export GIT_LITERAL_PATHSPECS=1
           while IFS= read -r -d '' file; do
             [[ -f "$file" && ! -L "$file" ]] || continue
-            git diff --quiet "$MERGED" HEAD -- "$file" || continue
+            GIT_LITERAL_PATHSPECS=1 git diff --quiet "$MERGED" HEAD -- "$file" || continue
             sed -i "s/\*\*Última revisión humana\*\*: PENDIENTE.*draft autogenerado.*/**Última revisión humana**: $today/g" -- "$file"
-            git add -- "$file"
+            GIT_LITERAL_PATHSPECS=1 git add -- "$file"
           done < "$RUNNER_TEMP/review-files"
           if git diff --cached --quiet; then exit 0; fi
           node tools/scraper/check_freshness_report.mjs --kb-root=. --write

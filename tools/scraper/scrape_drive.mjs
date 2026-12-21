@@ -690,9 +690,12 @@ async function listFilesRecursively(drive, folderId, folderPath = '') {
     const res = await drive.files.list({
       q: `'${folderId}' in parents and trashed = false`,
       // Quién subió o modificó cada archivo: a esa persona le llega el aviso.
-      fields: 'nextPageToken, files(id, name, mimeType, modifiedTime, md5Checksum, size, webViewLink, lastModifyingUser(displayName, emailAddress), owners(displayName, emailAddress))',
+      fields: 'nextPageToken, incompleteSearch, files(id, name, mimeType, modifiedTime, md5Checksum, size, webViewLink, lastModifyingUser(displayName, emailAddress), owners(displayName, emailAddress))',
       pageToken,
     });
+    if (process.env.DRIVE_DRY_RUN_COUNTS && (res.data.incompleteSearch || !Array.isArray(res.data.files))) {
+      throw new Error('Incomplete Drive inventory');
+    }
     const items = res.data.files || [];
     for (const item of items) {
       const fullPath = folderPath ? `${folderPath}/${item.name}` : item.name;
@@ -1337,6 +1340,14 @@ Env:
   // Reporte de la corrida para la cuarentena visible (resumen, PR e issue).
   // No se commitea: describe esta corrida, no el estado del KB.
   await writeRunReport(join(stateDir, RUN_REPORT_FILE), runErrors, undefined, { processed: runProcessed, warnings: runWarnings });
+
+  // A public dry-run must never forward raw names, URLs or exception messages.
+  if (process.env.DRIVE_DRY_RUN_COUNTS) {
+    await writeFile(process.env.DRIVE_DRY_RUN_COUNTS, JSON.stringify({
+      listed: driveFiles.length, processed: processedCount, unchanged: skippedUnchanged,
+      duplicates: skippedDuplicate, errors: errorCount, anomalousRemovals: removalAnomaly ? vanished.length : 0,
+    }), { mode: 0o600, flag: 'wx' });
+  }
 
   // Summary Report
   console.log('\n--- Resumen de Ingesta ---');
