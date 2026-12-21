@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+
+const read = file => readFileSync(new URL('../../../' + file, import.meta.url), 'utf8');
+const workflow = name => read('.github/workflows/' + name + '.yml');
+for (const name of ['sync-source', 'ingest-drive', 'mark-as-reviewed', 'preview-agenda-kb',
+  'propose-students-kb', 'propose-sections-kb', 'propose-courses-kb', 'propose-posgrado-courses-kb']) {
+  test(name + ' stages a PR only and keeps App key out of scraper jobs', () => {
+    const [stage, publisher] = workflow(name).split('\n  publish:');
+    assert.match(stage, /stage_proposal\.sh/);
+    assert.doesNotMatch(stage.split('jobs:')[1], /git push .*main|^\s+gh pr (merge|create|edit)|KB_PR_APP_PRIVATE_KEY|create-github-app-token/m);
+    assert.match(publisher, /uses: .\/\.github\/workflows\/kb-publish.yml/);
+    assert.match(publisher, /KB_PR_APP_PRIVATE_KEY: /);
+  });
+}
+
+const check = workflow('kb-publish').split('run: |\n')[1];
+function run(overrides = {}) {
+  const mock = `
+    gh() {
+      case "$*" in
+        *labels*) cat >/dev/null ;;
+        *actions/workflows*) echo "$RUNS" ;;
+        *PUT*) echo '{"merged":true}' ;;
+        *pulls/42) echo "$PR" ;;
+        *) exit 3 ;;
+      esac
+    }
+    sleep() { exit 4; }
+  `;
+  const repo = 'owner/name', branch = 'kb-sync/update-mba', sha = 'a'.repeat(40);
+  const run = {actor:{login:'luca-fce-unl-bot[bot]'},head_branch:branch,head_repository:{full_name:repo},pull_requests:[{number:42}],
+    status:'completed',conclusion:'success',run_attempt:1,...overrides.run};
+  const pr = {state:'open',draft:false,head:{sha,ref:branch,repo:{full_name:repo}},
+    base:{ref:'main',repo:{full_name:repo}},user:{login:'luca-fce-unl-bot[bot]'},labels:[{name:'auto-update'}],
+    ...overrides.pr};
+  return execFileSync('bash', ['-c', mock + check.replace('gh api --method PUT','echo MERGE; gh api --method PUT')], {
+    stdio:'pipe', encoding:'utf8', env: {PATH:process.env.PATH, GITHUB_REPOSITORY:repo,
+      GITHUB_STEP_SUMMARY:'/dev/null', NUMBER:'42', SHA:sha, BRANCH:branch, LABEL:overrides.label || 'auto-update',
+      RUNS:JSON.stringify({workflow_runs:[run]}), PR:JSON.stringify(pr)},
+  });
+}
+
+test('only an automatic first-pass validation on the same PR can merge', () => {
+  assert.match(run(), /MERGE/);
+  assert.doesNotMatch(run({label:'needs-review'}), /MERGE/);
+  for (const invalid of [{run:{conclusion:'failure'}}, {run:{run_attempt:2}}, {run:{pull_requests:[]}}, {run:{actor:{login:'other'}}},
+    {pr:{draft:true}}, {pr:{head:{sha:'changed'}}}, {pr:{labels:[{name:'needs-review'}]}}]) {
+    assert.throws(() => run(invalid), err => !err.stdout.includes('MERGE'));
+  }
+});
+
+test('a retained branch gets a new ref; open proposals and unexpected targets are never pushed', () => {
+  const mock = `
+    gh() { echo "$OPEN"; }
+    git() {
+      case "$1" in
+        branch) echo "$BRANCH" ;;
+        rev-parse) echo "$GITHUB_SHA" ;;
+        ls-remote) echo "$RETAINED" ;;
+        push) echo "push $*" ;;
+        *) exit 3 ;;
+      esac
+    }
+    set -- "$BRANCH" subject "$BODY" needs-review
+  `;
+  const stage = (overrides = {}) => execFileSync('bash', ['-c', mock + read('tools/scraper/stage_proposal.sh')], {
+    stdio:'pipe', encoding:'utf8', env: {PATH:process.env.PATH, GITHUB_REPOSITORY:'fce-unl-dev/sophia-knowledge',
+      GITHUB_SHA:'a'.repeat(40), BRANCH:'kb-sync/agenda-institucional', BODY:new URL('./kb_publish.test.mjs', import.meta.url).pathname,
+      GITHUB_REF:'refs/heads/main', GITHUB_RUN_ID:'123', GITHUB_RUN_ATTEMPT:'1', GITHUB_OUTPUT:'/dev/null',
+      OPEN:'', RETAINED:'old', ...overrides},
+  });
+  assert.match(stage(), /--force-with-lease=refs\/heads\/kb-sync\/agenda-institucional--run-123-1: /);
+  assert.doesNotMatch(stage({OPEN:'kb-sync/agenda-institucional--run-122-1'}), /push /);
+  assert.doesNotMatch(stage({OPEN:'kb-sync/agenda-institucional'}), /push /);
+  assert.throws(() => stage({BRANCH:'main'}));
+  assert.throws(() => stage({GITHUB_REF:'refs/heads/fork'}));
+});
+
+test('review metadata includes all rebase commits and rejects incomplete PR file lists', () => {
+  const source = workflow('mark-as-reviewed');
+  assert.match(source, /gh api --paginate --slurp/);
+  assert.match(source, /git diff --quiet "\$MERGED" HEAD -- "\$file"/);
+  assert.doesNotMatch(source, /\$MERGED\^/);
+  const query = source.split('jq -j --argjson expected "$EXPECTED" \'')[1].split("' >")[0];
+  const pages = [[{filename:'first file.md', status:'added'}],
+    [{filename:'next\nfile.md', status:'renamed'}, {filename:'old.md', status:'removed'}]];
+  const inspect = input => execFileSync('jq', ['-j','--argjson','expected','3',query],
+    {input:JSON.stringify(input), encoding:'utf8', stdio:'pipe'});
+  assert.equal(inspect(pages), 'first file.md\0next\nfile.md\0');
+  assert.throws(() => inspect(pages.slice(1)));
+  assert.throws(() => inspect([[...pages[0], ...pages[0], pages[1][0]]]));
+});

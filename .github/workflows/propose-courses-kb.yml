@@ -37,6 +37,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: read
 
 concurrency:
   group: propose-courses-kb
@@ -44,6 +45,8 @@ concurrency:
 
 jobs:
   propose:
+    outputs:
+      proposal: ${{ steps.stage.outputs.proposal }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -62,21 +65,21 @@ jobs:
           SOPHIA_SCRAPER_TOKEN: ${{ secrets.SOPHIA_SCRAPER_TOKEN }}
         run: |
           set -e
-          extra_args=""
+          extra_args=()
           # En triggers de schedule, inputs.mode está vacío → correr en modo refresh (default).
           run_mode="${{ inputs.mode }}"
           if [ "$run_mode" = "force" ]; then
-            extra_args="$extra_args --force"
+            extra_args+=("--force")
           fi
           if [ "$run_mode" = "dry-run" ]; then
-            extra_args="$extra_args --dry-run"
+            extra_args+=("--dry-run")
           fi
 
           node propose_courses_update.mjs \
             --kb-root=../.. \
             --pr-body=/tmp/courses-pr-body.md \
             --report-out=/tmp/courses-proposal.json \
-            $extra_args
+            "${extra_args[@]}"
 
           cat /tmp/courses-proposal.json
           decision=$(jq -r '.decision' /tmp/courses-proposal.json)
@@ -95,7 +98,8 @@ jobs:
           echo "Dry-run completado. No se abre PR ni se pushea ninguna rama."
 
       - name: Open human-review PR
-        if: inputs.mode != 'dry-run' && (steps.proposal.outputs.decision == 'auto_merge' || steps.proposal.outputs.decision == 'requires_review')
+        id: stage
+        if: github.ref == 'refs/heads/main' && inputs.mode != 'dry-run' && (steps.proposal.outputs.decision == 'auto_merge' || steps.proposal.outputs.decision == 'requires_review')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPERATION_ID: ${{ inputs.operation_id }}
@@ -125,38 +129,22 @@ jobs:
           fi
 
           git commit -m "chore(kb): propose courses update ($decision)"
-          git push -f origin "$branch"
-
-          gh label create needs-review --color D97706 --description "Requiere revisión humana antes de mergear" || true
-          gh label create auto-update --color 2563EB --description "Cambio KB de bajo riesgo propuesto por sync automático" || true
 
           if [ -n "$OPERATION_ID" ]; then
             printf '\n[operation:%s]\n' "$OPERATION_ID" >> /tmp/courses-pr-body.md
           fi
-
-          gh pr create \
-            --base main \
-            --head "$branch" \
-            --title "$title" \
-            --label "$label" \
-            --body-file /tmp/courses-pr-body.md || \
-          gh pr edit "$branch" \
-            --title "$title" \
-            --body-file /tmp/courses-pr-body.md
-
-          if [ "$decision" = "auto_merge" ]; then
-            echo "Gate de validación previo al auto-merge…"
-            if ( cd tools/scraper && node validate_index.mjs --kb-root=../.. --json && node validate_links.mjs --kb-root=../.. --json ); then
-              gh pr merge "$branch" --squash --delete-branch \
-                || gh pr merge "$branch" --auto --squash --delete-branch \
-                || echo "::warning::Validación OK pero no se pudo auto-mergear; queda para merge manual."
-            else
-              echo "::warning::Validación falló: NO se auto-mergea. El PR queda para revisión humana."
-              gh pr edit "$branch" --add-label needs-review --remove-label auto-update || true
-            fi
-          fi
+          bash tools/scraper/stage_proposal.sh "$branch" "$title" /tmp/courses-pr-body.md "$label"
 
       - name: Report rejected
         if: steps.proposal.outputs.decision == 'rejected'
         run: |
           echo "::warning::La propuesta de cursos fue rechazada por validación defensiva. Revisar logs y summary."
+
+  publish:
+    needs: propose
+    if: needs.propose.outputs.proposal != ''
+    uses: ./.github/workflows/kb-publish.yml
+    secrets:
+      KB_PR_APP_PRIVATE_KEY: ${{ secrets.KB_PR_APP_PRIVATE_KEY }}
+    with:
+      proposal: ${{ needs.propose.outputs.proposal }}

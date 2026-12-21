@@ -6,6 +6,7 @@ const repo = 'fce-unl-dev/sophia-knowledge';
 const branch = 'kb-sync/agenda-institucional';
 const file = 'agenda/institucional.json';
 const bot = 'github-actions[bot]';
+const app = 'luca-fce-unl-bot[bot]';
 const filter = 'base=main&head=fce-unl-dev:' + branch;
 const shaPattern = /^[a-f0-9]{40}$/;
 
@@ -18,7 +19,7 @@ function github(path, close = false) {
 function eligible(pr, sha) {
   return shaPattern.test(sha) && pr.head?.sha === sha && pr.head.ref === branch && pr.base?.ref === 'main' &&
     pr.head.repo?.full_name === repo && pr.base.repo?.full_name === repo &&
-    pr.user?.login === bot && pr.user.type === 'Bot' && pr.draft === false && pr.merged === false &&
+    [bot, app].includes(pr.user?.login) && pr.user.type === 'Bot' && pr.draft === false && pr.merged === false &&
     pr.commits === 1 && pr.changed_files === 1 && pr.comments === 0 && pr.review_comments === 0 &&
     [pr.requested_reviewers, pr.requested_teams, pr.assignees].every(a => Array.isArray(a) && !a.length);
 }
@@ -38,7 +39,7 @@ function generated(api, number, sha, closing) {
     (!closing || c.commit.message.endsWith('(auto_merge)')) &&
     files.length === 1 && files[0].filename === file && files[0].status === 'modified' &&
     Array.isArray(reviews) && !reviews.length && timeline.length > 0 && timeline.length < 100 &&
-    timeline.every(e => e.event === 'committed' || e.actor?.login === bot || (!closing && e.event === 'closed'));
+    timeline.every(e => e.event === 'committed' || [bot, app].includes(e.actor?.login) || (!closing && e.event === 'closed'));
 }
 
 function readSnapshot(api, sha) {

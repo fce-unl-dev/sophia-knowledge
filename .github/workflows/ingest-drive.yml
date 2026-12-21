@@ -52,6 +52,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: read
 
 concurrency:
   group: ingest-drive
@@ -59,6 +60,8 @@ concurrency:
 
 jobs:
   ingest:
+    outputs:
+      proposal: ${{ steps.stage.outputs.proposal }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -146,7 +149,8 @@ jobs:
           node validate_links.mjs --kb-root=../.. --json
 
       - name: Open human-review PR
-        if: inputs.mode != 'dry-run'
+        id: stage
+        if: github.ref == 'refs/heads/main' && inputs.mode != 'dry-run'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TRIGGERED_BY: ${{ inputs.triggered_by }}
@@ -249,19 +253,7 @@ jobs:
           fi
 
           git commit -m "$commit_message"
-          git push -f origin "$branch"
-
-          gh label create needs-review --color D97706 --description "Requiere revisión humana antes de mergear" || true
-
-          gh pr create \
-            --base main \
-            --head "$branch" \
-            --title "$title" \
-            --label "needs-review" \
-            --body-file /tmp/drive-pr-body.md || \
-          gh pr edit "$branch" \
-            --title "$title" \
-            --body-file /tmp/drive-pr-body.md
+          bash tools/scraper/stage_proposal.sh "$branch" "$title" /tmp/drive-pr-body.md needs-review
 
       # Un issue abierto lista los archivos pendientes mientras existan y se
       # cierra solo cuando una corrida los procesa todos. Requiere un scrape
@@ -336,6 +328,8 @@ jobs:
       # silencio, que fue exactamente el problema del 14/08/2026. Va último, para
       # que las altas legítimas de esta misma corrida alcancen a salir en su PR.
       - name: Fail on removal anomaly
+        env:
+          STAGED_BRANCH: ${{ steps.stage.outputs.staged_branch }}
         if: always() && inputs.mode != 'dry-run'
         working-directory: tools/scraper
         run: |
@@ -349,9 +343,13 @@ jobs:
             echo "Conjunto exacto: $removals bajas sobre $inventory; digest $digest"
             jq -r '.removal_anomaly.paths[] | "  - " + .' "$state"
             short_digest=$(printf '%s' "$digest" | sed 's/^sha256://' | cut -c1-12)
+            if [ -z "$STAGED_BRANCH" ]; then
+              echo "::error::Resolver el PR de Drive pendiente y repetir la ingesta antes de confirmar bajas."
+              exit 1
+            fi
             echo "Para confirmar este conjunto exacto mediante un PR, partir de la rama del bot que acaba de persistir la anomalía:"
-            echo "  git fetch origin kb-sync/update-drive"
-            echo "  git switch -c chore/confirm-drive-removal-$short_digest --track origin/kb-sync/update-drive"
+            echo "  git fetch origin $STAGED_BRANCH"
+            echo "  git switch -c chore/confirm-drive-removal-$short_digest --track origin/$STAGED_BRANCH"
             echo '  cd tools/scraper'
             echo '  node scrape_drive.mjs --confirm-removals --actor="TU_NOMBRE" --reason="MOTIVO_VERIFICADO"'
             echo '  git add state/complementos/drive.meta.json'
@@ -361,3 +359,12 @@ jobs:
             echo "El modo force solo reprocesa archivos: no confirma ni autoriza bajas."
             exit 1
           fi
+
+  publish:
+    needs: ingest
+    if: ${{ !cancelled() && needs.ingest.outputs.proposal != '' }}
+    uses: ./.github/workflows/kb-publish.yml
+    secrets:
+      KB_PR_APP_PRIVATE_KEY: ${{ secrets.KB_PR_APP_PRIVATE_KEY }}
+    with:
+      proposal: ${{ needs.ingest.outputs.proposal }}

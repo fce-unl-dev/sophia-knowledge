@@ -57,7 +57,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  issues: write
+  actions: read
 
 concurrency:
   # Permite múltiples runs en paralelo pero serializa por slug.
@@ -74,14 +74,18 @@ jobs:
       - uses: actions/checkout@v6
       - name: Compute slug matrix
         id: compute
+        env:
+          SOURCE: ${{ inputs.source }}
         run: |
           # En triggers de schedule, inputs.source está vacío → procesar todas las fuentes.
-          source_input="${{ inputs.source }}"
+          source_input="$SOURCE"
           if [ -z "$source_input" ] || [ "$source_input" = "all" ]; then
             # Excluye TBD (no implementada) y fce-wordpress-section (multi-output:
             # la procesa el workflow dedicado propose-sections-kb.yml, no run_pipeline).
             slugs=$(jq -c '[.sources[] | select(.strategy != "TBD" and .strategy != "fce-wordpress-section") | .slug]' tools/scraper/sources.json)
           else
+            [[ "$source_input" =~ ^[a-z0-9-]{1,90}$ ]]
+            jq -e --arg s "$source_input" 'any(.sources[]; .slug==$s)' tools/scraper/sources.json >/dev/null
             slugs=$(jq -cn --arg s "$source_input" '[$s]')
           fi
           echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
@@ -89,154 +93,18 @@ jobs:
 
   sync:
     needs: list-slugs
-    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       max-parallel: 3
       matrix:
         slug: ${{ fromJson(needs.list-slugs.outputs.slugs) }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-
-      - name: Run pipeline for ${{ matrix.slug }}
-        id: pipeline
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          SOPHIA_SCRAPER_TOKEN: ${{ secrets.SOPHIA_SCRAPER_TOKEN }}
-        working-directory: tools/scraper
-        run: |
-          set +e
-          # En triggers de schedule, inputs.mode está vacío → usar 'refresh' como default seguro.
-          run_mode="${{ inputs.mode }}"
-          if [ -z "$run_mode" ]; then run_mode="refresh"; fi
-          node run_pipeline.mjs --slug=${{ matrix.slug }} --mode="$run_mode" > /tmp/report.json
-          exit_code=$?
-          echo "exit_code=$exit_code"
-          cat /tmp/report.json
-          decision=$(jq -r '.decision' /tmp/report.json)
-          echo "decision=$decision" >> "$GITHUB_OUTPUT"
-          # Errores y rejected NO bloquean al resto de la matrix; loguean y siguen
-          exit 0
-
-      - name: Open PR for generated candidate
-        # En schedule, inputs.mode está vacío (no es 'dry-run') → la condición se evalúa correctamente.
-        if: inputs.mode != 'dry-run' && (steps.pipeline.outputs.decision == 'auto_merge' || steps.pipeline.outputs.decision == 'requires_review')
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OPERATION_ID: ${{ inputs.operation_id }}
-        run: |
-          set -e
-          slug='${{ matrix.slug }}'
-          decision='${{ steps.pipeline.outputs.decision }}'
-          kb_path=$(jq -r --arg slug "$slug" '.sources[] | select(.slug==$slug) | .indice_path' tools/scraper/sources.json)
-          sensitive=$(jq -r '(.sensitive_changes // []) | join(", ")' /tmp/report.json)
-          changed=$(jq -r '(.changed_sections // []) | join(", ")' /tmp/report.json)
-          reason=$(jq -r '.reason // "sin motivo informado"' /tmp/report.json)
-          branch="kb-sync/update-${slug}"
-
-          git config user.name 'sophia-kb-bot'
-          git config user.email 'bot@fce.unl.edu.ar'
-          git checkout -B "$branch"
-
-          mkdir -p "$(dirname "$kb_path")"
-          cp "tools/scraper/state/$slug.candidate.md" "$kb_path"
-          node tools/scraper/check_freshness_report.mjs --kb-root=. --write
-          git add freshness.md "$kb_path" "tools/scraper/state/$slug.meta.json"
-
-          if git diff --cached --quiet; then
-            echo "No candidate diff for $slug"
-            exit 0
-          fi
-
-          if [ "$decision" = "requires_review" ]; then
-            title="KB sync: $slug — requiere revisión humana"
-            label="needs-review"
-            review_note="Este PR requiere revisión porque el pipeline detectó una señal concreta de posible error."
-            disclaimer="No hay merge automático. El cambio solo entra al KB si este PR se revisa y mergea manualmente."
-          else
-            title="KB sync: $slug — update automático"
-            label="auto-update"
-            review_note="El pipeline clasificó este cambio como bajo riesgo. El bot intentará mergear esto automáticamente."
-            disclaimer="Merge automático habilitado por bajo riesgo."
-          fi
-
-          git commit -m "chore(kb): propose sync for $slug ($decision)"
-          git push -f origin "$branch"
-
-          gh label create needs-review --color D97706 --description "Requiere revisión humana antes de mergear" || true
-          gh label create auto-update --color 2563EB --description "Cambio KB de bajo riesgo propuesto por sync automático" || true
-
-          triggered_by="${{ inputs.triggered_by }}"
-          if [ -z "$triggered_by" ]; then triggered_by="cron automático"; fi
-
-          cat > /tmp/pr_body.md <<EOF
-          Pipeline automático de sync del KB de Luca.
-
-          **Disparado por**: $triggered_by
-          **Fuente**: \`$slug\`
-          **Archivo KB**: \`$kb_path\`
-          **Decisión pipeline**: \`$decision\`
-          **Motivo de revisión**: $reason
-          **Secciones cambiadas**: ${changed:-N/D}
-          **Alcance informativo**: ${sensitive:-N/D}
-
-          ## Política B.2
-
-          $review_note
-
-          $disclaimer
-
-          ## Cómo revisar
-
-          1. Mirar el diff de \`$kb_path\`.
-          2. Verificar la señal indicada en “Motivo de revisión” contra la fuente oficial declarada.
-          3. Si todo está correcto, aprobar y mergear.
-          4. Si hay dudas, dejar comentario o cerrar sin mergear.
-          EOF
-
-          if [ -n "$OPERATION_ID" ]; then
-            printf '\n[operation:%s]\n' "$OPERATION_ID" >> /tmp/pr_body.md
-          fi
-
-          gh pr create \
-            --base main \
-            --head "$branch" \
-            --title "$title" \
-            --label "$label" \
-            --body-file /tmp/pr_body.md || \
-          gh pr edit "$branch" \
-            --title "$title" \
-            --body-file /tmp/pr_body.md
-
-          if [ "$decision" = "auto_merge" ]; then
-            echo "Gate de validación previo al auto-merge…"
-            if ( cd tools/scraper && node validate_index.mjs --kb-root=../.. --json && node validate_links.mjs --kb-root=../.. --json ); then
-              gh pr merge "$branch" --squash --delete-branch \
-                || gh pr merge "$branch" --auto --squash --delete-branch \
-                || echo "::warning::Validación OK pero no se pudo auto-mergear; queda para merge manual."
-            else
-              echo "::warning::Validación falló: NO se auto-mergea. El PR queda para revisión humana."
-              gh pr edit "$branch" --add-label needs-review --remove-label auto-update || true
-            fi
-          fi
-
-      - name: Report no_change/skipped
-        if: steps.pipeline.outputs.decision == 'no_change' || steps.pipeline.outputs.decision == 'skipped'
-        run: |
-          slug='${{ matrix.slug }}'
-          decision='${{ steps.pipeline.outputs.decision }}'
-          echo "Pipeline para $slug terminó en $decision. No se abre PR ni se toca main."
-
-      - name: Report rejected/error
-        if: steps.pipeline.outputs.decision == 'rejected' || steps.pipeline.outputs.decision == 'error'
-        run: |
-          slug='${{ matrix.slug }}'
-          decision='${{ steps.pipeline.outputs.decision }}'
-          echo "::warning::Pipeline para $slug terminó en $decision. Ver report en log anterior."
-          # No abortar la matrix; otros slugs deben poder seguir.
+    uses: ./.github/workflows/sync-source.yml
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      SOPHIA_SCRAPER_TOKEN: ${{ secrets.SOPHIA_SCRAPER_TOKEN }}
+      KB_PR_APP_PRIVATE_KEY: ${{ secrets.KB_PR_APP_PRIVATE_KEY }}
+    with:
+      slug: ${{ matrix.slug }}
+      mode: ${{ inputs.mode || 'refresh' }}
+      triggered_by: ${{ inputs.triggered_by || '' }}
+      operation_id: ${{ inputs.operation_id || '' }}

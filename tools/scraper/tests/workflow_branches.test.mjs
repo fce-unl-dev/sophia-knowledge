@@ -1,10 +1,5 @@
 // Guarda contra colisión de ramas entre pipelines del KB.
 //
-// sync-kb.yml arma una rama por cada source de sources.json con el patrón
-// "kb-sync/update-${slug}", pushea con -f y auto-mergea cuando la decisión es
-// auto_merge. Los workflows propose-*/ingest-* hardcodean su propia rama y
-// también pushean con -f.
-//
 // Si dos pipelines comparten rama, el que corre segundo pisa el contenido del
 // primero sin dejar rastro, y el PR abierto por uno puede terminar mergeado con
 // el contenido del otro. Pasó con "kb-sync/update-cursos-posgrado": cuatro
@@ -65,7 +60,7 @@ describe('ramas de los workflows del KB', () => {
     assert.deepEqual(
       collisions,
       [],
-      `Colisión de ramas: los dos pipelines pushean con -f y se pisan mutuamente.\n${collisions.join('\n')}`,
+      `Colisión de ramas: dos pipelines comparten propuesta.\n${collisions.join('\n')}`,
     );
   });
 

@@ -161,6 +161,10 @@ export function driveRemovalConfirmationContinuation(identity, anomalyBranch = '
 }
 
 function printRemovalConfirmationContinuation(identity) {
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    console.error('Use la rama verificada del paso final de Ingest Drive, no una propuesta anterior.');
+    return;
+  }
   console.error('Continuación segura desde la rama que contiene esta anomalía (la confirmación queda revisada en un PR):');
   for (const command of driveRemovalConfirmationContinuation(identity)) {
     console.error(`  ${command}`);

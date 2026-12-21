@@ -104,7 +104,7 @@ describe('freshness report', () => {
 
 
 describe('proposal freshness contract', () => {
-  for (const workflow of ['ingest-drive', 'propose-students-kb', 'sync-kb', 'propose-sections-kb', 'propose-courses-kb', 'propose-posgrado-courses-kb']) {
+  for (const workflow of ['ingest-drive', 'propose-students-kb', 'sync-source', 'propose-sections-kb', 'propose-courses-kb', 'propose-posgrado-courses-kb']) {
     test(workflow + ' regenerates and stages the report', async () => {
       const source = await readFile(new URL('../../../.github/workflows/' + workflow + '.yml', import.meta.url), 'utf8');
       const refresh = source.indexOf('node tools/scraper/check_freshness_report.mjs --kb-root=. --write');

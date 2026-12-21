@@ -1,64 +1,73 @@
 name: Mark as Reviewed
 
-# Este workflow se dispara cada vez que un Pull Request es cerrado (incluyendo merges).
-# Busca cualquier marca de "draft autogenerado" que haya quedado en los archivos Markdown
-# de la rama main y la reemplaza por la fecha actual, dejando el reporte de salud en verde.
-
 on:
   pull_request:
-    types:
-      - closed
+    branches: [main]
+    types: [closed]
 
 permissions:
   contents: write
-
-# Serializa las corridas: cuando varios PRs de kb-sync se mergean casi a la vez,
-# se encolan en vez de competir por el push a main (cancel-in-progress: false para
-# no descartar ninguna actualización de freshness).
-concurrency:
-  group: kb-freshness-push
-  cancel-in-progress: false
+  pull-requests: write
+  actions: read
 
 jobs:
-  update-freshness:
-    # Solo ejecutar si el PR fue fusionado (no cerrado descartado) y venía de una rama de kb-sync
-    if: github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'kb-sync/')
+  review:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'kb-sync/')
     runs-on: ubuntu-latest
+    outputs:
+      proposal: ${{ steps.stage.outputs.proposal }}
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 0
-
-      - name: Strip DRAFT mark and set current date
+      - name: Propose review dates only for merged documents
+        id: stage
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          EXPECTED: ${{ github.event.pull_request.changed_files }}
+          MERGED: ${{ github.event.pull_request.merge_commit_sha }}
         run: |
-          TODAY=$(date +%Y-%m-%d)
-          echo "Buscando marcas de DRAFT PENDIENTE para reemplazarlas con la fecha: $TODAY"
-          
-          # Encontrar todos los archivos .md y reemplazar la frase
-          find . -name "*.md" -type f -exec sed -i "s/\*\*Última revisión humana\*\*: PENDIENTE.*draft autogenerado.*/\*\*Última revisión humana\*\*: $TODAY/g" {} +
+          set -euo pipefail
+          branch="kb-reviewed/$PR"
+          git checkout -B "$branch"
+          today=$(date -u +%Y-%m-%d)
+          # Rebase merges can span several commits. Require the complete PR
+          # file list before staging any changes, including across API pages.
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" |
+            jq -j --argjson expected "$EXPECTED" '
+              add |
+              if type != "array" or length != $expected or
+                 (unique_by(.filename) | length) != $expected or
+                 any(.[]; (.filename | type) != "string" or (.filename | index("\u0000") != null))
+              then error("Incomplete PR file list")
+              else .[] | select(.status == "added" or .status == "modified" or .status == "renamed")
+                | .filename | select(endswith(".md")) | ., "\u0000"
+              end' > "$RUNNER_TEMP/review-files"
+          export GIT_LITERAL_PATHSPECS=1
+          while IFS= read -r -d '' file; do
+            [[ -f "$file" && ! -L "$file" ]] || continue
+            git diff --quiet "$MERGED" HEAD -- "$file" || continue
+            sed -i "s/\*\*Última revisión humana\*\*: PENDIENTE.*draft autogenerado.*/**Última revisión humana**: $today/g" -- "$file"
+            git add -- "$file"
+          done < "$RUNNER_TEMP/review-files"
+          if git diff --cached --quiet; then exit 0; fi
+          node tools/scraper/check_freshness_report.mjs --kb-root=. --write
+          git add freshness.md
+          title="chore(kb): record review of #$PR"
+          git -c user.name=sophia-kb-bot -c user.email=bot@fce.unl.edu.ar commit -m "$title"
+          echo "Review metadata for merged PR #$PR." > /tmp/review.md
+          bash tools/scraper/stage_proposal.sh "$branch" "$title" /tmp/review.md auto-update
 
-          # Comprobar si hubieron cambios
-          if git diff --quiet; then
-            echo "No se encontraron marcas de DRAFT para limpiar en main."
-            exit 0
-          fi
-
-          echo "Actualizando archivos con la nueva firma de revisión..."
-          git config user.name "sophia-kb-bot"
-          git config user.email "bot@fce.unl.edu.ar"
-          
-          git commit -am "chore(kb): automaticaly mark files as reviewed upon PR merge"
-
-          # Push resiliente: si main avanzó mientras corría este job (otro sync, ingest
-          # de Drive, etc.), rebasar el commit de freshness sobre main y reintentar.
-          for intento in 1 2 3 4 5; do
-            if git push origin main; then
-              echo "Push OK en el intento $intento."
-              exit 0
-            fi
-            echo "Push rechazado (intento $intento); rebaseando sobre origin/main y reintentando..."
-            git pull --rebase origin main || exit 1
-          done
-          echo "No se pudo pushear el reporte de freshness tras 5 intentos."
-          exit 1
+  publish:
+    needs: review
+    if: needs.review.outputs.proposal != ''
+    uses: ./.github/workflows/kb-publish.yml
+    secrets:
+      KB_PR_APP_PRIVATE_KEY: ${{ secrets.KB_PR_APP_PRIVATE_KEY }}
+    with:
+      proposal: ${{ needs.review.outputs.proposal }}

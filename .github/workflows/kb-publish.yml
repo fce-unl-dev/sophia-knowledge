@@ -1,0 +1,73 @@
+name: Publish KB proposal after validation
+
+on:
+  workflow_call:
+    secrets:
+      KB_PR_APP_PRIVATE_KEY:
+        required: true
+    inputs:
+      proposal:
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  open:
+    uses: ./.github/workflows/kb-pr-bot.yml
+    secrets:
+      KB_PR_APP_PRIVATE_KEY: ${{ secrets.KB_PR_APP_PRIVATE_KEY }}
+    with:
+      branch: ${{ fromJSON(inputs.proposal).branch }}
+      sha: ${{ fromJSON(inputs.proposal).sha }}
+      title: ${{ fromJSON(inputs.proposal).title }}
+      summary: ${{ fromJSON(inputs.proposal).summary }}
+
+  verify-and-publish:
+    needs: open
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Label proposal and require automatic Validate KB on this exact PR head
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ needs.open.outputs.number }}
+          SHA: ${{ fromJSON(inputs.proposal).sha }}
+          BRANCH: ${{ fromJSON(inputs.proposal).branch }}
+          LABEL: ${{ fromJSON(inputs.proposal).label }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          [[ "$NUMBER" =~ ^[0-9]+$ && "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$LABEL" == needs-review || "$LABEL" == auto-update ]]
+          jq -n --arg label "$LABEL" '{labels:[$label]}' | gh api "$repo/issues/$NUMBER/labels" --input - >/dev/null
+          for _ in {1..60}; do
+            runs=$(gh api "$repo/actions/workflows/validate-kb.yml/runs?event=pull_request&head_sha=$SHA")
+            run=$(jq -c --arg branch "$BRANCH" --arg repo "$GITHUB_REPOSITORY" --argjson n "$NUMBER" '
+              [.workflow_runs[] | select(.head_branch == $branch and .head_repository.full_name == $repo
+                and .actor.login == "luca-fce-unl-bot[bot]" and any(.pull_requests[]; .number == $n))][0]' <<< "$runs")
+            if [[ "$(jq -r .status <<< "$run")" == completed ]]; then
+              jq -e '.conclusion == "success" and .run_attempt == 1' <<< "$run" >/dev/null || {
+                echo "::error::Validate KB did not pass automatically. Inspect PR #$NUMBER."
+                exit 1
+              }
+              jq -r '.html_url' <<< "$run" >> "$GITHUB_STEP_SUMMARY"
+              if [[ "$LABEL" != auto-update || "$BRANCH" == kb-sync/update-drive* ]]; then exit 0; fi
+              gh api "$repo/pulls/$NUMBER" | jq -e --arg sha "$SHA" --arg branch "$BRANCH" '
+                .state == "open" and .draft == false and .base.ref == "main" and
+                .head.sha == $sha and .head.ref == $branch and
+                .head.repo.full_name == .base.repo.full_name and
+                .user.login == "luca-fce-unl-bot[bot]" and
+                [.labels[].name] == ["auto-update"]' >/dev/null
+              gh api --method PUT "$repo/pulls/$NUMBER/merge" -f sha="$SHA" -f merge_method=squash |
+                jq -e '.merged == true'
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::No completed Validate KB run found for PR #$NUMBER; not merging."
+          exit 1
