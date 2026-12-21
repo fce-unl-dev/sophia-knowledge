@@ -91,3 +91,23 @@ test('only the explicit closed enrollment marker is a normal empty listing; neve
   await assert.rejects(run(marker+"<div class='curso'>broken</div>"), /markup/);
   assert.equal(await readFile(file,'utf8'),'{"items":[]}');
 });
+
+test('only the fixed posgrado listing receives the configured institutional header', async t => {
+  const original = process.env.SOPHIA_SCRAPER_TOKEN;
+  t.after(() => {
+    if (original === undefined) delete process.env.SOPHIA_SCRAPER_TOKEN;
+    else process.env.SOPHIA_SCRAPER_TOKEN = original;
+  });
+  process.env.SOPHIA_SCRAPER_TOKEN = ' fixture ';
+  const marker = '<p><b>NO HAY INSCRIPCIONES ABIERTAS</b>:</p>';
+  const run = html => proposePosgradoCoursesUpdate({
+    dryRun:true, fetchImpl:async (url, options) => {
+      assert.equal(url, 'https://www.fce.unl.edu.ar/cursos_posgrado/index.php?act=showCursos');
+      assert.equal(options.redirect, 'error');
+      assert.equal(options.headers['X-Sophia-Token'], 'fixture');
+      return new Response(html, {headers:{'content-type':'text/html'}});
+    },
+  });
+  assert.equal((await run(marker)).decision, 'no_change');
+  await assert.rejects(run('<title>BunkerWeb</title>' + marker), /anti-bot challenge/);
+});

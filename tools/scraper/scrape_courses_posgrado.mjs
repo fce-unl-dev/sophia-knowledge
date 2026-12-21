@@ -23,6 +23,7 @@ import { existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { detectAntiBotChallenge } from './scrape.mjs';
 import { createHash } from 'node:crypto';
 
 const LISTING_URL = 'https://www.fce.unl.edu.ar/cursos_posgrado/index.php?act=showCursos';
@@ -87,16 +88,22 @@ export function scrubPII(text) {
 
 // ---------- fetch ----------
 
-async function fetchText(url, { fetchImpl = fetch } = {}) {
+async function fetchListing(fetchImpl) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const res = await fetchImpl(url, {
-      signal: controller.signal,
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SophiaKB/1.0)' },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-    return await res.text();
+    // This credential is only for the fixed institutional listing, never
+    // for PDF links or redirect targets. Do not log response contents.
+    const headers = { 'User-Agent': 'sophia-kb-scraper/0.1', Accept: 'text/html' };
+    const token = process.env.SOPHIA_SCRAPER_TOKEN?.trim();
+    if (token) headers['X-Sophia-Token'] = token;
+    const res = await fetchImpl(LISTING_URL, { signal: controller.signal, headers, redirect: 'error' });
+    if (res.status !== 200 || res.redirected || (res.url && res.url !== LISTING_URL)) {
+      throw new Error(`HTTP ${res.status}: unexpected postgraduate listing response`);
+    }
+    const html = await res.text();
+    if (detectAntiBotChallenge(html)) throw new Error('Postgraduate listing returned an anti-bot challenge');
+    return html;
   } finally {
     clearTimeout(timer);
   }
@@ -221,7 +228,7 @@ export async function runPosgradoCoursesScraper({
 } = {}) {
   const html = offlineHtml
     ? await readFile(offlineHtml, 'utf8')
-    : await fetchText(LISTING_URL, { fetchImpl });
+    : await fetchListing(fetchImpl);
 
   const courses = parseListing(html);
   const visible = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, '');

@@ -155,7 +155,7 @@ resolver la propuesta y repetir la sincronización. Si se conserva una rama ante
 `kb-publish.yml` verifica que `Validate KB` pase en el primer intento para el PR y
 SHA propuestos. Solo puede fusionar cambios de bajo riesgo con la etiqueta exclusiva
 `auto-update`, nunca Drive. Las fichas pendientes requieren intervención humana;
-tras fusionarlas, Mark as Reviewed propone las fechas y el reporte por un PR separado
+tras fusionarlas, Mark as Reviewed identifica en el push a `main` el PR `kb-sync/` del mismo repositorio y verifica el SHA exacto de la fusión. Así mantiene la restricción del entorno a `main` y propone las fechas y el reporte por un PR separado
 en `kb-reviewed/<número>`, sin recursión.
 
 **Comprobación antes de exigir CI:** ejecutar Preview Institutional Agenda desde

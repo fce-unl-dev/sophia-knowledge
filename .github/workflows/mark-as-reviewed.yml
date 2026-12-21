@@ -1,9 +1,8 @@
 name: Mark as Reviewed
 
 on:
-  pull_request:
+  push:
     branches: [main]
-    types: [closed]
 
 permissions:
   contents: write
@@ -12,25 +11,49 @@ permissions:
 
 jobs:
   review:
-    if: >-
-      github.event.pull_request.merged == true &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      startsWith(github.event.pull_request.head.ref, 'kb-sync/')
+    if: github.ref == 'refs/heads/main' && github.event.deleted == false
     runs-on: ubuntu-latest
     outputs:
       proposal: ${{ steps.stage.outputs.proposal }}
     steps:
+      # PR-closed runs can use refs/pull/.../merge, which cannot deploy to
+      # kb-pr-bot. Resolve the merged proposal from the trusted main push.
+      - name: Identify merged sync PR
+        id: source
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          PR=$(gh api --paginate --slurp "$repo/commits/$GITHUB_SHA/pulls?per_page=100" |
+            jq -r --arg repo "$GITHUB_REPOSITORY" --arg sha "$GITHUB_SHA" '
+              [ .[][] | select(.merge_commit_sha == $sha and .merged_at != null and
+                  .base.repo.full_name == $repo and .base.ref == "main" and
+                  .head.repo.full_name == $repo and (.head.ref | startswith("kb-sync/"))) | .number ] |
+              if length > 1 then error("Ambiguous merge") else .[0] // empty end')
+          if [[ -z "$PR" ]]; then echo "No merged sync proposal for this push."; exit 0; fi
+          [[ "$PR" =~ ^[1-9][0-9]*$ ]]
+          EXPECTED=$(gh api "$repo/pulls/$PR" |
+            jq -er --arg repo "$GITHUB_REPOSITORY" --arg sha "$GITHUB_SHA" --argjson pr "$PR" '
+              select(.number == $pr and .merged == true and .merge_commit_sha == $sha and
+                .base.repo.full_name == $repo and .base.ref == "main" and
+                .head.repo.full_name == $repo and (.head.ref | startswith("kb-sync/"))) |
+              .changed_files | select(type == "number" and . > 0 and floor == .)')
+          echo "number=$PR" >> "$GITHUB_OUTPUT"
+          echo "expected=$EXPECTED" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v6
+        if: steps.source.outputs.number != ''
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
       - name: Propose review dates only for merged documents
         id: stage
+        if: steps.source.outputs.number != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR: ${{ github.event.pull_request.number }}
-          EXPECTED: ${{ github.event.pull_request.changed_files }}
-          MERGED: ${{ github.event.pull_request.merge_commit_sha }}
+          PR: ${{ steps.source.outputs.number }}
+          EXPECTED: ${{ steps.source.outputs.expected }}
+          MERGED: ${{ github.sha }}
         run: |
           set -euo pipefail
           branch="kb-reviewed/$PR"
