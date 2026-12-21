@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { isDeepStrictEqual } from 'node:util';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -7,6 +8,13 @@ function eventKey(event) {
 }
 
 export function evaluateAgendaUpdate({ previous, candidate, today }) {
+  // The panel expires snapshots at 48h. Retain the daily heartbeat but
+  // avoid opening duplicate proposals on early manual retries.
+  const { refreshedAt: before, ...published } = previous ?? {};
+  const { refreshedAt: after, ...next } = candidate ?? {};
+  const elapsed = Date.parse(after) - Date.parse(before);
+  const duplicate = Number.isFinite(elapsed) && elapsed >= 0 && elapsed < 18 * 60 * 60 * 1000 &&
+    published.schemaVersion === 1 && Array.isArray(published.events) && isDeepStrictEqual(published, next);
   const prevEvents = Array.isArray(previous?.events) ? previous.events : [];
   const nextEvents = Array.isArray(candidate?.events) ? candidate.events : [];
 
@@ -27,7 +35,10 @@ export function evaluateAgendaUpdate({ previous, candidate, today }) {
   let decision = 'auto_merge';
   let reason = 'Validación determinística OK y sin bajas anómalas de eventos vigentes.';
 
-  if (prevActiveCount >= 2 && nextEvents.length === 0) {
+  if (duplicate) {
+    decision = 'no_change';
+    reason = 'Mismo contenido y última publicación hace menos de 18 horas.';
+  } else if (prevActiveCount >= 2 && nextEvents.length === 0) {
     decision = 'requires_review';
     reason = `La agenda quedó vacía (0 eventos) cuando había ${prevActiveCount} eventos vigentes.`;
   } else if (activeRemoved.length >= 2 && nextEvents.length < prevEvents.length) {

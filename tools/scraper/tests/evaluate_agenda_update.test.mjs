@@ -59,3 +59,14 @@ test('formatAgendaPrBody renders diff summary cleanly', () => {
   assert.match(body, /Agregados \(1\)/);
   assert.match(body, /idEvento=3/);
 });
+
+test('early duplicate snapshots are skipped without suppressing daily heartbeat or other changes', () => {
+  const previous = {schemaVersion:1, refreshedAt:'2026-12-20T00:00:00.000Z', events:[ev('2026-12-24',1)]};
+  const evaluate = change => evaluateAgendaUpdate({previous, candidate:{...previous,...change}, today:'2026-12-20'}).decision;
+  assert.equal(evaluate({}), 'no_change');
+  assert.equal(evaluate({refreshedAt:'2026-12-20T17:59:59.000Z'}), 'no_change');
+  assert.equal(evaluate({refreshedAt:'2026-12-20T18:00:00.000Z'}), 'auto_merge');
+  assert.equal(evaluate({refreshedAt:'2026-12-21T00:00:00.000Z'}), 'auto_merge');
+  assert.equal(evaluate({events:[ev('2026-12-24',1,'Nuevo')]}), 'auto_merge');
+  assert.equal(evaluate({extra:true}), 'auto_merge');
+});

@@ -87,6 +87,7 @@ jobs:
           set -e
           branch="kb-sync/agenda-institucional"
           decision="${{ steps.evaluate.outputs.decision }}"
+          case "$decision" in auto_merge|requires_review|no_change) ;; *) exit 1 ;; esac
           validate_agenda_repo() {
             node tools/scraper/validate_index.mjs --kb-root=../.. --json &&
               node tools/scraper/validate_links.mjs --kb-root=../.. --json
@@ -97,12 +98,12 @@ jobs:
           git checkout -B "$branch"
           git add agenda/institucional.json
 
-          if git diff --cached --quiet; then
-            echo "No diff in agenda/institucional.json"
-            if [ "$decision" = auto_merge ]; then
-              validate_agenda_repo
-              node tools/scraper/agenda_pr.mjs reconcile "$(git rev-parse HEAD)"
-            fi
+          if [[ "$decision" == auto_merge || "$decision" == no_change ]]; then
+            validate_agenda_repo
+            node tools/scraper/agenda_pr.mjs reconcile "$(git rev-parse HEAD)"
+          fi
+          if [[ "$decision" == no_change ]] || git diff --cached --quiet; then
+            echo "Sin cambios publicables en la agenda."
             exit 0
           fi
 

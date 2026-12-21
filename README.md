@@ -121,6 +121,17 @@ en la ficha y el snapshot, incluso cuando otros registros sí cambian. Las fecha
 no pasan a ser nuevas referencias de orden. Un retroceso respecto del snapshot o un
 cambio de contenido sin nueva fecha sigue sujeto a las validaciones del contrato.
 
+En Sync KB, una fuente con bloque protegido del CRM (`protected_crm_overlay`) se
+omite sin modificar datos. Los fallos técnicos o informes inválidos fallan solo
+la fuente afectada; el resto de la matriz continúa. En el catálogo de posgrado,
+solo el aviso explícito `NO HAY INSCRIPCIONES ABIERTAS` permite un listado vacío
+sin error ni bajas.
+
+Agenda conserva la actualización diaria: el panel descarta datos con 48 horas de
+antigüedad. Si solo cambia `refreshedAt` y han pasado menos de 18 horas, no se
+abre otro PR. También entonces se comprueban las propuestas obsoletas del bot,
+incluidas las ramas con sufijo de ejecución, sin descartar aportes humanos.
+
 ### GitHub App para propuestas y sincronizaciones
 
 Sin `KB_PR_APP_CLIENT_ID`, solo el alta y el CRM conservan compatibilidad con `GITHUB_TOKEN` y pueden requerir autorización

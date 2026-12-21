@@ -71,3 +71,23 @@ test('new posgrado courses omit legacy dynamic claims and auto-register in CRM r
   const updatedRoutes = JSON.parse(await readFile(customRoutesPath, 'utf8'));
   assert.equal(updatedRoutes.cursos['1999'], createdPath);
 });
+
+test('only the explicit closed enrollment marker is a normal empty listing; never delete courses', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'kb-catalog-empty-'));
+  t.after(() => rm(root,{recursive:true,force:true}));
+  const file = join(root, 'indice.json');
+  await writeFile(file, '{"items":[]}');
+  const run = (html, status=200) => proposePosgradoCoursesUpdate({
+    kbRoot:root,stateDir:join(root,'state'),fetchImpl:async () => new Response(html,{status}),
+  });
+  const marker = '<p>NO HAY INSCRIPCIONES ABIERTAS</p>';
+  const closed = await run(marker);
+  assert.equal(closed.decision,'no_change');
+  assert.deepEqual(closed.removed_docs,[]);
+  for (const html of ['', '<p>NO HAY INSCRIPCIONES ABIERTAS AHORA</p>', '<!--'+marker+'-->', '<script>'+marker+'</script>']) {
+    assert.equal((await run(html)).decision,'rejected');
+  }
+  await assert.rejects(run(marker,503), /HTTP 503/);
+  await assert.rejects(run(marker+"<div class='curso'>broken</div>"), /markup/);
+  assert.equal(await readFile(file,'utf8'),'{"items":[]}');
+});

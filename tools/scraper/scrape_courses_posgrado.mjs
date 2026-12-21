@@ -224,6 +224,15 @@ export async function runPosgradoCoursesScraper({
     : await fetchText(LISTING_URL, { fetchImpl });
 
   const courses = parseListing(html);
+  const visible = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+  const closed = /(?:^|>)\s*NO HAY INSCRIPCIONES ABIERTAS\s*(?:<|$)/.test(visible);
+  const cards = visible.match(/<div\b[^>]*\bclass\s*=\s*["'][^"']*\bcurso\b[^"']*["']/gi) || [];
+  if (cards.length !== courses.length || (closed && (courses.length || /id_posgrado=|media\/cursos-posgrado\/\d+\.pdf/i.test(visible)))) {
+    throw new Error('Unexpected or contradictory postgraduate course markup');
+  }
+  if (!courses.length) {
+    return { courses, active_count: 0, listing_url: LISTING_URL, no_open_enrollment: closed };
+  }
 
   for (const course of courses) {
     let pdfText = '';

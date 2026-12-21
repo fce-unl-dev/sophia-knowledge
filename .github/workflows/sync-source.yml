@@ -52,18 +52,29 @@ jobs:
           SOPHIA_SCRAPER_TOKEN: ${{ secrets.SOPHIA_SCRAPER_TOKEN }}
         working-directory: tools/scraper
         run: |
-          set +e
-          # En triggers de schedule, inputs.mode está vacío → usar 'refresh' como default seguro.
-          run_mode="$MODE"
-          if [ -z "$run_mode" ]; then run_mode="refresh"; fi
-          node run_pipeline.mjs --slug="$SLUG" --mode="$run_mode" > /tmp/report.json
-          exit_code=$?
-          echo "exit_code=$exit_code"
-          cat /tmp/report.json
-          decision=$(jq -r '.decision' /tmp/report.json)
+          set -euo pipefail
+          exit_code=0
+          node run_pipeline.mjs --slug="$SLUG" --mode="$MODE" > /tmp/report.json || exit_code=$?
+          # Trust only one report from this source, with the matching CLI exit.
+          decision=$(jq -ser --arg slug "$SLUG" --arg mode "$MODE" --argjson rc "$exit_code" '
+            select(length == 1) | .[0] |
+            select(type == "object" and .slug == $slug and .mode == $mode and
+              (.steps | type == "object") and (.reason | type == "string" and length > 0) and .error == null) |
+            if $rc == 1 and .decision == "rejected" and .reason == "protected_crm_overlay"
+              and .steps == {} and (.kb_path | type == "string" and length > 0)
+            then "skipped"
+            elif $rc != 0 then empty
+            elif .decision == "skipped" and (.reason | IN("strategy=TBD","strategy=fce-students-menu-topics")) then .decision
+            elif .decision == "no_change" and (.steps.scrape.status == "unchanged" or .steps.classify.decision == "no_change") then .decision
+            elif (.decision | IN("auto_merge","requires_review")) and .steps.generate.status == "generated"
+              and .steps.validate.ok == true and .steps.classify.decision == .decision
+              and .reason != "gemini_failed_routine_update"
+            then .decision else empty end
+          ' /tmp/report.json) || {
+            echo "::error::Pipeline failed or invalid report for $SLUG (exit $exit_code)."
+            exit 1
+          }
           echo "decision=$decision" >> "$GITHUB_OUTPUT"
-          # Errores y rejected NO bloquean al resto de la matrix; loguean y siguen
-          exit 0
 
       - name: Open PR for generated candidate
         id: stage
@@ -150,14 +161,6 @@ jobs:
           slug="$SLUG"
           decision='${{ steps.pipeline.outputs.decision }}'
           echo "Pipeline para $slug terminó en $decision. No se abre PR ni se toca main."
-
-      - name: Report rejected/error
-        if: steps.pipeline.outputs.decision == 'rejected' || steps.pipeline.outputs.decision == 'error'
-        run: |
-          slug="$SLUG"
-          decision='${{ steps.pipeline.outputs.decision }}'
-          echo "::warning::Pipeline para $slug terminó en $decision. Ver report en log anterior."
-          # No abortar la matrix; otros slugs deben poder seguir.
 
   publish:
     needs: sync
