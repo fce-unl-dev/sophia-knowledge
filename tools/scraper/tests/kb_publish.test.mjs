@@ -7,6 +7,49 @@ import { mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 
 const read = file => readFileSync(new URL('../../../' + file, import.meta.url), 'utf8');
 const workflow = name => read('.github/workflows/' + name + '.yml');
+for (const family of ['courses', 'students', 'sections', 'posgrado-courses']) {
+  test(family + ' validates exactly one successful proposal before staging', t => {
+    const source = workflow('propose-' + family + '-kb');
+    const [extract, rest] = source.split('      - name: Validate proposal report');
+    assert.match(extract, /id: extract/);
+    assert.match(rest, /id: proposal[\s\S]+id: stage[\s\S]+if: failure\(\)/);
+    const script = rest.split('run: |')[1].split('      - name:')[0].replaceAll('/tmp/', './');
+    const cwd = mkdtempSync(join(tmpdir(), 'kb-validation-'));
+    t.after(() => rmSync(cwd, { recursive:true, force:true }));
+    const prefix = family.split('-')[0];
+    writeFileSync(join(cwd, prefix + '-pr-body.md'), 'fixture');
+    const run = report => {
+      writeFileSync(join(cwd, prefix + '-proposal.json'), report);
+      writeFileSync(join(cwd, 'outputs'), '');
+      execFileSync('bash', ['-c', script], { cwd, stdio:'pipe', env:{
+        PATH:process.env.PATH, GITHUB_OUTPUT:'outputs', GITHUB_STEP_SUMMARY:'summary',
+      } });
+      return readFileSync(join(cwd, 'outputs'), 'utf8');
+    };
+    for (const decision of ['auto_merge','requires_review','no_change']) {
+      assert.equal(run(JSON.stringify({ok:true, decision})), 'decision=' + decision + '\n');
+    }
+    const report = '{"ok":true,"decision":"auto_merge"}';
+    if (family === 'sections' || family === 'posgrado-courses') {
+      const command = extract.slice(extract.indexOf('          node propose_')).replaceAll('/tmp/', './');
+      const generate = data => {
+        writeFileSync(join(cwd, prefix + '-proposal.json'), data);
+        execFileSync('bash', ['-ec', 'node() { return 1; }\n' + command], { cwd, stdio:'pipe' });
+      };
+      const rejected = '{"ok":false,"decision":"rejected"}';
+      generate(rejected);
+      assert.throws(() => run(rejected));
+      assert.equal(readFileSync(join(cwd, 'outputs'), 'utf8'), '');
+      assert.throws(() => generate(report));
+      assert.throws(() => generate('bad'));
+    }
+    for (const invalid of ['', 'bad', report + report, '{"ok":false,"decision":"auto_merge"}',
+      '{"ok":true,"decision":"rejected"}', '{"decision":"auto_merge"}']) {
+      assert.throws(() => run(invalid));
+      assert.equal(readFileSync(join(cwd, 'outputs'), 'utf8'), '');
+    }
+  });
+}
 for (const name of ['sync-source', 'ingest-drive', 'mark-as-reviewed', 'preview-agenda-kb',
   'propose-students-kb', 'propose-sections-kb', 'propose-courses-kb', 'propose-posgrado-courses-kb']) {
   test(name + ' stages a PR only and keeps App key out of scraper jobs', () => {
@@ -18,14 +61,27 @@ for (const name of ['sync-source', 'ingest-drive', 'mark-as-reviewed', 'preview-
   });
 }
 
-const check = workflow('kb-publish').split('run: |\n')[1];
+const [validation, publication] = workflow('kb-publish').split('run: |\n').slice(1)
+  .map(block => block.split('      - name:')[0]);
+const check = `
+  set -e
+  export GITHUB_OUTPUT=$(mktemp)
+  export GITHUB_STEP_SUMMARY=$(mktemp)
+  trap 'rm -f "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"' EXIT
+  ( ${validation} )
+  eligible=$(cat "$GITHUB_OUTPUT")
+  if [[ "$eligible" == 'eligible=true' ]]; then
+    ${publication}
+  fi
+  cat "$GITHUB_STEP_SUMMARY"
+`;
 function run(overrides = {}) {
   const mock = `
     gh() {
       case "$*" in
         *labels*) cat >/dev/null ;;
         *actions/workflows*) echo "$RUNS" ;;
-        *PUT*) echo '{"merged":true}' ;;
+        *PUT*) echo "$MERGE_RESULT" ;;
         *pulls/42) echo "$PR" ;;
         *) exit 3 ;;
       esac
@@ -40,13 +96,15 @@ function run(overrides = {}) {
     ...overrides.pr};
   return execFileSync('bash', ['-c', mock + check.replace('gh api --method PUT','echo MERGE; gh api --method PUT')], {
     stdio:'pipe', encoding:'utf8', env: {PATH:process.env.PATH, GITHUB_REPOSITORY:repo,
-      GITHUB_STEP_SUMMARY:'/dev/null', NUMBER:'42', SHA:sha, BRANCH:branch, LABEL:overrides.label || 'auto-update',
-      RUNS:JSON.stringify({workflow_runs:[run]}), PR:JSON.stringify(pr)},
+      NUMBER:'42', SHA:sha, BRANCH:branch, LABEL:overrides.label || 'auto-update',
+      MERGE_RESULT:JSON.stringify({merged:overrides.merged ?? true}), RUNS:JSON.stringify({workflow_runs:[run]}), PR:JSON.stringify(pr)},
   });
 }
 
 test('only an automatic first-pass validation on the same PR can merge', () => {
-  assert.match(run(), /MERGE/);
+  assert.match(run(), /MERGE[\s\S]*published to main/);
+  assert.match(run({label:'needs-review'}), /pending human review \(not published\)/);
+  assert.throws(() => run({merged:false}));
   assert.doesNotMatch(run({label:'needs-review'}), /MERGE/);
   for (const invalid of [{run:{conclusion:'failure'}}, {run:{run_attempt:2}}, {run:{pull_requests:[]}}, {run:{actor:{login:'other'}}},
     {pr:{draft:true}}, {pr:{head:{sha:'changed'}}}, {pr:{labels:[{name:'needs-review'}]}}]) {

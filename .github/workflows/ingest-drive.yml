@@ -146,6 +146,7 @@ jobs:
       # Fail before git config, checkout, staging, commit, push or PR mutation.
       # These are the same deterministic validations used by Validate KB.
       - name: Validate proposed KB before Git mutation
+        id: validate
         if: inputs.mode != 'dry-run'
         working-directory: tools/scraper
         run: |
@@ -365,6 +366,12 @@ jobs:
             echo "El modo force solo reprocesa archivos: no confirma ni autoriza bajas."
             exit 1
           fi
+
+      - name: Identify failed KB phase
+        if: failure()
+        env:
+          PHASE: ${{ steps.scrape.outcome == 'failure' && 'extraction' || steps.validate.outcome == 'failure' && 'validation' || steps.stage.outcome == 'failure' && 'publication staging' || steps.apply.outcome == 'failure' && 'candidate application' || 'setup or reporting' }}
+        run: echo "::error title=KB automation::$PHASE failed. Inspect the failed step before retrying."
 
   publish:
     needs: ingest

@@ -57,14 +57,14 @@ jobs:
           node-version: '22'
 
       - name: Generate sections proposal
-        id: proposal
+        id: extract
         working-directory: tools/scraper
         env:
           SECTION: ${{ inputs.section }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SOPHIA_SCRAPER_TOKEN: ${{ secrets.SOPHIA_SCRAPER_TOKEN }}
         run: |
-          set +e
+          set -e
           extra_args=()
           if [ "${{ inputs.mode }}" = "force" ]; then
             extra_args+=("--force")
@@ -80,12 +80,19 @@ jobs:
             --kb-root=../.. \
             --pr-body=/tmp/sections-pr-body.md \
             --report-out=/tmp/sections-proposal.json \
-            "${extra_args[@]}"
-          # ok:false (rejected) sale con exit 1; no debe abortar el reporte.
-          set -e
+            "${extra_args[@]}" || {
+              # Only a structured rejection belongs to the validation step.
+              rc=$?
+              [[ "$rc" == 1 ]] || exit "$rc"
+              jq -se 'length == 1 and .[0].ok == false and .[0].decision == "rejected"' /tmp/sections-proposal.json >/dev/null || exit "$rc"
+            }
 
-          cat /tmp/sections-proposal.json
-          decision=$(jq -r '.decision' /tmp/sections-proposal.json)
+      - name: Validate proposal report
+        id: proposal
+        run: |
+          set -euo pipefail
+          decision=$(jq -ser 'select(length == 1) | .[0] | select(.ok == true) |
+            .decision | select(IN("no_change","auto_merge","requires_review"))' /tmp/sections-proposal.json)
           echo "decision=$decision" >> "$GITHUB_OUTPUT"
           echo "### Sections proposal" >> "$GITHUB_STEP_SUMMARY"
           cat /tmp/sections-pr-body.md >> "$GITHUB_STEP_SUMMARY"
@@ -134,10 +141,11 @@ jobs:
           git commit -m "chore(kb): propose sections update ($decision)"
           bash tools/scraper/stage_proposal.sh "$branch" "$title" /tmp/sections-pr-body.md "$label"
 
-      - name: Report rejected
-        if: steps.proposal.outputs.decision == 'rejected'
-        run: |
-          echo "::warning::La propuesta de secciones fue rechazada por validación defensiva (crawl vacío, path inseguro o sectionId desconocido). Revisar logs y summary."
+      - name: Identify failed KB phase
+        if: failure()
+        env:
+          PHASE: ${{ steps.extract.outcome == 'failure' && 'extraction' || steps.proposal.outcome == 'failure' && 'validation' || steps.stage.outcome == 'failure' && 'publication staging' || 'setup or reporting' }}
+        run: echo "::error title=KB automation::$PHASE failed. Inspect the failed step before retrying."
 
   publish:
     needs: propose

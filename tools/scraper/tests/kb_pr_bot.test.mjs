@@ -44,7 +44,7 @@ test('App job isolates the key, checks candidate identity, and grants minimal sc
 });
 
 test('App publication verifies the SHA and CRM overlap before requesting a PR', async () => {
-  const script = (await workflow('kb-pr-bot')).split('run: |\n')[2];
+  const script = (await workflow('kb-pr-bot')).split('run: |\n')[2].split('      - name:')[0];
   const mock = `
     gh() {
       case "$*" in

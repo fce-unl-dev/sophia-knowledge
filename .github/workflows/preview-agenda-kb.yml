@@ -41,6 +41,7 @@ jobs:
           node-version: '22'
 
       - name: Save previous snapshot and build new agenda snapshot
+        id: extract
         env:
           SOPHIA_SCRAPER_TOKEN: ${{ secrets.SOPHIA_SCRAPER_TOKEN }}
         run: |
@@ -118,6 +119,12 @@ jobs:
           git commit -m "chore(agenda): refresh institutional agenda snapshot ($decision)"
           bash tools/scraper/stage_proposal.sh "$branch" "$title" /tmp/agenda_pr_body.md "$label"
 
+
+      - name: Identify failed KB phase
+        if: failure()
+        env:
+          PHASE: ${{ steps.extract.outcome == 'failure' && 'extraction' || steps.evaluate.outcome == 'failure' && 'validation' || steps.stage.outcome == 'failure' && 'publication staging' || 'setup or reporting' }}
+        run: echo "::error title=KB automation::$PHASE failed. Inspect the failed step before retrying."
 
   publish:
     needs: preview

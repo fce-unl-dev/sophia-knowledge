@@ -46,7 +46,7 @@ jobs:
           node-version: '22'
 
       - name: Run pipeline for ${{ inputs.slug }}
-        id: pipeline
+        id: extract
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SOPHIA_SCRAPER_TOKEN: ${{ secrets.SOPHIA_SCRAPER_TOKEN }}
@@ -55,6 +55,17 @@ jobs:
           set -euo pipefail
           exit_code=0
           node run_pipeline.mjs --slug="$SLUG" --mode="$MODE" > /tmp/report.json || exit_code=$?
+          echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+
+      - name: Validate source report
+        id: pipeline
+        env:
+          exit_code: ${{ steps.extract.outputs.exit_code }}
+        run: |
+          set -euo pipefail
+          if jq -se 'length == 1 and .[0].decision == "error" and .[0].steps.scrape == null' /tmp/report.json >/dev/null 2>&1; then
+            echo "::error title=KB automation::Source extraction failed."
+          fi
           # Trust only one report from this source, with the matching CLI exit.
           decision=$(jq -ser --arg slug "$SLUG" --arg mode "$MODE" --argjson rc "$exit_code" '
             select(length == 1) | .[0] |
@@ -161,6 +172,12 @@ jobs:
           slug="$SLUG"
           decision='${{ steps.pipeline.outputs.decision }}'
           echo "Pipeline para $slug terminó en $decision. No se abre PR ni se toca main."
+
+      - name: Identify failed KB phase
+        if: failure() && steps.pipeline.outcome != 'failure'
+        env:
+          PHASE: ${{ steps.stage.outcome == 'failure' && 'publication staging' || steps.extract.outcome == 'failure' && 'extraction' || 'setup or reporting' }}
+        run: echo "::error title=KB automation::$PHASE failed. Inspect the failed step before retrying."
 
   publish:
     needs: sync
