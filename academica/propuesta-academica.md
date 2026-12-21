@@ -11,7 +11,7 @@
 - **Carreras de Pregrado de la FCE-UNL:**
   - Tecnicatura en Administración y Gestión Pública (modalidad a distancia): https://www.fce.unl.edu.ar/academica/tecnicatura-en-administracion-y-gestion-publica/
   - Tecnicatura Universitaria en Control y Auditoría Gubernamental (modalidad a distancia): https://www.fce.unl.edu.ar/academica/tecnicatura-universitaria-en-control-y-auditoria-gubernamental/
-  - Diplomaturas Universitarias de pregrado (modalidad mixta): Diplomatura Universitaria en Gestión Financiera del Sector Público y Diplomatura Universitaria en Gestión para el Trabajo en Organizaciones.
+  - Diplomaturas Universitarias de pregrado (modalidad mixta): Gestión Financiera del Sector Público; Gestión para el Trabajo en Organizaciones; Administración y Gestión de Consorcios; Criptomonedas y Blockchain; Dirección, Innovación y Gestión para PyMEs. La inclusión en esta oferta no confirma que haya inscripciones abiertas.
 - **Enlaces oficiales a los planes de estudio de grado (Planes 2027 y 2019):**
   - Contador Público: https://www.fce.unl.edu.ar/academica/contador-publico-nacional/
   - Licenciatura en Administración: https://www.fce.unl.edu.ar/academica/licenciado-en-administracion/
@@ -23,12 +23,12 @@
 - Académica » Propuesta Académica » Propuesta Académica
 - Propuesta Académica
 - La FCE cuenta con:
-- 2 Diplomaturas Universitarias con modalidad mixta
+- Diplomaturas Universitarias de pregrado con modalidad mixta
 - Diplomatura Universitaria en Gestión Financiera del Sector Público
 - Diplomatura Universitaria en Gestión para el Trabajo en Organizaciones
 - Diplomatura Universitaria en Administración y Gestión de Consorcios
 - Diplomatura Universitaria en Criptomonedas y Blockchain.
-- Diplomatura Universitaria en Dirección, Innovación y Gestión para Pymes.
+- Diplomatura Universitaria en Dirección, Innovación y Gestión para PyMEs.
 - 2 Carreras de Pregrado con modalidad a distancia
 - Tecnicatura en Administración y Gestión Pública
 - Tecnicatura Universitaria en Control y Auditoría Gubernamental
