@@ -194,6 +194,14 @@ export async function generateForSource(source, { sourcesData, stateDir, kbRoot,
   });
   if (floorHit) return { slug: source.slug, ...floorHit };
 
+  // Las fichas breves necesitan evidencia en el cuerpo, no solo título y URL.
+  if (source.requiredBodyTerms) {
+    const body = rawText.replace(/^--- (?:INICIO|FIN):.*$/gm, '').replace(/\s+/g, ' ').toLowerCase();
+    if (!source.requiredBodyTerms.every(term => body.includes(term))) {
+      return { slug: source.slug, status: 'insufficient-raw', reason: 'missing_required_body_terms' };
+    }
+  }
+
   // Guarda 2 — regresión contra la corrida anterior.
   const previousMeta = await readPreviousMeta(metaPath);
   const regressionHit = checkRawRegression(rawLength, previousMeta?.raw_length, {

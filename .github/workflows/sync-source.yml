@@ -71,7 +71,14 @@ jobs:
               and .reason != "gemini_failed_routine_update"
             then .decision else empty end
           ' /tmp/report.json) || {
-            echo "::error::Pipeline failed or invalid report for $SLUG (exit $exit_code)."
+            # Emit only fixed codes, never upstream HTML, URLs or model responses.
+            code=$(jq -sr '
+              if length != 1 then "invalid_report"
+              elif (.[0].reason | IN("anti_bot_challenge","access_denied","scrape_failed","validation_failed")) then .[0].reason
+              elif (.[0].steps.generate.status | IN("insufficient-raw","raw-regression")) then .[0].steps.generate.status
+              else "pipeline_error" end
+            ' /tmp/report.json 2>/dev/null) || code=invalid_report
+            echo "::error::Pipeline failed or invalid report for $SLUG (exit $exit_code, $code)."
             exit 1
           }
           echo "decision=$decision" >> "$GITHUB_OUTPUT"

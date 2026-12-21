@@ -62,6 +62,8 @@ export async function runPipelineForSource(source, {
     }
   } catch (err) {
     report.decision = 'error';
+    report.reason = err.isBotChallenge ? 'anti_bot_challenge'
+      : /^HTTP (401|403) /.test(err.message) ? 'access_denied' : 'scrape_failed';
     report.error = `scrape: ${err.message || err}`;
     return report;
   }
@@ -113,6 +115,11 @@ export async function runPipelineForSource(source, {
     model,
     fetchImpl,
   });
+  // Una ficha breve no alcanza para reemplazar automáticamente una guía curada.
+  if (source.requiredBodyTerms && classResult.decision === 'auto_merge' && classResult.reason !== 'gemini_failed_routine_update') {
+    classResult.decision = 'requires_review';
+    classResult.reason = 'short_source_review';
+  }
   report.steps.classify = classResult;
   report.decision = classResult.decision;
   report.reason = classResult.reason;
