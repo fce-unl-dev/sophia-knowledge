@@ -11,14 +11,6 @@
 - webmail
 - academica
 - La FCE cuenta con 2 carreras de Pregrado con modalidad a distancia, 3 carreras de Grado con modalidad presencial, 10 carreras de Posgrado con modalidad presencial, 3 carreras de Posgrado con modalidad a distancia y 5 carreras de Posgrado compartidas con otras Unidades Académicas con modalidad presencial
-- >
-- CALENDARIO ACADÉMICO
-- >
-- Propuesta Académica
-- >
-- Normas y Procedimientos de Enseñanza (ex Régimen de enseñanza)
-- >
-- Aulas Virtuales
 
 ## Enlaces relacionados (no ingeridos)
 
@@ -136,5 +128,5 @@ Luca debe entregar estos enlaces para que el usuario los abra; no se incorporó 
 
 ---
 
-**Última revisión automática**: 2026-11-23 (candidato generado por el scraper de secciones WordPress)
+**Última revisión automática**: 2026-12-24 (candidato generado por el scraper de secciones WordPress)
 **Revisión humana**: pendiente
