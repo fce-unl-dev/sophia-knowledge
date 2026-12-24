@@ -160,6 +160,7 @@
 | `estudiantes/sica.md` | Pendiente / N/D | 🔴 N/D | 🟢 3 d (2026-12-16) |
 | `estudiantes/siu-guarani.md` | Pendiente / N/D | 🔴 N/D | 🟢 3 d (2026-12-16) |
 | `estudiantes/tramites-internos.md` | Pendiente / N/D | 🔴 N/D | 🟢 3 d (2026-12-16) |
+| `posgrado-general/beneficios-graduados.md` | Draft autogenerado | 🟡 -4 d (2026-12-24) | 🟢 -5 d (2026-12-24) |
 | `posgrado-general/becas-docentes.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
 | `posgrado-general/carreras-otras-unidades-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
 | `posgrado-general/cursos-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
@@ -195,7 +196,6 @@
 | `posgrados/edgop.md` | Revisado | 🟢 30 d (2026-11-20) | 🔴 96 d (2026-09-14) |
 | `posgrados/mcya.md` | Revisado | 🟢 30 d (2026-11-20) | 🔴 65 d (2026-10-15) |
 | `posgrado-general/datos-para-crawler.md` | Revisado | 🟢 26 d (2026-11-24) | 🔴 N/D |
-| `posgrado-general/beneficios-graduados.md` | Revisado | 🟢 26 d (2026-11-24) | 🔴 215 d (2026-05-18) |
 | `posgrado-general/inscripciones-en-carreras.md` | Revisado | 🟢 26 d (2026-11-24) | 🔴 215 d (2026-05-18) |
 | `diplomaturas/diploconcursos.md` | Revisado | 🟢 25 d (2026-11-25) | 🔴 N/D |
 | `diplomaturas/diploconsorcios.md` | Revisado | 🟢 3 d (2026-12-17) | 🟢 2 d (2026-12-17) |
