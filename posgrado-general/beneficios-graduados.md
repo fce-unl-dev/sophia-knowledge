@@ -1,5 +1,7 @@
 # Beneficios Graduados FCE UNL
 
+¿Pensando en un posgrado? Volvé a elegir la FCE. Tenemos beneficios exclusivos para recientes graduados de nuestra Facultad. Escribinos o conocé todas las oportunidades que te esperan. ¡Tu próximo paso empieza hoy!
+
 ---
 
 ## Identificación
@@ -65,19 +67,19 @@ Nómina docente no publicada en fuentes oficiales; consultar a posgrado@fce.unl.
 ## Contacto
 
 - **Director/a académico/a**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Email del programa**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
+- **Email del programa**: posgrado@fce.unl.edu.ar
 - **Email de Secretaría de Posgrado FCE-UNL**: posgrado@fce.unl.edu.ar
-- **WhatsApp Posgrado**: +54 9 342 449 1939
+- **WhatsApp Posgrado**: +54 9 3424491939
 - **Teléfono FCE general**: +54 (0342) 4571179 / 4571181
 
 ## Información adicional relevante
 
-Beneficios exclusivos para recientes graduados de la FCE-UNL que deseen cursar un posgrado en la Facultad. Por confirmación de la Secretaría de Posgrado FCE-UNL (24/11/2026), los descuentos vigentes aplican tanto sobre la inscripción como sobre las cuotas, según el plan de pago elegido.
+Beneficios exclusivos para recientes graduados de la FCE-UNL que deseen cursar un posgrado en la Facultad. Por confirmación de la Secretaría de Posgrado FCE-UNL (24/11/2026), los descuentos vigentes aplican tanto sobre la inscripción como sobre las cuotas, según el plan de pago elegido. Escribinos al +54 9 3424491939 o a posgrado@fce.unl.edu.ar y conocé todas las oportunidades que te esperan.
 
 ## Fuentes consultadas
 
-- https://www.fce.unl.edu.ar/posgrado/2025/02/10/beneficios-graduados-fce-unl/
+- https://www.fce.unl.edu.ar/posgrado/2025/02/10/beneficios-graduados-fce-unl/ (información general y canales de contacto de beneficios para graduados)
 
 ---
 
-**Última revisión humana**: 2026-11-24
+**Última revisión humana**: PENDIENTE — draft autogenerado el 2026-12-24 por pipeline de scraping.

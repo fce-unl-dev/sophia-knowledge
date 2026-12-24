@@ -2,16 +2,16 @@
   "slug": "posgrado-beneficios-graduados",
   "url": "https://www.fce.unl.edu.ar/posgrado/2025/02/10/beneficios-graduados-fce-unl/",
   "strategy": "fce-wordpress",
-  "content_hash": "ce0468d0d5247f8c4418ecd73fac0bcb61ff0bf60269b4bf366d73782d87b54d",
-  "previous_hash": null,
+  "content_hash": "734b48e8da92ce268fa604e8fa1203f8449e059d19436e9c4dbee3991b3c167e",
+  "previous_hash": "ce0468d0d5247f8c4418ecd73fac0bcb61ff0bf60269b4bf366d73782d87b54d",
   "pages_count": 1,
   "pages": [
     {
       "url": "https://www.fce.unl.edu.ar/posgrado/2025/02/10/beneficios-graduados-fce-unl/",
       "title": "Beneficios Graduados FCE UNL",
-      "length": 338
+      "length": 364
     }
   ],
-  "scraped_at": "2026-05-18T23:10:39.011Z",
-  "last_checked_at": "2026-05-18T23:10:39.011Z"
+  "scraped_at": "2026-12-24T13:02:16.685Z",
+  "last_checked_at": "2026-12-24T13:02:16.685Z"
 }
