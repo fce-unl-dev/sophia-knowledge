@@ -6,7 +6,7 @@ Planilla de datos complementarios extraída de Google Drive.
 
 ## Contenido
 
-| id_posgrado | nombre | Proxima edicion de la carrera | Apertura de inscripciones | Costos /Valores de matricula |
+|  | nombre | Proxima edicion de la carrera | Apertura de inscripciones | Costos /Valores de matricula |
 | :--- | :--- | :--- | :--- | :--- |
 | 1073 | Doctorado en Administracion Publica | abr-27 | mediados de noviembre 2026 | ARANCELES 2027-2028 · MATRÍCULA TOTAL: Inscripción + Cuotas mensuales (según Plan de Pago a elección) · INSCRIPCIONES: · - Hasta el 31/12/2026: $190.000 · - Hasta el 28/02/2027: $280.000 · - Hasta el 31/03/2027: $345.000 · VALOR CONTADO: $6.600.000 · VALOR FINANCIADO: · • Opción 1 (12 cuotas): · - Cuotas 1 a 6: $550.000 · - Cuotas 7 a 12: $780.000 · • Opción 2 (18 cuotas): · - Cuotas 1 a 6: $420.000 · - Cuotas 7 a 12: $530.000 · - Cuotas 13 a 18: $610.000 · (Valores para residentes argentinos) · VALORES EN DÓLARES (NO RESIDENTES): · - Inscripción (1 pago por única vez hasta el 31/03/2027): U$S 500 · - Cuotas mensuales: 8 cuotas de U$S 1.000 cada una (cuotas fijas a cancelar del 1 al 10 de cada mes, a partir de abril de 2027) |
 | 1074 | Maestria en administracion de empresas | abr-27 | mediados de noviembre 2026 | ARANCELES 2027-2028 · MATRÍCULA TOTAL: Inscripción + Cuotas mensuales (según Plan de Pago a elección) · INSCRIPCIONES: · - Hasta el 31/12/2026: $160.000 · - Hasta el 28/02/2027: $240.000 · - Hasta el 31/03/2027: $290.000 · VALOR CONTADO: $5.500.000 · VALOR FINANCIADO: · • Opción 1 (12 cuotas): · - Cuotas 1 a 6: $495.000 · - Cuotas 7 a 12: $550.000 · • Opción 2 (18 cuotas): · - Cuotas 1 a 6: $380.000 · - Cuotas 7 a 12: $490.000 · - Cuotas 13 a 18: $510.000 · • Opción 3 (24 cuotas): · - Cuotas 1 a 6: $290.000 · - Cuotas 7 a 12: $350.000 · - Cuotas 13 a 18: $420.000 · - Cuotas 19 a 24: $495.000 · (Valores para residentes argentinos) |
@@ -34,7 +34,7 @@ Planilla de datos complementarios extraída de Google Drive.
 
 - **Origen**: Google Drive (`Info costos carrera para la IA`)
 - **ID de Archivo**: `1z9qO4IpYjOW5jC2ccsRHUaqnFmK0rOWX9Tzy6rneY_k`
-- **Fecha de Modificación en Drive**: `2026-11-30T18:12:46.148Z`
+- **Fecha de Modificación en Drive**: `2026-12-21T19:11:57.348Z`
 - **Categoría**: Complemento Institucional
 
 ## Fuentes consultadas
