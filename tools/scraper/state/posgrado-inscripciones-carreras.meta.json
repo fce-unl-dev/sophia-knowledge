@@ -2,16 +2,16 @@
   "slug": "posgrado-inscripciones-carreras",
   "url": "https://www.fce.unl.edu.ar/posgrado/categorias/inscripciones-carreras/",
   "strategy": "fce-wordpress",
-  "content_hash": "d68be5c44480a3acdf18a22f7583621ff29db234cad89f8236b07dc06ee9a55a",
-  "previous_hash": null,
+  "content_hash": "cfbf89e7377250e9a14a7b88ad79e071db8b854a94d5a9a2ca9f039890f45f06",
+  "previous_hash": "d68be5c44480a3acdf18a22f7583621ff29db234cad89f8236b07dc06ee9a55a",
   "pages_count": 1,
   "pages": [
     {
       "url": "https://www.fce.unl.edu.ar/posgrado/categorias/inscripciones-carreras/",
       "title": "Inscripciones a Carreras",
-      "length": 267
+      "length": 208
     }
   ],
-  "scraped_at": "2026-05-18T23:10:03.659Z",
-  "last_checked_at": "2026-05-18T23:10:03.659Z"
+  "scraped_at": "2026-12-24T13:01:37.314Z",
+  "last_checked_at": "2026-12-24T13:01:37.314Z"
 }
