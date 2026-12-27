@@ -89,4 +89,4 @@ Nómina docente no publicada en fuentes oficiales para el portal general; consul
 
 ---
 
-**Última revisión humana**: PENDIENTE — draft autogenerado el 2026-12-24 por pipeline de scraping.
+**Última revisión humana**: 2026-12-27
