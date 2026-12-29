@@ -14,7 +14,7 @@
 - Beneficios para Posgrados FCE UNL
 - ¿Pensando en un posgrado? Volvé a elegir la FCE
 - Tenemos beneficios exclusivos para recientes graduados de nuestra Facultad.
-- Escribinos al +54 9 3425 19 1199 y conocé todas las oportunidades que te esperan. ¡Tu próximo paso empieza hoy!
+- Escribinos a posgrado@fce.unl.edu.ar y conocé todas las oportunidades que te esperan. ¡Tu próximo paso empieza hoy!
 
 ## Enlaces y sistemas relacionados
 
