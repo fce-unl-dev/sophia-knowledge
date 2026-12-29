@@ -90,7 +90,6 @@
 | `cursos-posgrado/metodos-cuantitativos-para-los-negocios.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `cursos-posgrado/normas-de-revelaciones-financieras-de-sostenibllidad.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `cursos-posgrado/sistemas-de-informacion-para-la-planificacion-y-el-control-de-gestion.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
-| `cursos-posgrado/trabajo-final-edgop-2do-cuatrimestre.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `docentes/docentes.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `estudiantes/indice-por-docente.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |
 | `extension/actividades-abiertas-a-la-comunidad.md` | Pendiente / N/D | 🔴 N/D | 🔴 N/D |

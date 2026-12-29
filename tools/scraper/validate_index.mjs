@@ -47,6 +47,7 @@ const ALLOWED_TOP_LEVEL_DIRS = new Set([
   ...Object.values(TAXONOMY.sectors).map((s) => s.kbFolder).filter(Boolean),
   'compartidos',
   'cursos',
+  'cursos-posgrado',
   'posgrado-general',
   'complementos',
 ]);

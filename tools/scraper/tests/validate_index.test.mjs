@@ -111,3 +111,22 @@ describe('validate_index — denylist de WhatsApp personales dados de baja', () 
     assert.deepEqual(errors, []);
   });
 });
+
+test('validate_index acepta cursos-posgrado/ como directorio top-level válido sin warning', async () => {
+  const kbRoot = await mkdtemp(join(tmpdir(), 'validate-index-cp-'));
+  await mkdir(join(kbRoot, 'cursos-posgrado'), { recursive: true });
+  await writeFile(join(kbRoot, 'cursos-posgrado', 'curso.md'), '# Curso de posgrado\n', 'utf8');
+  await writeFile(join(kbRoot, 'indice.json'), JSON.stringify({
+    version: 1,
+    lastUpdated: '2026-12-29',
+    items: [{ path: 'cursos-posgrado/curso.md', title: 'Curso', category: 'Curso de posgrado' }],
+  }), 'utf8');
+  await writeFile(join(kbRoot, 'routing_metadata.json'), JSON.stringify({
+    mappings: { 'cursos-posgrado/curso.md': { sector: 'posgrados_graduados' } },
+  }), 'utf8');
+  const { ok, errors, warnings } = await validateIndex({ kbRoot });
+  await rm(kbRoot, { recursive: true, force: true });
+  assert.equal(ok, true);
+  assert.deepEqual(errors, []);
+  assert.equal(warnings.some((w) => /directorio top-level no reconocido/.test(w)), false);
+});

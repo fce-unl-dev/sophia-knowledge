@@ -97,7 +97,7 @@ Al momento de inscribirte, es importante que selecciones la carrera que quieras 
 Los tres títulos (Contador Público, Licenciatura en Administración, Licenciatura en Economía) comparten un tronco común. La elección específica de carrera se realiza luego de completar ese ciclo.
 
 **Proceso de inscripción:**
-Podés consultar el paso a paso detallado para la inscripción en el siguiente enlace: [https://www.unl.edu.ar/ingresounl/pasoapaso/](https://www.unl.edu.ar/ingresounl/pasoapaso/)
+Podés consultar el paso a paso detallado para la inscripción en el siguiente enlace: [Instructivo paso a paso de inscripción UNL](https://www.unl.edu.ar/ingresounl/pasoapaso/)
 
 **Cursillo de ingreso / nivelación (IEU):**
 Existe un curso de ingreso **obligatorio**: el **Curso de Iniciación a los Estudios Universitarios (IEU)**.
@@ -108,7 +108,7 @@ Existe un curso de ingreso **obligatorio**: el **Curso de Iniciación a los Estu
 *   **Acceso**: a través del Sistema de Gestión del Estudiante.
 *   **Si no se aprueba**: se puede rendir en una segunda edición. No aprobar el IEU bloquea el avance a los años siguientes.
 *   **Inicio de la cohorte 2027**: A confirmar. Las fechas de inicio del IEU suelen ser a principios de año (febrero). Consultar con difusion@fce.unl.edu.ar para las fechas exactas de la cohorte 2027.
-*   **Fuente**: [https://www.unl.edu.ar/ingresounl/cursosarticulacion/](https://www.unl.edu.ar/ingresounl/cursosarticulacion/) (Nota: el listado de cursos disciplinares en esta fuente no menciona Ciencias Económicas).
+*   **Fuente**: [Cursos de articulación e IEU UNL](https://www.unl.edu.ar/ingresounl/cursosarticulacion/) (Nota: el listado de cursos disciplinares en esta fuente no menciona Ciencias Económicas).
 
 **Plan vigente:**
 Los nuevos ingresantes 2027 cursarán bajo el Plan 2026 de cada carrera. Para detalles de los planes de estudio, consultar las páginas específicas de cada carrera.
