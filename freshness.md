@@ -162,7 +162,6 @@
 | `posgrado-general/becas-docentes.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
 | `posgrado-general/carreras-otras-unidades-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
 | `posgrado-general/cursos-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
-| `posgrado-general/diplomaturas-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
 | `posgrado-general/doctorados-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
 | `posgrado-general/especializaciones-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
 | `posgrado-general/maestrias-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
@@ -200,3 +199,4 @@
 | `diplomaturas/diplocripto.md` | Revisado | 🟢 3 d (2026-12-17) | 🟢 2 d (2026-12-17) |
 | `diplomaturas/gfsp.md` | Revisado | 🟢 3 d (2026-12-17) | 🟢 2 d (2026-12-17) |
 | `posgrado-general/inscripciones-en-carreras.md` | Revisado | 🟢 -7 d (2026-12-27) | 🟢 -5 d (2026-12-24) |
+| `posgrado-general/diplomaturas-overview.md` | Revisado | 🟢 -9 d (2026-12-29) | 🔴 215 d (2026-05-18) |
