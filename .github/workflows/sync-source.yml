@@ -27,6 +27,7 @@ permissions:
 
 jobs:
   sync:
+    timeout-minutes: 15
     concurrency:
       group: kb-source-${{ inputs.slug }}
       cancel-in-progress: false

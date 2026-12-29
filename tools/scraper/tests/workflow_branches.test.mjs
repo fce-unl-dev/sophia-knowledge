@@ -37,7 +37,7 @@ async function loadGenericSyncBranches() {
   const sources = JSON.parse(await readFile(join(repoRoot, 'tools/scraper/sources.json'), 'utf8'));
   // Mismo filtro que el paso "Compute slug matrix" de sync-kb.yml.
   return (sources.sources || [])
-    .filter((s) => s.strategy !== 'TBD' && s.strategy !== 'fce-wordpress-section')
+    .filter((s) => s.strategy !== 'TBD' && s.strategy !== 'fce-wordpress-section' && s.strategy !== 'fce-students-menu-topics')
     .map((s) => ({ slug: s.slug, branch: `kb-sync/update-${s.slug}` }));
 }
 

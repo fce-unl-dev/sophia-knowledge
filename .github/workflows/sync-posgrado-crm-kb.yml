@@ -30,6 +30,7 @@ jobs:
       sha: ${{ steps.publish.outputs.sha }}
       summary: ${{ steps.publish.outputs.summary }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
@@ -38,6 +39,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: tools/scraper/package-lock.json
 
       - name: Install scraper dependencies
         run: npm ci --prefix tools/scraper
