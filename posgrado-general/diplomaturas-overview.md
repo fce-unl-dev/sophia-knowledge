@@ -1,7 +1,7 @@
 # Diplomaturas Universitarias Superiores — FCE-UNL
 
 > Esta ficha describe las Diplomaturas Universitarias Superiores (nivel posgrado) de la FCE-UNL.
-> Son distintas a las diplomaturas de pregrado (GFSP y GTO) que se listan en la propuesta académica de grado.
+> Son distintas a las diplomaturas de pregrado (GTO, GFSP, Administración y Gestión de Consorcios, Criptomonedas y Blockchain, y Dirección, Innovación y Gestión para PyMEs) que se listan en la propuesta académica de grado.
 
 ---
 
@@ -86,7 +86,7 @@ Brinda herramientas para gestionar dinámicas familiares y empresariales. Foco e
 
 | Tipo | Programas | Referencia |
 |---|---|---|
-| Pregrado (NO son posgrado) | Diplomatura Gestión para el Trabajo en Organizaciones (GTO); Diplomatura Gestión Financiera del Sector Público (GFSP) | https://www.fce.unl.edu.ar/academica/propuesta-academica/ |
+| Pregrado (NO son posgrado) | Diplomatura en Gestión para el Trabajo en Organizaciones (GTO); Diplomatura en Gestión Financiera del Sector Público (GFSP); Diplomatura Universitaria en Administración y Gestión de Consorcios; Diplomatura Universitaria en Criptomonedas y Blockchain; Diplomatura Universitaria en Dirección, Innovación y Gestión para PyMEs *(sin ficha detallada publicada aún en esta base — consultar en `diplomaturas@fce.unl.edu.ar`)* | https://www.fce.unl.edu.ar/academica/propuesta-academica/ |
 | Posgrado (Diplomaturas Universitarias Superiores) | diploconcursos, diplofamiliares, diplomercados, diplotributos | https://www.fce.unl.edu.ar/posgrado/categorias/inscripciones-carreras/ |
 
 ---
@@ -116,5 +116,5 @@ https://www.fce.unl.edu.ar/posgrado/wp-content/uploads/sites/11/2022/05/FCE-DIP-
 
 ---
 
-**Última revisión humana**: 2026-05-21
+**Última revisión humana**: 2026-12-29
 **Revisado por**: Pipeline automatizado + verificación con DatosParaCrawler

@@ -64,12 +64,6 @@
       "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-administracion-y-gestion-de-consorcios/"
     },
     {
-      "path": "academica/diplomatura-universitaria-en-criptomoendas-y-blockchain.md",
-      "title": "Diplomatura Universitaria en Criptomoendas y Blockchain.",
-      "category": "Académica",
-      "canonicalUrl": "https://www.fce.unl.edu.ar/academica/diplomatura-universitaria-en-criptomoendas-y-blockchain/"
-    },
-    {
       "path": "academica/diplomatura-universitaria-en-criptomonedas-y-blockchain.md",
       "title": "Diplomatura Universitaria en Criptomonedas y Blockchain.",
       "category": "Académica",
@@ -677,7 +671,7 @@
     },
     {
       "path": "diplomaturas/diplocripto.md",
-      "title": "Diplomatura Universitaria en Criptomoendas y Blockchain",
+      "title": "Diplomatura Universitaria en Criptomonedas y Blockchain",
       "category": "Diplomatura universitaria",
       "programCode": "diplocripto",
       "canonicalUrl": "https://www.fce.unl.edu.ar/sitios/diplocripto/"
