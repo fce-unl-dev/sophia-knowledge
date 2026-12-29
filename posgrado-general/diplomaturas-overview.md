@@ -28,7 +28,7 @@ La FCE-UNL ofrece las siguientes Diplomaturas Universitarias Superiores (nivel p
 - **Modalidad**: Presencial con opción zoom para residentes fuera de Santa Fe
 - **Días y horarios**: Jueves de 18 a 20:30 hs
 - **Duración**: 8 meses
-- **Estado actual**: Edición en curso (inició octubre 2025, finaliza julio 2026)
+- **Estado actual**: Sin fecha definida de nueva convocatoria (la cohorte anterior inició en octubre 2025 y finalizó en julio 2026). Confirmar próxima edición con posgrado@fce.unl.edu.ar
 
 ### Descripción
 Vinculada a la incumbencia en Sindicatura Concursal (exclusiva de Contadores Públicos). Aborda contenidos del derecho concursal desde perspectiva interdisciplinaria. Puede complementarse luego con la Especialización en Sindicatura Concursal.

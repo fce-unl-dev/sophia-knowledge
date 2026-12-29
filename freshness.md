@@ -160,11 +160,6 @@
 | `estudiantes/siu-guarani.md` | Pendiente / N/D | 🔴 N/D | 🟢 3 d (2026-12-16) |
 | `estudiantes/tramites-internos.md` | Pendiente / N/D | 🔴 N/D | 🟢 3 d (2026-12-16) |
 | `posgrado-general/becas-docentes.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
-| `posgrado-general/carreras-otras-unidades-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
-| `posgrado-general/cursos-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
-| `posgrado-general/doctorados-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
-| `posgrado-general/especializaciones-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
-| `posgrado-general/maestrias-overview.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
 | `posgrado-general/regimen-credito-fiscal.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 215 d (2026-05-18) |
 | `operativos/aulas-virtuales.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 213 d (2026-05-20) |
 | `operativos/regimen-de-ensenanza.md` | Revisado | 🔴 213 d (2026-05-21) | 🔴 212 d (2026-05-21) |
@@ -185,7 +180,6 @@
 | `posgrados/ecyge.md` | Revisado | 🟢 67 d (2026-10-14) | 🔴 96 d (2026-09-14) |
 | `posgrados/dap.md` | Revisado | 🟢 67 d (2026-10-14) | 🔴 93 d (2026-09-17) |
 | `compartidos/mids.md` | Revisado | 🟢 67 d (2026-10-14) | 🔴 79 d (2026-10-01) |
-| `posgrados/ecyap.md` | Revisado | 🟢 57 d (2026-10-24) | 🔴 61 d (2026-10-19) |
 | `posgrados/mba.md` | Revisado | 🟢 57 d (2026-10-24) | 🔴 61 d (2026-10-19) |
 | `diplomaturas/gto.md` | Revisado | 🟢 51 d (2026-10-30) | 🔴 51 d (2026-10-29) |
 | `operativos/ingreso-2026.md` | Revisado | 🟢 48 d (2026-11-02) | 🔴 47 d (2026-11-02) |
@@ -199,4 +193,10 @@
 | `diplomaturas/diplocripto.md` | Revisado | 🟢 3 d (2026-12-17) | 🟢 2 d (2026-12-17) |
 | `diplomaturas/gfsp.md` | Revisado | 🟢 3 d (2026-12-17) | 🟢 2 d (2026-12-17) |
 | `posgrado-general/inscripciones-en-carreras.md` | Revisado | 🟢 -7 d (2026-12-27) | 🟢 -5 d (2026-12-24) |
+| `posgrado-general/carreras-otras-unidades-overview.md` | Revisado | 🟢 -9 d (2026-12-29) | 🔴 215 d (2026-05-18) |
+| `posgrado-general/cursos-overview.md` | Revisado | 🟢 -9 d (2026-12-29) | 🔴 215 d (2026-05-18) |
 | `posgrado-general/diplomaturas-overview.md` | Revisado | 🟢 -9 d (2026-12-29) | 🔴 215 d (2026-05-18) |
+| `posgrado-general/doctorados-overview.md` | Revisado | 🟢 -9 d (2026-12-29) | 🔴 215 d (2026-05-18) |
+| `posgrado-general/especializaciones-overview.md` | Revisado | 🟢 -9 d (2026-12-29) | 🔴 215 d (2026-05-18) |
+| `posgrado-general/maestrias-overview.md` | Revisado | 🟢 -9 d (2026-12-29) | 🔴 215 d (2026-05-18) |
+| `posgrados/ecyap.md` | Revisado | 🟢 -9 d (2026-12-29) | 🔴 61 d (2026-10-19) |

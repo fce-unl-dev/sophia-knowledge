@@ -126,6 +126,24 @@ describe('overrides de taxonomía (alta prioridad sobre matchOrder)', () => {
     };
     assert.equal(classifyItem(item), 'academica');
   });
+
+  test('operativos/planes-2027-aclaraciones.md se rutea a academica', () => {
+    const item = {
+      path: 'operativos/planes-2027-aclaraciones.md',
+      title: 'Aclaraciones Oficiales — Planes de Estudio 2027 (CP, LA y LE)',
+      category: 'Operativo',
+    };
+    assert.equal(classifyItem(item), 'academica');
+  });
+
+  test('cursos-posgrado/*.md se rutea a posgrados_graduados', () => {
+    const item = {
+      path: 'cursos-posgrado/economia-gubernamental.md',
+      title: 'Economía Gubernamental',
+      category: 'Curso de posgrado',
+    };
+    assert.equal(classifyItem(item), 'posgrados_graduados');
+  });
 });
 
 describe('cambio de planes 2027', () => {

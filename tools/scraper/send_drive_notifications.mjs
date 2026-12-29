@@ -31,7 +31,8 @@ export async function sendNotifications({ report, state, env = process.env, crea
     return { state: pruned, sent: 0 };
   }
   for (const message of messages) {
-    log(`- ${message.name || 'Responsable (sin persona identificada)'}: ${message.subject} (${message.paths.join('; ')})`);
+    // Public workflow summaries must never expose personal uploader names or email addresses.
+    log(`- ${message.subject} (${message.paths.join('; ')})`);
   }
   if (!enabled) {
     log('\nModo vista previa: `DRIVE_NOTIFY_UPLOADERS` no está en `true`, no se envió nada.');
@@ -59,7 +60,7 @@ export async function sendNotifications({ report, state, env = process.env, crea
       next = markSent(next, message, now);
       sent++;
     } catch (error) {
-      log(`- No se pudo enviar el aviso de ${message.name || 'responsable'}: ${error.message}`);
+      log(`- No se pudo enviar un aviso (${message.paths.join('; ')}): ${error.message}`);
     }
   }
 

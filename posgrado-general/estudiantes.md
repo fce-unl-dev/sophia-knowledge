@@ -76,7 +76,7 @@ Nómina docente no publicada en fuentes oficiales; consultar a posgrado@fce.unl.
 Esta página es un centro de recursos para alumnos de posgrado de la FCE-UNL, incluyendo:
 
 **Teléfonos útiles:**
-- Tesorería (Sec. Económico Financiera): 0342 4511179 int 145
+- Tesorería (Sec. Económico Financiera): 0342 4571179 int 145
 - Alumnado y Bedelía: 3425818810
 
 **Trámites frecuentes:**
@@ -89,7 +89,7 @@ Esta página es un centro de recursos para alumnos de posgrado de la FCE-UNL, in
 - SISTEMA DE GESTION DEL ESTUDIANTE UNL: Inscripciones 2026, ingresar a: https://servicios.unl.edu.ar/bienestar/inscripcion/4749
 - SIU GUARANÍ POSGRADO: https://servicios.unl.edu.ar/guarani3/autogestion/ (Inscripción a exámenes. Historia Académica. Certificado Alumno Regular.)
 - SISTEMA MERCURIO: https://servicios.unl.edu.ar/mdcobro/ (Para efectuar pagos CUOTAS carreras, pagos cursos de posgrado.)
-- SISTEMA ASISTENCIA: wwww.fce.unl.edu.ar/miasistencia (Registro de asistencia a clases)
+- SISTEMA ASISTENCIA: https://www.fce.unl.edu.ar/miasistencia (Registro de asistencia a clases)
 
 **Aulas virtuales:**
 - Carreras presenciales: Ingresar al Ambiente Virtual

@@ -53,14 +53,15 @@ describe('renderQuarantineMarkdown', () => {
     assert.equal(renderQuarantineMarkdown([]), '');
   });
 
-  test('una fila por archivo, con enlace y sin romper la tabla', () => {
+  test('una fila por archivo, sin enlaces internos de Drive y sin romper la tabla', () => {
     const md = renderQuarantineMarkdown([
       diagnoseDriveError(pdf, 'This operation was aborted'),
       diagnoseDriveError({ path: 'a | b.xlsx', mimeType: 'application/vnd.ms-excel' }, 'MIME type no soportado: x'),
     ]);
     assert.match(md, /^## No procesados/);
     assert.match(md, /2 archivo\(s\)/);
-    assert.match(md, /\| \[15-Cambio de Planes de Estudio 2027\/nuevo\/CP 481\.pdf\]\(https:\/\/drive\.google\.com\/file\/d\/x\/view\) \| Falla temporal \|/);
+    assert.match(md, /\| 15-Cambio de Planes de Estudio 2027\/nuevo\/CP 481\.pdf \| Falla temporal \|/);
+    assert.doesNotMatch(md, /drive\.google\.com/);
     assert.match(md, /\| a \\\| b\.xlsx \| Formato no soportado \|/);
   });
 

@@ -1,80 +1,23 @@
-# Doctorado en Estudios Sociales
+# Carreras de Posgrado con Otras Unidades Académicas — FCE-UNL
 
-> Plantilla canónica para fichas de propuestas académicas de la FCE-UNL.
-> Reemplazá el contenido entre `{}` con datos verificados. Si un campo no aplica, ponelo en `null` o aclará explícitamente "no publicado en fuentes oficiales".
+> Página de categoría para posgrados compartidos entre la FCE-UNL y otras facultades de la UNL. Para modalidad, plan de estudios, aranceles, requisitos y estado de inscripción vigentes, consultar la ficha dedicada de cada carrera.
 
 ---
 
-## Identificación
+## Carreras compartidas con fichas en esta base
 
-- **Nombre oficial**: Doctorado en Estudios Sociales
-- **Código corto / sigla**: No publicado
-- **Tipo**: Doctorado
-- **Título que otorga**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Acreditación CONEAU**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Unidad académica**: FCE-UNL
-- **Carreras compartidas con otras unidades**: Facultad de Humanidades y Ciencias, Facultad de Ciencias Jurídicas y Sociales y Facultad de Ciencias Económicas de la Universidad Nacional del Litoral.
+- **Doctorado en Estudios Sociales** (FHUC, FCJS y FCE-UNL) — `compartidos/doctorado-estudios-sociales.md`
+- **Maestría en Desarrollo y Políticas Públicas (MDyPP)** — `compartidos/mdypp.md`
+- **Maestría en Innovación para el Desarrollo Sostenible (MIDS)** — `compartidos/mids.md`
+- **Negocios Agroalimentarios** — `compartidos/negocios-agroalimentarios.md`
+- **Doctorado en Administración Pública (DAP)** (FCE y FCJS-UNL) — `posgrados/dap.md`
 
-## Modalidad y duración
+## Contacto e inscripciones
 
-- **Modalidad**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Días y horarios de cursada**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Lugar**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Idioma**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Duración cursada**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Duración trabajo final / tesis**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Carga horaria total**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-## Plan de estudios
-
-### Estructura general
-No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-### Módulos / asignaturas
-No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-### Trabajo final / tesis
-No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-## Cuerpo docente
-
-Nómina docente no publicada en fuentes oficiales; consultar a posgrado@fce.unl.edu.ar
-
-## Requisitos de admisión
-
-- **Título previo requerido**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Idiomas**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Otros antecedentes**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Documentación a presentar**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Proceso de admisión**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-## Aranceles e inscripción
-
-- **Matrícula**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Cuotas**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Modalidad de pago**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Becas disponibles**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Estado actual de inscripción**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Link de pre-inscripción**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-## Próxima cohorte
-
-- **Fecha de inicio**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Estado**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Fuente del dato**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Última actualización del dato**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-## Contacto
-
-- **Director/a académico/a**: No publicado
-- **Email del programa**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
 - **Email de Secretaría de Posgrado FCE-UNL**: posgrado@fce.unl.edu.ar
 - **WhatsApp Posgrado**: +54 9 342 449 1939
 - **Teléfono FCE general**: +54 (0342) 4571179 / 4571181
-
-## Información adicional relevante
-
-No publicado
+- **Listado oficial**: https://www.fce.unl.edu.ar/posgrado/categorias/carreras-de-posgrado-con-otras-unidades-academicas/
 
 ## Fuentes consultadas
 
@@ -82,4 +25,4 @@ No publicado
 
 ---
 
-**Última revisión humana**: 2026-05-21
+**Última revisión humana**: 2026-12-29

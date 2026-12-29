@@ -31,9 +31,14 @@
       "sector": "posgrados_cursos_sin_titulo"
     },
     {
-      "description": "Cursos de posgrado (carpeta cursos-posgrado/): la carpeta manda sobre el título. Sin este override, un curso como 'Prácticas de Enseñanza…' cae en 'docentes' por el token 'enseñanza' del título. Se evalúa ANTES del matchOrder.",
+      "description": "Aclaraciones operativas de los Planes de Estudio 2027 (CP, LA y LE): contenido oficial de Secretaría Académica, no de `tramites_bedelia`.",
+      "match": { "pathIncludes": ["operativos/planes-2027-aclaraciones.md"] },
+      "sector": "academica"
+    },
+    {
+      "description": "Cursos de posgrado (carpeta cursos-posgrado/): son posgrado (nivel graduado) y la carpeta manda sobre el título. Sin este override, un curso como 'Prácticas de Enseñanza…' cae en 'docentes' por el token 'enseñanza' del título. Se evalúa ANTES del matchOrder.",
       "match": { "pathPrefix": ["cursos-posgrado/"] },
-      "sector": "posgrados_cursos_sin_titulo"
+      "sector": "posgrados_graduados"
     },
     {
       "description": "Trámites operativos que viven bajo estudiantes/ y caían en `grado` por la regla de carpeta. Son gestiones, no contenido de carrera: inscripción a cursado y a exámenes, trámites internos, SIU Guaraní, SICA y horarios de atención. Dejarlos en `grado` tenía dos costos: inflaba el sector más consultado (inscripciones-cursado 94.800 caracteres y examenes 64.000 son los dos docs más grandes de toda la KB), y vaciaba de contenido a `tramites_bedelia`, que es adonde el clasificador de derivación manda las consultas de Bedelía. Los docs de estudiantes/ NO traen sector explícito, así que alcanza con un override normal — no hace falta `force`. Lo que SÍ es contenido de carrera (PPS, pasantías, clases de consulta, bienestar, ingreso) se queda en `grado`.",
@@ -122,11 +127,11 @@
       "displayName": "Posgrados (Graduados)",
       "kbFolder": "posgrados",
       "webPathPrefixes": ["/posgrado"],
-      "driveFolderAliases": ["posgrado"],
+      "driveFolderAliases": ["posgrado", "cursos-posgrado"],
       "match": {
-        "pathPrefix": ["posgrados/", "posgrado-general/", "compartidos/"],
+        "pathPrefix": ["posgrados/", "posgrado-general/", "compartidos/", "cursos-posgrado/"],
         "pathIncludes": ["04-posgrado"],
-        "categoryIncludes": ["doctorado", "maestría", "maestria", "especialización", "especializacion", "diplomatura universitaria superior"],
+        "categoryIncludes": ["doctorado", "maestría", "maestria", "especialización", "especializacion", "diplomatura universitaria superior", "curso de posgrado"],
         "titleIncludes": ["diplomatura universitaria superior"]
       }
     },
@@ -134,11 +139,11 @@
       "displayName": "Oferta sin título de grado (cursos, diplomaturas y tecnicaturas)",
       "kbFolder": "diplomaturas",
       "webPathPrefixes": ["/diplomaturas"],
-      "driveFolderAliases": ["diplomaturas", "cursos", "cursos-posgrado", "pregrado"],
+      "driveFolderAliases": ["diplomaturas", "cursos", "pregrado"],
       "match": {
-        "pathPrefix": ["diplomaturas/", "cursos/", "cursos-posgrado/"],
+        "pathPrefix": ["diplomaturas/", "cursos/"],
         "pathIncludes": ["diplomatura"],
-        "categoryIncludes": ["diplomatura", "formación profesional", "formacion profesional", "curso de posgrado"],
+        "categoryIncludes": ["diplomatura", "formación profesional", "formacion profesional"],
         "titleIncludes": ["diplomatura"]
       }
     },

@@ -125,8 +125,9 @@ describe('envío', () => {
     const result = await sendNotifications({ report, state: {}, env: smtp, createTransport, log: (line) => out.push(line) });
     assert.equal(mails.length, 0);
     assert.deepEqual(result.state, {});
-    assert.match(out.join('\n'), /Ana Pérez: Luca: 1 documento/);
+    assert.match(out.join('\n'), /Luca: 1 documento/);
     assert.match(out.join('\n'), /Modo vista previa/);
+    assert.doesNotMatch(out.join('\n'), /Ana Pérez/, 'el resumen del run es público: sin nombres personales');
     assert.doesNotMatch(out.join('\n'), /@/, 'el resumen del run es público: sin mails');
   });
 
@@ -165,7 +166,8 @@ describe('envío', () => {
     const out = [];
     const result = await sendNotifications({ report, state: {}, env: { ...smtp, DRIVE_NOTIFY_UPLOADERS: 'true' }, createTransport, log: (line) => out.push(line) });
     assert.deepEqual(result.state, {});
-    assert.match(out.join('\n'), /No se pudo enviar el aviso de Ana Pérez: 535 auth failed/);
+    assert.match(out.join('\n'), /No se pudo enviar un aviso \(15-Cambio de Planes de Estudio 2027\/nuevo\/CP 482\.pdf\): 535 auth failed/);
+    assert.doesNotMatch(out.join('\n'), /Ana Pérez/);
   });
 });
 

@@ -75,3 +75,39 @@ describe('validate_index — sector de ruteo', () => {
     );
   });
 });
+
+describe('validate_index — denylist de WhatsApp personales dados de baja', () => {
+  async function validateContent(content) {
+    const kbRoot = await mkdtemp(join(tmpdir(), 'kb-wa-denylist-'));
+    await mkdir(join(kbRoot, 'academica'), { recursive: true });
+    await writeFile(join(kbRoot, 'academica/doc.md'), content, 'utf8');
+    await writeFile(join(kbRoot, 'indice.json'), JSON.stringify({
+      version: 1,
+      lastUpdated: '2026-12-29',
+      items: [{ path: 'academica/doc.md', title: 'Doc', category: 'general' }],
+    }), 'utf8');
+    await writeFile(join(kbRoot, 'routing_metadata.json'), JSON.stringify({
+      mappings: { 'academica/doc.md': { sector: 'academica' } },
+    }), 'utf8');
+    const result = await validateIndex({ kbRoot });
+    await rm(kbRoot, { recursive: true, force: true });
+    return result;
+  }
+
+  test('rechaza variantes de números personales dados de baja', async () => {
+    for (const bad of [
+      'WhatsApp: +54 9 3425 19 1199',
+      'Contacto: https://wa.me/5493426139066',
+    ]) {
+      const { ok, errors } = await validateContent(bad);
+      assert.equal(ok, false, bad);
+      assert.ok(errors.some((e) => /WhatsApp personal dado de baja/.test(e)), bad);
+    }
+  });
+
+  test('acepta teléfonos y WhatsApp oficiales', async () => {
+    const { ok, errors } = await validateContent('Posgrado: +54 9 342 449 1939 · Tesorería: (0342) 4571179 · Bedelía: 3425818810');
+    assert.equal(ok, true);
+    assert.deepEqual(errors, []);
+  });
+});
