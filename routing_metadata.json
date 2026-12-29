@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-20",
+  "lastUpdated": "2026-12-29",
   "description": "Metadatos de ruteo estático para derivar consultas de Luca según sector de contenido.",
   "stats": {
-    "academica": 35,
+    "academica": 34,
     "institucional": 24,
     "ciencia": 22,
     "extension": 6,
@@ -74,12 +74,6 @@
       "sector": "academica",
       "displayName": "Académica",
       "title": "Diplomatura Universitaria en Administración y Gestión de Consorcios",
-      "category": "Académica"
-    },
-    "academica/diplomatura-universitaria-en-criptomoendas-y-blockchain.md": {
-      "sector": "academica",
-      "displayName": "Académica",
-      "title": "Diplomatura Universitaria en Criptomoendas y Blockchain.",
       "category": "Académica"
     },
     "academica/diplomatura-universitaria-en-criptomonedas-y-blockchain.md": {
@@ -667,7 +661,7 @@
     "diplomaturas/diplocripto.md": {
       "sector": "posgrados_cursos_sin_titulo",
       "displayName": "Oferta sin título de grado (cursos, diplomaturas y tecnicaturas)",
-      "title": "Diplomatura Universitaria en Criptomoendas y Blockchain",
+      "title": "Diplomatura Universitaria en Criptomonedas y Blockchain",
       "category": "Diplomatura universitaria"
     },
     "diplomaturas/diplomercados.md": {
