@@ -68,10 +68,13 @@ concurrency:
 jobs:
   list-slugs:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       slugs: ${{ steps.compute.outputs.slugs }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Compute slug matrix
         id: compute
         env:
@@ -80,9 +83,9 @@ jobs:
           # En triggers de schedule, inputs.source está vacío → procesar todas las fuentes.
           source_input="$SOURCE"
           if [ -z "$source_input" ] || [ "$source_input" = "all" ]; then
-            # Excluye TBD (no implementada) y fce-wordpress-section (multi-output:
-            # la procesa el workflow dedicado propose-sections-kb.yml, no run_pipeline).
-            slugs=$(jq -c '[.sources[] | select(.strategy != "TBD" and .strategy != "fce-wordpress-section") | .slug]' tools/scraper/sources.json)
+            # Excluye TBD (no implementada), fce-wordpress-section (propose-sections-kb.yml)
+            # y fce-students-menu-topics (propose-students-kb.yml).
+            slugs=$(jq -c '[.sources[] | select(.strategy != "TBD" and .strategy != "fce-wordpress-section" and .strategy != "fce-students-menu-topics") | .slug]' tools/scraper/sources.json)
           else
             [[ "$source_input" =~ ^[a-z0-9-]{1,90}$ ]]
             jq -e --arg s "$source_input" 'any(.sources[]; .slug==$s)' tools/scraper/sources.json >/dev/null
