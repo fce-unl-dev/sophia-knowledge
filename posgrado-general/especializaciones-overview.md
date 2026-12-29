@@ -1,77 +1,23 @@
-# Especialización
+# Especializaciones — FCE-UNL (Resumen de la Categoría)
+
+> Página de categoría de Especializaciones de la Secretaría de Posgrado FCE-UNL. Para plan de estudios, modalidad, aranceles, requisitos y estado de inscripción de cada programa, consultar su ficha dedicada.
 
 ---
 
-## Identificación
+## Fichas individuales disponibles en esta base
 
-- **Nombre oficial**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Código corto / sigla**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Tipo**: Especialización (información genérica de la categoría, no de un programa específico)
-- **Título que otorga**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Acreditación CONEAU**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Unidad académica**: FCE-UNL
-- **Carreras compartidas con otras unidades**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
+- **Especialización en Contabilidad y Auditoría para PyMEs (ECyAP)** — `posgrados/ecyap.md`
+- **Especialización en Costos y Gestión Empresarial (ECyGE)** — `posgrados/ecyge.md`
+- **Especialización en Dirección y Gestión de Organizaciones Públicas (EDGOP)** — `posgrados/edgop.md`
+- **Especialización en Sindicatura Concursal** — `posgrados/sindicatura-concursal.md`
+- **Especialización en Tributación** — `posgrados/tributacion.md`
 
-## Modalidad y duración
+## Contacto e inscripciones
 
-- **Modalidad**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Días y horarios de cursada**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Lugar**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Idioma**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Duración cursada**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Duración trabajo final / tesis**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Carga horaria total**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-## Plan de estudios
-
-### Estructura general
-No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-### Módulos / asignaturas
-No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-### Trabajo final / tesis
-No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-## Cuerpo docente
-
-Nómina docente no publicada en fuentes oficiales; consultar a posgrado@fce.unl.edu.ar.
-
-## Requisitos de admisión
-
-- **Título previo requerido**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Idiomas**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Otros antecedentes**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Documentación a presentar**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Proceso de admisión**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-## Aranceles e inscripción
-
-- **Matrícula**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Cuotas**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Modalidad de pago**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Becas disponibles**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Estado actual de inscripción**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Link de pre-inscripción**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-
-## Próxima cohorte
-
-- **Fecha de inicio**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Estado**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Fuente del dato**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Última actualización del dato**: 2026-05-18
-
-## Contacto
-
-- **Director/a académico/a**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
-- **Email del programa**: No publicado en fuentes oficiales — consultar con posgrado@fce.unl.edu.ar
 - **Email de Secretaría de Posgrado FCE-UNL**: posgrado@fce.unl.edu.ar
 - **WhatsApp Posgrado**: +54 9 342 449 1939
 - **Teléfono FCE general**: +54 (0342) 4571179 / 4571181
-
-## Información adicional relevante
-
-El scrape provisto corresponde a la página de categoría "Especializaciones" y no contiene información detallada sobre un programa de especialización específico. Para información sobre programas individuales, se recomienda consultar los enlaces específicos de cada carrera en el sitio web de la FCE-UNL o contactar a la Secretaría de Posgrado.
+- **Inscripciones abiertas de posgrado**: https://www.fce.unl.edu.ar/posgrado/categorias/inscripciones-carreras/
 
 ## Fuentes consultadas
 
@@ -79,4 +25,4 @@ El scrape provisto corresponde a la página de categoría "Especializaciones" y 
 
 ---
 
-**Última revisión humana**: 2026-05-21
+**Última revisión humana**: 2026-12-29

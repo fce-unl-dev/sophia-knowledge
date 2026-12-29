@@ -30,6 +30,12 @@ const FORBIDDEN_INDEX_PATHS = new Set([
   'cursos/cursos-de-formacion-activos.md',
 ]);
 
+// Deprecated personal WhatsApp numbers that must never re-enter published KB docs.
+const DEPRECATED_PERSONAL_WA_PATTERNS = [
+  /wa\.me\/[^\s)]*(?:5191199|6139066)/i,
+  /(?:(?:\+\s*)?54[-\s.]*(?:9[-\s.]*)?)?(?:\(?0?342\)?[-\s.]*(?:15[-\s.]*)?|15[-\s.]*)?(?:5[-\s.]*19[-\s.]*1199|6[-\s.]*13[-\s.]*9066)\b/i,
+];
+
 // Carpetas kbFolder de cada sector (derivadas de la taxonomía) más las
 // estructurales que no pertenecen a un sector puntual.
 //
@@ -149,6 +155,11 @@ export async function validateIndex({ kbRoot } = {}) {
       errors.push(`${path}: archivo listado en indice.json no existe`);
     } else if (!statSync(absolutePath).isFile()) {
       errors.push(`${path}: path existe pero no es archivo`);
+    } else {
+      const content = await readFile(absolutePath, 'utf8');
+      if (DEPRECATED_PERSONAL_WA_PATTERNS.some((re) => re.test(content))) {
+        errors.push(`${path}: contiene un número de WhatsApp personal dado de baja (usar +54 9 342 449 1939 o posgrado@fce.unl.edu.ar)`);
+      }
     }
 
     if (item.canonicalUrl !== undefined) {

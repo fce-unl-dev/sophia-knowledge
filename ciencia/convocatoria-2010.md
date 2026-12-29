@@ -10,7 +10,7 @@
 - Ciencia » Convocatoria 2010 » Convocatoria 2010
 - Convocatoria 2010
 - CAI+D ORIENTADO: La responsabilidad social empresaria (RSE) como factor de competitividad de las PyMEs
-- Director: Horacio Alejandría | haletcsf@gmail.com
+- Director: Horacio Alejandría
 - +INFO
 
 ## Advertencias para Luca

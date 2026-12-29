@@ -72,7 +72,7 @@ Nómina docente no publicada en fuentes oficiales; consultar a difusion@fce.unl.
 - **Director/a académico/a**: Sin datos confirmados en el material consultado
 - **Email del programa**: difusion@fce.unl.edu.ar
 - **Email de Secretaría de Posgrado FCE-UNL**: No aplica (este es un proceso de ingreso a grado).
-- **WhatsApp Posgrado**: +54 9 342 449 1939 (Atención a estudiantes FCE-UNL)
+- **WhatsApp Posgrado**: No aplica (el número +54 9 342 449 1939 es exclusivo de Posgrado). Para ingreso a grado, escribir a difusion@fce.unl.edu.ar o academica@fce.unl.edu.ar.
 - **Teléfono FCE general**: +54 (0342) 4571179 / 4571181
 
 ## Información adicional relevante

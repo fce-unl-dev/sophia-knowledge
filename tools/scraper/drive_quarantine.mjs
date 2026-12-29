@@ -73,7 +73,8 @@ const cell = (value) => String(value ?? '').replace(/\|/g, '\\|').replace(/\s+/g
 export function renderQuarantineMarkdown(errors, { heading = '## No procesados' } = {}) {
   if (!errors?.length) return '';
   const rows = errors.map((error) => {
-    const name = error.webViewLink ? `[${cell(error.path)}](${error.webViewLink})` : cell(error.path);
+    // Never embed internal Google Drive URLs (webViewLink) in public GitHub issues/PRs/summaries.
+    const name = cell(error.path);
     return `| ${name} | ${KIND_LABEL[error.kind] || KIND_LABEL.otro} | ${cell(error.advice)} |`;
   });
   return [

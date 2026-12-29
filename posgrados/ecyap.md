@@ -97,19 +97,19 @@ Trabajo Final Integrador de carácter individual sobre una temática en particul
 
 ## Aranceles e inscripción
 
-- **Matrícula**: **A confirmar para ciclo 2027** — se informarán a partir de **Diciembre 2026**.
+- **Matrícula**: **A confirmar para ciclo 2027** — consultar con esp_cont_auditoria@fce.unl.edu.ar o posgrado@fce.unl.edu.ar.
 - **Cuotas**: No publicado en fuentes oficiales — consultar
 - **Modalidad de pago**: No publicada — consultar
 - **Becas disponibles**: No publicado en fuentes oficiales — consultar
-- **Estado actual de inscripción**: Cerrada actualmente. Se prevé una nueva apertura a partir de **diciembre de 2026** para el ciclo **2027**.
+- **Estado actual de inscripción**: Sin fecha confirmada de apertura vigente para el ciclo **2027** — verificar estado actualizado con esp_cont_auditoria@fce.unl.edu.ar o posgrado@fce.unl.edu.ar.
 - **Link de pre-inscripción**: No publicado en fuentes oficiales — consultar
 
 ## Próxima cohorte
 
 - **Fecha de inicio**: **2027** (fecha exacta a confirmar)
-- **Estado**: Inscripciones abren en **Diciembre 2026**.
+- **Estado**: A confirmar para el ciclo **2027** (verificar apertura de inscripciones con Posgrado o en el portal oficial).
 - **Fuente del dato**: https://www.fce.unl.edu.ar/ecyap/index.php?act=showNoticia&id=780
-- **Última actualización del dato**: 2026-09-03
+- **Última actualización del dato**: 2026-12-29
 
 > Nota: Si la fecha indicada ya pasó respecto a la fecha actual, Luca debe declararlo explícitamente y derivar al contacto oficial para confirmar la próxima cohorte.
 
@@ -158,4 +158,4 @@ Trabajo Final Integrador de carácter individual sobre una temática en particul
 
 ---
 
-**Última revisión humana**: 2026-10-24
+**Última revisión humana**: 2026-12-29

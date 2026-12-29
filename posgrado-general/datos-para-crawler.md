@@ -12,7 +12,7 @@
 - **WhatsApp Posgrado**: +54 9 342 449 1939
 - **SIU Guaraní Posgrado**: consultas a alumnado@fce.unl.edu.ar
 - **Tesorería** (pagos, cuotas, facturas): tesoreria@fce.unl.edu.ar
-- **Teléfono Tesorería**: (0342) 4511179 interno 145
+- **Teléfono Tesorería**: (0342) 4571179 interno 145
 - **Teléfono general FCE**: +54 (0342) 4571179 / 4571181
 - **Teléfono Alumnado y Bedelía**: 3425818810 ← este es teléfono de LÍNEA, NO WhatsApp. No sugerir envío de mensajes o audios.
 
