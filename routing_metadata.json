@@ -9,7 +9,7 @@
     "extension": 6,
     "internacionales": 8,
     "docentes": 4,
-    "posgrados_graduados": 46,
+    "posgrados_graduados": 45,
     "posgrados_cursos_sin_titulo": 19,
     "grado": 12,
     "tramites_bedelia": 7,
@@ -560,12 +560,6 @@
       "sector": "posgrados_graduados",
       "displayName": "Posgrados (Graduados)",
       "title": "SISTEMAS DE INFORMACION PARA LA PLANIFICACION Y EL CONTROL DE GESTION",
-      "category": "Curso de posgrado"
-    },
-    "cursos-posgrado/trabajo-final-edgop-2do-cuatrimestre.md": {
-      "sector": "posgrados_graduados",
-      "displayName": "Posgrados (Graduados)",
-      "title": "TRABAJO FINAL EDGOP 2do Cuatrimestre",
       "category": "Curso de posgrado"
     },
     "cursos/capacitacion-en-power-bi-gestion-estrategica-de-datos-para-la-toma-de-decisiones.md": {
